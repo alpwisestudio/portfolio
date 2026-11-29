@@ -2,12 +2,13 @@
 
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import Image from 'next/image';
+import { useRouter } from 'next/navigation';
 import { Button, Checkbox, Field, Glass, Input, Kicker, Toast } from '@alpwisestudio/ui';
 import { Scene } from '@/components/motion';
 import { contact, features, needs, photos, services, type Service } from '@/content/site';
 
 type Errors = Partial<Record<'name' | 'email', string>>;
-type Status = 'idle' | 'sending' | 'sent' | 'error' | 'off' | 'limit';
+type Status = 'idle' | 'sending' | 'error' | 'off' | 'limit';
 
 /**
  * Pagina Contatti, sotto l'apertura: a sinistra email, telefono e sede in grande; a destra, su una foto,
@@ -16,6 +17,7 @@ type Status = 'idle' | 'sending' | 'sent' | 'error' | 'off' | 'limit';
 export function Contact() {
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<Status>('idle');
+  const router = useRouter();
   // Quando il modulo è comparso: il server scarta gli invii troppo rapidi per essere di una persona.
   const startedAt = useRef(0);
   // Arrivi da una pagina dei servizi (/contatti?servizio=siti): la sua voce è già spuntata e il titolo lo dice.
@@ -42,7 +44,9 @@ export function Contact() {
     };
     try {
       const res = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-      setStatus(res.ok ? 'sent' : res.status === 503 ? 'off' : res.status === 429 ? 'limit' : 'error');
+      // Invio riuscito: la pagina di ringraziamento ha un indirizzo suo, che Google Ads conta come contatto.
+      if (res.ok) { router.push('/contatti/grazie'); return; }
+      setStatus(res.status === 503 ? 'off' : res.status === 429 ? 'limit' : 'error');
     } catch { setStatus('error'); }
   }
 
@@ -79,8 +83,6 @@ export function Contact() {
                 <a className="lp-contact-big" href={`mailto:${contact.email}`}>{contact.email}</a>
                 <p className="lp-contact-note">Raccontaci in due righe cosa fai e cosa ti rallenta. Ti rispondiamo entro un giorno lavorativo.</p>
               </div>
-            ) : status === 'sent' ? (
-              <Toast tone="success" title="Messaggio inviato">Ti rispondiamo entro un giorno lavorativo.</Toast>
             ) : (
               <form className="al-form lp-form" onSubmit={submit} noValidate>
                 <div className="lp-form-head">

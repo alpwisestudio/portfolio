@@ -28,7 +28,7 @@ export const site = {
 };
 
 export const contact = {
-  email: 'alpwisestudio@gmail.com' as string | null,
+  email: 'info@alpwise.studio' as string | null,
   phone: '+39 377 318 3236' as string | null,
   vat: null as string | null,
   address: 'Gallarate, VA',

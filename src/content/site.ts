@@ -21,11 +21,14 @@ export const site = {
   geo: { lat: 45.66, lng: 8.79 },
   areaServed: ['Gallarate', 'Provincia di Varese', 'Lombardia', 'Italia'], // aggiungi le città servite davvero (es. Busto Arsizio, Varese, Milano)
   languages: ['it'],
-  sameAs: [] as string[], // profili ufficiali (LinkedIn, GitHub…): aggiungili quando sono pubblici
+  // Profili ufficiali (LinkedIn, GitHub…): aggiungili quando sono pubblici.
+  sameAs: [
+    'https://www.google.com/search?kgmid=/g/11p36r_74p', // scheda Google Business Profile
+  ] as string[],
 };
 
 export const contact = {
-  email: 'alpwisestudio@gmail.com' as string | null,
+  email: 'info@alpwise.studio' as string | null,
   phone: '+39 377 318 3236' as string | null,
   vat: null as string | null,
   address: 'Gallarate, VA',

@@ -98,7 +98,7 @@ export function Contact() {
                 </div>
                 <div className="al-form-row">
                   <Field label="Email" required error={errors.email}><Input name="email" type="email" autoComplete="email" /></Field>
-                  <Field label={<>Telefono <span className="lp-optional">facoltativo</span></>}><Input name="phone" type="tel" autoComplete="tel" /></Field>
+                  <Field label="Telefono"><Input name="phone" type="tel" autoComplete="tel" /></Field>
                 </div>
                 <fieldset className="lp-needs" key={from?.slug ?? 'none'}>
                   <legend className="al-label">Ti serve una mano con</legend>

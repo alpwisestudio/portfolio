@@ -224,7 +224,7 @@ a.lp-contact-row:hover .lp-arr{transform:translateX(6px)}
 .lp-form-head{display:flex;flex-direction:column;gap:var(--space-2)}
 .lp-form-head>.al-kicker{color:var(--text-muted)}
 .lp-form-head h2{margin:0;font:400 36px/40px var(--font-sans);letter-spacing:-.025em}
-.lp-optional{font-weight:400;color:var(--text-subtle)}
+.lp-form .al-label .al-req{color:var(--text-muted)}
 .lp-needs{margin:0;padding:0;border:0;min-width:0}
 .lp-needs legend{padding:0;margin-bottom:var(--space-3)}
 .lp-chips{display:flex;flex-wrap:wrap;gap:var(--space-2)}

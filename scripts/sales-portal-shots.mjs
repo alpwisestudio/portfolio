@@ -1,6 +1,6 @@
 // Portal of the payer for Alpwise sales (public/sales/portale.webp, m-portale.webp). See sales-shots.mjs.
-import { chromium } from '../alpwise-book/node_modules/@playwright/test/index.mjs';
-import { createRequire } from 'node:module'; const sharp = createRequire(import.meta.url)('../alpwise-book/node_modules/sharp/dist/index.cjs');
+import { chromium } from '../../alpwise-book/node_modules/@playwright/test/index.mjs';
+import { createRequire } from 'node:module'; const sharp = createRequire(import.meta.url)('../../alpwise-book/node_modules/sharp/dist/index.cjs');
 const APP='http://localhost:3200', MP='http://127.0.0.1:55324';
 const b=await chromium.launch();
 for (const [name,w,h] of [['portale',1080,675],['m-portale',390,844]]) {

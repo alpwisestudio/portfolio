@@ -1,9 +1,9 @@
 // Screenshots of Alpwise sales for /sales and /case-study (public/sales/*.webp). LOCAL ONLY, with invented data.
 // Needs quota running locally (npm run db:start, npm run dev on :3200) and the demo school: call the RPC admin_reset_demo_school as admin@alpwise.test.
-// Paths to playwright and sharp point at ../alpwise-book/node_modules. The logo text QUOTA is swapped for SALES (the product's new name).
+// Paths to playwright and sharp point at ../alpwise-book (sibling repo)/node_modules. The logo text QUOTA is swapped for SALES (the product's new name).
 // Run from alpwise-portfolio: node scripts/sales-shots.mjs && node scripts/sales-portal-shots.mjs
-import { chromium } from '../alpwise-book/node_modules/@playwright/test/index.mjs';
-import { createRequire } from 'node:module'; const sharp = createRequire(import.meta.url)('../alpwise-book/node_modules/sharp/dist/index.cjs');
+import { chromium } from '../../alpwise-book/node_modules/@playwright/test/index.mjs';
+import { createRequire } from 'node:module'; const sharp = createRequire(import.meta.url)('../../alpwise-book/node_modules/sharp/dist/index.cjs');
 const APP='http://localhost:3200', OUT=process.argv[2]??'public/sales', SCALE=3;
 const b=await chromium.launch();
 async function ctx(w,h){ return (await b.newContext({viewport:{width:w,height:h},deviceScaleFactor:SCALE,locale:'it-IT',timezoneId:'Europe/Rome'})).newPage(); }

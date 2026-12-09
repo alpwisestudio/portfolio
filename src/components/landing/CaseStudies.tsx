@@ -39,7 +39,7 @@ export function CasesList() {
               <h2 id={`cs-${c.id}-t`} className="bk-h2">{c.title}</h2>
               <p className="bk-lead">{c.text}</p>
             </div>
-            <div className="cs-vis al-horizon al-grid al-grid-on-horizon" data-m="fade-up" style={d(150)}>
+            <div className="cs-vis" data-m="fade-up" style={d(150)}>
               <BrowserShot shot={c.shot} url={c.bar} className="cs-desk" />
               <PhoneShot shot={c.phone} className="cs-phone" />
             </div>

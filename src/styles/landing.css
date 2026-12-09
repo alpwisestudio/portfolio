@@ -295,3 +295,8 @@ a.lp-contact-row:hover .lp-arr{transform:translateX(6px)}
 .al-legal-meta{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-6);align-items:center;margin-top:var(--space-6)}
 .al-legal-meta .al-kicker{color:var(--text-subtle)}
 @media (max-width:860px){.al-legal{display:block}.al-legal-toc{position:static;margin-bottom:var(--space-12)}}
+
+/* Schermate dei prodotti: direttamente sul fondo della pagina, nella cornice del browser, senza riquadro colorato. */
+.lp-case-vis,.cs-vis{background:transparent;color:var(--text)}
+.lp-case-vis .al-kicker,.lp-case-vis .al-mono{color:var(--text-muted)}
+.lp-case-cap{color:var(--text-muted)}

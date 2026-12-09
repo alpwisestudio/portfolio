@@ -32,7 +32,7 @@ export function CaseBook({ variant = 'portal' }: { variant?: Variant }) {
     <Scene as="section" className="lp-case-wrap" aria-labelledby={`case-${variant}-t`}>
       <div className="al-container">
         <article className="al-case lp-case" data-m="fade-up">
-          <div className="al-case-vis al-horizon al-grid al-grid-on-horizon lp-case-vis">
+          <div className="al-case-vis lp-case-vis">
             <div className="lp-case-top"><Kicker>Case study</Kicker><Kicker>{v.product}</Kicker></div>
             <BrowserShot shot={v.shot} url={v.bar} className="lp-case-shot" />
             <span className="lp-case-cap">{v.caption}</span>

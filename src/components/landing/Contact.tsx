@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
-import { Button, Checkbox, Field, Glass, Input, Kicker, Toast } from '@alpwisestudio/ui';
+import { Button, Checkbox, Field, Glass, Icon, Input, Kicker, Toast } from '@alpwisestudio/ui';
 import { Scene } from '@/components/motion';
 import { contact, features, needs, photos, services, type Service } from '@/content/site';
 
@@ -57,13 +57,13 @@ export function Contact() {
           {contact.email && (
             <a className="lp-contact-row" href={`mailto:${contact.email}`}>
               <Kicker>Scrivici</Kicker>
-              <span className="lp-contact-big">{contact.email}<span aria-hidden="true" className="lp-arr">→</span></span>
+              <span className="lp-contact-big">{contact.email}<span aria-hidden="true" className="lp-arr"><Icon name="arrow-right" size={28} /></span></span>
             </a>
           )}
           {contact.phone && (
             <a className="lp-contact-row" href={`tel:${contact.phone.replace(/\s/g, '')}`}>
               <Kicker>Chiamaci</Kicker>
-              <span className="lp-contact-big lp-tab">{contact.phone}<span aria-hidden="true" className="lp-arr">→</span></span>
+              <span className="lp-contact-big lp-tab">{contact.phone}<span aria-hidden="true" className="lp-arr"><Icon name="arrow-right" size={28} /></span></span>
             </a>
           )}
           <div className="lp-contact-row">

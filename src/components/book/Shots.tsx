@@ -3,33 +3,36 @@
 import { useId, useState } from 'react';
 import Image from 'next/image';
 import { cx } from '@alpwisestudio/ui';
+import { Laptop } from './Laptop';
 
 export type Shot = { src: string; alt: string; w: number; h: number };
 
 /** Le schermate hanno testi piccoli: qualità più alta del default (75), ammessa in next.config.ts. */
 const SHOT_QUALITY = 90;
 
-/** Schermata desktop in una finestra del browser: barra con l'indirizzo, poi lo screenshot. */
-export function BrowserShot({ shot, url, priority, className }: { shot: Shot; url: string; priority?: boolean; className?: string }) {
+/** Schermata desktop dentro un portatile 3D. Le schermate sono 16:10, come lo schermo. */
+export function LaptopShot({ shot, priority, className }: { shot: Shot; priority?: boolean; className?: string }) {
   return (
-    <figure className={cx('bk-browser', className)}>
-      <div className="bk-browser-bar" aria-hidden="true"><i /><i /><i /><span>{url}</span></div>
+    <Laptop className={className}>
       <Image src={shot.src} alt={shot.alt} width={shot.w} height={shot.h} priority={priority} quality={SHOT_QUALITY} sizes="(max-width: 860px) 100vw, 70vw" />
-    </figure>
+    </Laptop>
   );
 }
 
-/** Schermata del telefono dentro una cornice. */
+/** Schermata del telefono in 2D, di fronte: stessa cornice del portatile, con l'isola in una barra nera in alto. */
 export function PhoneShot({ shot, priority, className }: { shot: Shot; priority?: boolean; className?: string }) {
   return (
     <figure className={cx('bk-phone', className)}>
-      <Image src={shot.src} alt={shot.alt} width={shot.w} height={shot.h} priority={priority} quality={SHOT_QUALITY} sizes="(max-width: 860px) 70vw, 320px" />
+      <div className="bk-phone-frame">
+        <div className="bk-phone-bar" aria-hidden="true"><i /></div>
+        <Image src={shot.src} alt={shot.alt} width={shot.w} height={shot.h} priority={priority} quality={SHOT_QUALITY} sizes="(max-width: 860px) 70vw, 320px" />
+      </div>
     </figure>
   );
 }
 
 /** Più schermate nello stesso riquadro, scelte con le linguette. Tastiera: frecce sinistra e destra. */
-export function ShotTabs({ tabs, url, label }: { tabs: { id: string; label: string; text: string; shot: Shot }[]; url: string; label: string }) {
+export function ShotTabs({ tabs, label }: { tabs: { id: string; label: string; text: string; shot: Shot }[]; label: string }) {
   const [on, setOn] = useState(0);
   const id = useId();
   const move = (k: number) => {
@@ -55,7 +58,7 @@ export function ShotTabs({ tabs, url, label }: { tabs: { id: string; label: stri
       <div className="bk-tabpanels">
         {tabs.map((t, i) => (
           <div key={t.id} id={`${id}-p${i}`} role="tabpanel" aria-labelledby={`${id}-t${i}`} hidden={on !== i} className="bk-tabpanel">
-            <BrowserShot shot={t.shot} url={url} />
+            <LaptopShot shot={t.shot} />
           </div>
         ))}
       </div>

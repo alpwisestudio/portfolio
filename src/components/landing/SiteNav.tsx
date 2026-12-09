@@ -58,10 +58,23 @@ export function SiteNav() {
         <nav aria-label="Menu">
           <ul className="al-mnav-links">
             {nav.map((n, i) => (
-              <li key={n.href}>
-                <a href={n.href} onClick={close} style={{ '--i': i } as CSSProperties}>
-                  <span>{n.label}</span>
-                </a>
+              <li key={n.label}>
+                {n.dropdown ? (
+                  <>
+                    <p className="al-mnav-group" style={{ '--i': i } as CSSProperties}>{n.label}</p>
+                    <ul className="al-mnav-sub">
+                      {n.dropdown.flatMap((sec) => sec.items).map((it) => (
+                        <li key={it.href}>
+                          <a href={it.href} onClick={close} style={{ '--i': i } as CSSProperties}><span>{it.label}</span></a>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                ) : (
+                  <a href={n.href} onClick={close} style={{ '--i': i } as CSSProperties}>
+                    <span>{n.label}</span>
+                  </a>
+                )}
               </li>
             ))}
           </ul>

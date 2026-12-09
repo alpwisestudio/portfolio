@@ -36,7 +36,12 @@ export default async function ServicePage({ params }: Props) {
         <ServiceAudience service={s} />
         <ServiceIncluded service={s} />
         <Method label="Come funziona" title="Tre passi, sempre gli stessi." lead="Prima ascoltiamo, poi ti diciamo cosa serve e quanto costa. Solo dopo costruiamo." />
-        {ex.kind === 'approach' ? <ServiceApproach {...ex} /> : <CaseBook variant={ex.kind === 'book-site' ? 'site' : 'portal'} />}
+        {ex.kind === 'approach' ? <ServiceApproach {...ex} /> : (
+          <>
+            <CaseBook variant={ex.kind === 'book-site' ? 'site' : 'portal'} />
+            {ex.kind === 'book-portal' && <CaseBook variant="sales" />}
+          </>
+        )}
         <Faq items={s.page.faqs} lead="Quelle che ci fanno più spesso, alla prima chiacchierata." />
         <ServiceCta service={s} />
       </main>

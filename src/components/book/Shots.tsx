@@ -19,12 +19,14 @@ export function LaptopShot({ shot, priority, className }: { shot: Shot; priority
   );
 }
 
-/** Schermata del telefono dentro uno smartphone: cornice sottile, isola in alto e i tasti sul lato. */
+/** Schermata del telefono in 2D, di fronte: stessa cornice del portatile, con l'isola in una barra nera in alto. */
 export function PhoneShot({ shot, priority, className }: { shot: Shot; priority?: boolean; className?: string }) {
   return (
     <figure className={cx('bk-phone', className)}>
-      <i className="bk-phone-island" aria-hidden="true" />
-      <Image src={shot.src} alt={shot.alt} width={shot.w} height={shot.h} priority={priority} quality={SHOT_QUALITY} sizes="(max-width: 860px) 70vw, 320px" />
+      <div className="bk-phone-frame">
+        <div className="bk-phone-bar" aria-hidden="true"><i /></div>
+        <Image src={shot.src} alt={shot.alt} width={shot.w} height={shot.h} priority={priority} quality={SHOT_QUALITY} sizes="(max-width: 860px) 70vw, 320px" />
+      </div>
     </figure>
   );
 }

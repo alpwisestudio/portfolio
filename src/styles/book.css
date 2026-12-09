@@ -8,11 +8,6 @@
 .bk-browser-bar i{width:8px;height:8px;border:1px solid var(--ink-600);flex:none}
 .bk-browser-bar span{margin-left:10px;padding:3px 10px;border:1px solid var(--ink-700);font:400 12px/16px var(--font-sans);font-variant-numeric:tabular-nums;color:var(--grey-300);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .bk-browser img{display:block;width:100%;height:auto}
-.bk-phone{position:relative;margin:0;padding:24px 7px 7px;background:#0b0d11;border:1px solid var(--ink-600);border-radius:40px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05),var(--shadow-overlay)}
-.bk-phone::before{content:"";position:absolute;left:-3px;top:17%;width:3px;height:9%;background:var(--ink-600);border-radius:2px 0 0 2px;box-shadow:0 38px 0 var(--ink-600)}
-.bk-phone::after{content:"";position:absolute;right:-3px;top:24%;width:3px;height:14%;background:var(--ink-600);border-radius:0 2px 2px 0}
-.bk-phone-island{position:absolute;z-index:2;top:8px;left:50%;width:27%;height:9px;transform:translateX(-50%);background:#000;border-radius:999px}
-.bk-phone img{display:block;width:100%;height:auto;border-radius:33px}
 
 /* Portatile 2D: tutte le misure sono frazioni della larghezza (cqw) */
 .lap{container-type:inline-size;margin:0;position:relative}
@@ -54,6 +49,12 @@
 .bk-tour-screen{position:absolute;inset:0}
 .bk-tour-screen:not(.is-on){display:none}
 .bk-tour-shot{object-fit:cover;object-position:top}
+/* Smartphone 2D: stessa cornice del portatile (Notte, bordo ink-600), isola nella barra nera in alto */
+.bk-phone{margin:0}
+.bk-phone-frame{padding:3.6%;background:var(--night);border:1px solid var(--ink-600);border-radius:13% / 6%;box-shadow:var(--shadow-overlay)}
+.bk-phone-bar{position:relative;aspect-ratio:12 / 1;background:#000;border-radius:7% / 60% 60% 0 0;display:grid;place-items:center}
+.bk-phone-bar i{width:26%;height:62%;background:var(--ink-900);border-radius:999px}
+.bk-phone img{display:block;width:100%;height:auto;border-radius:0 0 9% / 0 0 4%}
 .bk-tour-phone{position:absolute;right:var(--space-8);bottom:calc(var(--space-8) * -1);width:min(24%,280px)}
 /* Punti: quadratino azzurro numerato sopra la parte del portale; l'etichetta compare accanto solo sul punto attivo. */
 .bk-pt{position:absolute;z-index:2;width:0;height:0;opacity:0;transition:opacity var(--motion-base) var(--ease-out)}

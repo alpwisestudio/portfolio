@@ -3,7 +3,7 @@ import Image from 'next/image';
 import { Button, Glass, Kicker } from '@alpwisestudio/ui';
 import { Scene, Words } from '@/components/motion';
 import { d } from '@/components/motion/delay';
-import { BrowserShot, PhoneShot } from '@/components/book/Shots';
+import { LaptopShot, PhoneShot } from '@/components/book/Shots';
 import { cases } from '@/content/cases';
 import { photos } from '@/content/site';
 import '@/styles/book.css';
@@ -40,7 +40,7 @@ export function CasesList() {
               <p className="bk-lead">{c.text}</p>
             </div>
             <div className="cs-vis" data-m="fade-up" style={d(150)}>
-              <BrowserShot shot={c.shot} url={c.bar} className="cs-desk" />
+              <LaptopShot shot={c.shot} className="cs-desk" />
               <PhoneShot shot={c.phone} className="cs-phone" />
             </div>
             <p className="bk-note">{c.caption}</p>

@@ -5,10 +5,9 @@ import { Scene, ScrollRead, Words } from '@/components/motion';
 import { d } from '@/components/motion/delay';
 import { faqs, features, shots, steps } from '@/content/sales';
 import { photos } from '@/content/site';
-import { BrowserShot, PhoneShot, ShotTabs } from './Shots';
+import { LaptopShot, PhoneShot, ShotTabs } from './Shots';
 import '@/styles/book.css';
 
-const BAR = 'Alpwise sales · Scuola di Danza Demo';
 
 /** Apertura: foto del sentiero con il velo Notte e la griglia, titolo e bottoni. */
 export function SalesHero() {
@@ -57,7 +56,7 @@ export function SalesOffice() {
         <div data-m="fade-up">
           <ShotTabs
             label="Schermate della segreteria"
-            url={BAR}
+           
             tabs={[
               { id: 'chi', label: 'Chi deve cosa', text: 'I numeri della scuola, i filtri per corso e mese e il sollecito alle scadute.', shot: shots.chiDeveCosa },
               { id: 'quota', label: 'Una quota', text: 'Contanti, POS o bonifico, con IBAN e causale da copiare, e i solleciti già inviati.', shot: shots.quota },
@@ -104,7 +103,7 @@ export function SalesPortal() {
       <div className="al-container bk-split bk-split-rev">
         <div className="sales-portal-shots" data-m="stagger">
           <PhoneShot shot={shots.mPortale} className="sales-phone" />
-          <BrowserShot shot={shots.portale} url="Portale del pagante" className="sales-desk" />
+          <LaptopShot shot={shots.portale} className="sales-desk" />
         </div>
         <div className="bk-split-text" data-m="fade-up" style={d(150)}>
           <Kicker className="lp-kicker-sub">Per i genitori</Kicker>

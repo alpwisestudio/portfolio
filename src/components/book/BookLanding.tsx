@@ -5,10 +5,8 @@ import { Scene, ScrollRead, Words } from '@/components/motion';
 import { d } from '@/components/motion/delay';
 import { faqs, features, shots, steps } from '@/content/book';
 import { photos } from '@/content/site';
-import { BrowserShot, PhoneShot, ShotTabs } from './Shots';
+import { LaptopShot, PhoneShot, ShotTabs } from './Shots';
 
-const PORTAL = 'book.alpwise.studio/portale';
-const PAGE = 'book.alpwise.studio/p/trattoria-esempio';
 
 /** Apertura: foto del lago di Varese all'imbrunire con il velo Notte e la griglia, titolo e bottoni. Il portale sotto è in BookTour. */
 export function BookHero() {
@@ -84,7 +82,7 @@ export function BookEmbed() {
           </ul>
         </div>
         <div data-m="fade-up" style={d(200)}>
-          <BrowserShot shot={shots.widgetDesk} url={PAGE} />
+          <LaptopShot shot={shots.widgetDesk} />
         </div>
       </div>
     </Scene>
@@ -174,7 +172,6 @@ export function BookSettings() {
         <div data-m="fade-up">
           <ShotTabs
             label="Schermate delle impostazioni"
-            url={`${PORTAL}/impostazioni`}
             tabs={[
               { id: 'locale', label: 'Locale', text: 'Recapiti, conferma automatica, anticipo e persone massime.', shot: shots.locale },
               { id: 'orari', label: 'Servizi e orari', text: 'Pranzo e cena, durata e giorni di apertura.', shot: shots.orari },

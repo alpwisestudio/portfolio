@@ -1,7 +1,7 @@
 import { Button, Kicker } from '@alpwisestudio/ui';
 import { Scene } from '@/components/motion';
 import { d } from '@/components/motion/delay';
-import { BrowserShot } from '@/components/book/Shots';
+import { LaptopShot } from '@/components/book/Shots';
 import { shots } from '@/content/book';
 import { cases } from '@/content/cases';
 // Cornice del browser (bk-browser), la stessa della pagina /book.
@@ -34,7 +34,7 @@ export function CaseBook({ variant = 'portal' }: { variant?: Variant }) {
         <article className="al-case lp-case" data-m="fade-up">
           <div className="al-case-vis lp-case-vis">
             <div className="lp-case-top"><Kicker>Case study</Kicker><Kicker>{v.product}</Kicker></div>
-            <BrowserShot shot={v.shot} url={v.bar} className="lp-case-shot" />
+            <LaptopShot shot={v.shot} className="lp-case-shot" />
             <span className="lp-case-cap">{v.caption}</span>
           </div>
           <div className="al-case-body lp-case-body">

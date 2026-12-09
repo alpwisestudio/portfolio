@@ -3,21 +3,19 @@
 import { useId, useState } from 'react';
 import Image from 'next/image';
 import { cx } from '@alpwisestudio/ui';
+import { Laptop } from './Laptop';
 
 export type Shot = { src: string; alt: string; w: number; h: number };
 
 /** Le schermate hanno testi piccoli: qualità più alta del default (75), ammessa in next.config.ts. */
 const SHOT_QUALITY = 90;
 
-/** Schermata desktop dentro un portatile: cornice scura con la telecamera, e la base sotto. Le schermate sono 16:10, come lo schermo. */
+/** Schermata desktop dentro un portatile 3D. Le schermate sono 16:10, come lo schermo. */
 export function LaptopShot({ shot, priority, className }: { shot: Shot; priority?: boolean; className?: string }) {
   return (
-    <figure className={cx('bk-laptop', className)}>
-      <div className="bk-laptop-lid">
-        <Image src={shot.src} alt={shot.alt} width={shot.w} height={shot.h} priority={priority} quality={SHOT_QUALITY} sizes="(max-width: 860px) 100vw, 70vw" />
-      </div>
-      <div className="bk-laptop-base" aria-hidden="true" />
-    </figure>
+    <Laptop className={className}>
+      <Image src={shot.src} alt={shot.alt} width={shot.w} height={shot.h} priority={priority} quality={SHOT_QUALITY} sizes="(max-width: 860px) 100vw, 70vw" />
+    </Laptop>
   );
 }
 

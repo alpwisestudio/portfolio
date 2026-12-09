@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import Image from 'next/image';
 import { cx, Head } from '@alpwisestudio/ui';
 import { shots, tour } from '@/content/book';
+import { Laptop } from './Laptop';
 import { PhoneShot } from './Shots';
 
 /** Da computer e con il movimento attivo la finestra si allarga e i punti si accendono; altrimenti la sezione è ferma (book.css). */
@@ -79,8 +80,8 @@ export function BookTour() {
     <section ref={ref} id="portale" className="bk-tour al-anchor" style={{ '--n': points.length } as CSSProperties} aria-labelledby="tour-t">
       <div className="bk-tour-sticky" aria-hidden="true">
         <div className="bk-tour-stage">
-          <figure className="bk-laptop bk-tour-frame">
-            <div className="bk-laptop-lid"><div className="bk-tour-screens">
+          <Laptop className="bk-tour-frame">
+            <div className="bk-tour-screens">
               {tour.map((t, s) => (
                 <div
                   key={t.label}
@@ -90,9 +91,8 @@ export function BookTour() {
                   <Screen screen={s} upTo={active} active={active} />
                 </div>
               ))}
-            </div></div>
-            <div className="bk-laptop-base" aria-hidden="true" />
-          </figure>
+            </div>
+          </Laptop>
           <PhoneShot shot={shots.mOggi} priority className="bk-tour-phone" />
         </div>
       </div>
@@ -102,10 +102,7 @@ export function BookTour() {
         <Head label="Per te, durante il servizio" title={<span id="tour-t">Il portale, punto per punto.</span>} />
         {tour.map((t, s) => (
           <div key={t.label} className="bk-tour-block">
-            <figure className="bk-laptop">
-              <div className="bk-laptop-lid"><div className="bk-tour-screens"><Screen screen={s} upTo={points.length} active={-1} /></div></div>
-              <div className="bk-laptop-base" aria-hidden="true" />
-            </figure>
+            <Laptop><div className="bk-tour-screens"><Screen screen={s} upTo={points.length} active={-1} /></div></Laptop>
             <ol className="bk-tour-notes">
               {points.map((p, i) => p.screen === s && (
                 <li key={i} value={i + 1}><span className="bk-num">{num(i)}</span><h3>{p.title}</h3><p>{p.text}</p></li>

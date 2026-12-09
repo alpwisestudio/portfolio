@@ -1,6 +1,7 @@
 // Contenuti della pagina /sales e del case study. Le schermate (public/sales) vengono dall'app vera, con la "Scuola di Danza Demo":
 // scuola, famiglie e importi sono inventati. Le rifà alpwise-portfolio/scripts/sales-shots.mjs (da lanciare con quota in locale).
 import type { Shot } from '@/components/book/Shots';
+import type { TourScreen } from './book';
 
 const desk = (name: string, alt: string): Shot => ({ src: `/sales/${name}.webp`, alt, w: 3240, h: 2025 });
 const phone = (name: string, alt: string): Shot => ({ src: `/sales/${name}.webp`, alt, w: 1170, h: 2532 });
@@ -15,6 +16,37 @@ export const shots = {
   mPortale: phone('m-portale', 'Portale del pagante dal telefono: da pagare, scadute e quote di ogni figlio'),
   mChiDeveCosa: phone('m-chi-deve-cosa', 'Chi deve cosa dal telefono: numeri del giorno, filtri e quote'),
 };
+
+// Il giro nella segreteria sotto l'apertura di /sales, come quello di Alpwise book: x e y in percentuale della schermata.
+export const tour: TourScreen[] = [
+  {
+    label: 'Chi deve cosa', shot: shots.chiDeveCosa,
+    points: [
+      { x: 64, y: 25, side: 'right', title: 'I conti della scuola in quattro numeri', text: 'Da incassare, incassati, quote scadute e in elaborazione.' },
+      { x: 41, y: 42, side: 'right', title: 'Filtri per stato, corso e mese', text: 'Trovi subito chi è scaduto, o chi non ha ancora pagato.' },
+      { x: 36, y: 59, side: 'right', title: 'Sollecito a tutte le scadute', text: 'Un clic e parte il messaggio con il link per pagare ogni quota.' },
+      { x: 94, y: 73, side: 'left', title: 'Segni un pagamento in due clic', text: 'Contanti, POS o bonifico: lo stato cambia subito.' },
+    ],
+  },
+  {
+    label: 'Una quota', shot: shots.quota,
+    points: [
+      { x: 48, y: 48, side: 'right', title: 'Tutto sulla quota in un posto', text: 'Importo, scadenza, pagante e causale.' },
+      { x: 44, y: 66, side: 'right', title: 'Come ha pagato', text: 'Scegli contanti, POS o bonifico, poi conferma.' },
+      { x: 69, y: 44, side: 'left', title: 'Il sollecito con il link', text: 'Al massimo uno al giorno per canale, e resta scritto quando è partito.' },
+      { x: 76, y: 93, side: 'left', title: 'Bonifico: IBAN e causale pronti', text: 'Li copi con un clic e li mandi al genitore.' },
+    ],
+  },
+  {
+    label: 'Nuova iscrizione', shot: shots.iscrizione,
+    points: [
+      { x: 44, y: 48, side: 'right', title: 'Allievo, corso e piano', text: 'Il pagante è già collegato all’allievo.' },
+      { x: 44, y: 68, side: 'right', title: 'Il piano decide le rate', text: 'Quante sono, il giorno di scadenza e il totale.' },
+      { x: 80, y: 27, side: 'left', title: 'Vedi le quote prima di confermare', text: 'Rate e scadenze nascono da sole.' },
+      { x: 44, y: 79, side: 'right', title: 'Iscrizione a stagione iniziata', text: 'I mesi già finiti non diventano quote.' },
+    ],
+  },
+];
 
 export const features = [
   { title: 'Le quote nascono da sole', text: 'Iscrivi un allievo a un corso con un piano e le rate, con le loro scadenze, si creano da sole. Se si iscrive a stagione iniziata, i mesi già passati non diventano quote.' },

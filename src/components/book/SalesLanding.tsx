@@ -3,8 +3,9 @@ import Image from 'next/image';
 import { Accordion, Button, Head, Kicker } from '@alpwisestudio/ui';
 import { Scene, ScrollRead, Words } from '@/components/motion';
 import { d } from '@/components/motion/delay';
-import { faqs, features, shots, steps } from '@/content/sales';
+import { faqs, features, shots, steps, tour } from '@/content/sales';
 import { photos } from '@/content/site';
+import { ProductTour } from './BookTour';
 import { LaptopShot, PhoneShot, ShotTabs } from './Shots';
 import '@/styles/book.css';
 
@@ -24,11 +25,16 @@ export function SalesHero() {
         </p>
         <div className="bk-hero-actions" data-m="fade-up" style={d(1050)}>
           <Button size="lg" href="/contatti">Chiedi una prova per la tua scuola</Button>
-          <Button size="lg" variant="glass" href="#segreteria">Guarda come funziona</Button>
+          <Button size="lg" variant="glass" href="#dashboard">Guarda come funziona</Button>
         </div>
       </div>
     </Scene>
   );
+}
+
+/** Il giro nella segreteria, sotto l'apertura: come quello del portale di Alpwise book. */
+export function SalesTour() {
+  return <ProductTour tour={tour} phone={shots.mChiDeveCosa} id="dashboard" label="Per la segreteria" title="Chi deve cosa, punto per punto." />;
 }
 
 /** Il problema, in una frase che si accende mentre scorri. */

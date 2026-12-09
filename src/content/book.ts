@@ -33,7 +33,8 @@ export const shots = {
 // dei punti numerati sopra le parti vere del portale. x e y in percentuale della schermata (16:10); `side` è dove
 // sta l'etichetta rispetto al punto.
 export type TourPoint = { x: number; y: number; side: 'left' | 'right'; title: string; text: string };
-export const tour: { label: string; shot: Shot; points: TourPoint[] }[] = [
+export type TourScreen = { label: string; shot: Shot; points: TourPoint[] };
+export const tour: TourScreen[] = [
   {
     label: 'Oggi', shot: shots.oggi,
     points: [

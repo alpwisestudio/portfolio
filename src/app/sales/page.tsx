@@ -4,7 +4,7 @@ import { pageMetadata } from '@/components/seo/meta';
 import { SiteFooter } from '@/components/landing/SiteFooter';
 import { SiteNav } from '@/components/landing/SiteNav';
 import {
-  SalesCta, SalesFaq, SalesFeatures, SalesHero, SalesIntro, SalesOffice, SalesPortal, SalesSteps, SalesTrust,
+  SalesCta, SalesFaq, SalesFeatures, SalesHero, SalesIntro, SalesOffice, SalesPortal, SalesSteps, SalesTour, SalesTrust,
 } from '@/components/book/SalesLanding';
 import { faqLd } from '@/components/seo/JsonLd';
 import { faqs } from '@/content/sales';
@@ -23,6 +23,7 @@ export default function SalesPage() {
       <SiteNav />
       <main>
         <SalesHero />
+        <SalesTour />
         <SalesIntro />
         <SalesOffice />
         <SalesFeatures />

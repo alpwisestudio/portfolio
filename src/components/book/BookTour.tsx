@@ -1,21 +1,22 @@
 'use client';
 
-import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import Image from 'next/image';
 import { cx, Head } from '@alpwisestudio/ui';
-import { shots, tour } from '@/content/book';
+import { shots, tour, type TourScreen } from '@/content/book';
 import { Laptop } from './Laptop';
-import { PhoneShot } from './Shots';
+import { PhoneShot, type Shot } from './Shots';
 
 /** Da computer e con il movimento attivo la finestra si allarga e i punti si accendono; altrimenti la sezione è ferma (book.css). */
 const LIVE = '(min-width: 1024px) and (prefers-reduced-motion: no-preference)';
 
+type FlatPoint = TourScreen['points'][number] & { screen: number };
 // Punti numerati di fila su tutte le schermate: ogni punto sa a quale schermata appartiene.
-const points = tour.flatMap((t, screen) => t.points.map((p) => ({ ...p, screen })));
+const flatten = (tour: TourScreen[]): FlatPoint[] => tour.flatMap((t, screen) => t.points.map((p) => ({ ...p, screen })));
 const num = (i: number) => String(i + 1).padStart(2, '0');
 
 /** Una schermata con i suoi punti. `upTo`: fino a quale punto (numero globale) sono accesi; `active`: quello con l'etichetta aperta. */
-function Screen({ screen, upTo, active }: { screen: number; upTo: number; active: number }) {
+function Screen({ tour, points, screen, upTo, active }: { tour: TourScreen[]; points: FlatPoint[]; screen: number; upTo: number; active: number }) {
   const t = tour[screen];
   return (
     <>
@@ -42,7 +43,8 @@ function Screen({ screen, upTo, active }: { screen: number; upTo: number; active
  * sopra le parti vere del portale, con un'etichetta breve: la schermata si avvicina al punto e il resto si scurisce. Su telefono, tablet o con meno movimento: ogni schermata
  * ferma con i suoi punti e, sotto, le spiegazioni numerate.
  */
-export function BookTour() {
+export function ProductTour({ tour, phone, id, label, title }: { tour: TourScreen[]; phone: Shot; id: string; label: string; title: string }) {
+  const points = useMemo(() => flatten(tour), [tour]);
   const ref = useRef<HTMLElement>(null);
   const [active, setActive] = useState(-1);
 
@@ -71,13 +73,13 @@ export function BookTour() {
       mq.removeEventListener('change', onScroll);
       cancelAnimationFrame(raf);
     };
-  }, []);
+  }, [points.length]);
 
   const screen = active < 0 ? 0 : points[active].screen;
   // La telecamera si avvicina al punto attivo e il resto della schermata si scurisce.
   const focus = active < 0 ? null : points[active];
   return (
-    <section ref={ref} id="portale" className="bk-tour al-anchor" style={{ '--n': points.length } as CSSProperties} aria-labelledby="tour-t">
+    <section ref={ref} id={id} className="bk-tour al-anchor" style={{ '--n': points.length } as CSSProperties} aria-labelledby={`${id}-t`}>
       <div className="bk-tour-sticky" aria-hidden="true">
         <div className="bk-tour-stage">
           <Laptop className="bk-tour-frame">
@@ -88,21 +90,21 @@ export function BookTour() {
                   className={cx('bk-tour-screen', s === screen && 'is-on', s === screen && focus && 'is-focus')}
                   style={s === screen && focus ? ({ '--px': `${focus.x}%`, '--py': `${focus.y}%` } as CSSProperties) : undefined}
                 >
-                  <Screen screen={s} upTo={active} active={active} />
+                  <Screen tour={tour} points={points} screen={s} upTo={active} active={active} />
                 </div>
               ))}
             </div>
           </Laptop>
-          <PhoneShot shot={shots.mOggi} priority className="bk-tour-phone" />
+          <PhoneShot shot={phone} priority className="bk-tour-phone" />
         </div>
       </div>
 
       {/* Versione ferma: ogni schermata con i suoi punti e le spiegazioni. Da computer con il movimento resta per i lettori di schermo. */}
       <div className="al-container bk-tour-static">
-        <Head label="Per te, durante il servizio" title={<span id="tour-t">Il portale, punto per punto.</span>} />
+        <Head label={label} title={<span id={`${id}-t`}>{title}</span>} />
         {tour.map((t, s) => (
           <div key={t.label} className="bk-tour-block">
-            <Laptop><div className="bk-tour-screens"><Screen screen={s} upTo={points.length} active={-1} /></div></Laptop>
+            <Laptop><div className="bk-tour-screens"><Screen tour={tour} points={points} screen={s} upTo={points.length} active={-1} /></div></Laptop>
             <ol className="bk-tour-notes">
               {points.map((p, i) => p.screen === s && (
                 <li key={i} value={i + 1}><span className="bk-num">{num(i)}</span><h3>{p.title}</h3><p>{p.text}</p></li>
@@ -113,4 +115,9 @@ export function BookTour() {
       </div>
     </section>
   );
+}
+
+/** Il giro nel portale di Alpwise book, sotto l'apertura di /book. */
+export function BookTour() {
+  return <ProductTour tour={tour} phone={shots.mOggi} id="portale" label="Per te, durante il servizio" title="Il portale, punto per punto." />;
 }

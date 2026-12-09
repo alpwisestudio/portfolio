@@ -3,8 +3,8 @@
 import type { Shot } from '@/components/book/Shots';
 import type { TourScreen } from './book';
 
-const desk = (name: string, alt: string): Shot => ({ src: `/sales/${name}.webp`, alt, w: 3240, h: 2025 });
-const phone = (name: string, alt: string): Shot => ({ src: `/sales/${name}.webp`, alt, w: 1170, h: 2532 });
+const desk = (name: string, alt: string): Shot => ({ src: `/sales/${name}.webp`, alt, w: 4320, h: 2700 });
+const phone = (name: string, alt: string): Shot => ({ src: `/sales/${name}.webp`, alt, w: 1560, h: 3376 });
 
 export const shots = {
   chiDeveCosa: desk('chi-deve-cosa', 'Alpwise sales, schermata Chi deve cosa: incassato, da incassare, quote scadute e l’elenco delle quote con stato e azioni'),

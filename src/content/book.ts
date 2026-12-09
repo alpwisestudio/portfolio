@@ -25,8 +25,8 @@ export const shots = {
   mOrario: phone('m-widget-orario', 'Prenotazione, passo 3: orari liberi per pranzo e cena'),
   mDati: phone('m-widget-dati', 'Prenotazione, passo 4: nome, email, telefono, note e consenso privacy'),
   mFatto: phone('m-widget-fatto', 'Prenotazione confermata, con il link per annullare'),
-  emailCliente: phone('email-cliente', 'Email al cliente: prenotazione confermata, con il link per vederla o annullarla', 4120),
-  emailLocale: phone('email-locale', 'Email al locale: nuova prenotazione dal sito'),
+  emailCliente: phone('email-cliente', 'Email al cliente: prenotazione confermata, con il link per vederla o annullarla', 4128),
+  emailLocale: phone('email-locale', 'Email al locale: nuova prenotazione dal sito', 3380),
 };
 
 // Il giro nel portale sotto l'apertura: la finestra si allarga mentre scorri, poi su ogni schermata si accendono

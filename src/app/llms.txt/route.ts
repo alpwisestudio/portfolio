@@ -1,4 +1,4 @@
-import { contact, faqs, features, serviceHref, services, site, siteUrl, steps } from '@/content/site';
+import { contact, faqs, features, products, serviceHref, services, site, siteUrl, steps } from '@/content/site';
 
 // /llms.txt: riassunto in Markdown per gli assistenti AI (https://llmstxt.org). Generato dagli stessi testi del sito.
 export const dynamic = 'force-static';
@@ -14,6 +14,10 @@ export function GET() {
     '## Servizi',
     '',
     ...services.map((s) => `- **[${s.name}](${siteUrl}${serviceHref(s)})**: ${s.lead} ${s.text} (${s.points.map((p) => p.title).join(', ')})`),
+    '',
+    '## Prodotti',
+    '',
+    ...products.map((p) => `- **[${p.name}](${siteUrl}${p.href})**: ${p.lead}`),
     '',
     '## Come lavoriamo',
     '',
@@ -36,6 +40,8 @@ export function GET() {
     `- [Home](${siteUrl}/): come lavoriamo, servizi, case study, studio e domande`,
     ...services.map((s) => `- [${s.name}](${siteUrl}${serviceHref(s)}): ${s.page.seo.description}`),
     `- [Alpwise book](${siteUrl}/book): prenotazioni online per ristoranti, il gestionale costruito dallo studio`,
+    `- [Alpwise sales](${siteUrl}/sales): quote, iscrizioni e pagamenti per scuole e associazioni, con il portale per i genitori`,
+    `- [Case study](${siteUrl}/case-study): i due prodotti dello studio, con le schermate`,
     `- [Contatti](${siteUrl}/contatti): raccontaci il tuo progetto`,
     ...(features.legal ? [`- [Privacy](${siteUrl}/privacy)`, `- [Cookie](${siteUrl}/cookie)`] : []),
     '',

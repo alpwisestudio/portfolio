@@ -18,6 +18,7 @@ export default function Home() {
         <Method />
         <Services />
         <CaseBook />
+        <CaseBook variant="sales" />
         <Studio />
         <Faq />
       </main>

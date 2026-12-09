@@ -50,6 +50,10 @@ html,body{overflow-anchor:none}
 .al-mnav-links li{overflow:hidden;border-bottom:1px solid var(--line)}
 .al-mnav-links a{display:flex;align-items:baseline;justify-content:space-between;gap:var(--space-4);padding:var(--space-4) 0;color:var(--text);text-decoration:none;font:400 40px/48px var(--font-sans);letter-spacing:-.035em;transform:translateY(100%);transition:transform var(--motion-slow) var(--ease-out),color var(--motion-fast);transition-delay:calc(var(--i,0) * 60ms)}
 .al-mnav-links a:hover{color:var(--text-muted)}
+.al-mnav-group{margin:0;padding:var(--space-4) 0 var(--space-2);font:500 13px/18px var(--font-sans);color:var(--text-subtle)}
+.al-mnav-sub{list-style:none;margin:0;padding:0 0 var(--space-3)}
+.al-mnav-links .al-mnav-sub li{border-bottom:0;overflow:hidden}
+.al-mnav-links .al-mnav-sub a{padding:var(--space-2) 0;font:400 28px/36px var(--font-sans)}
 .al-mnav.is-open .al-mnav-links a{transform:none}
 .al-mnav-foot{margin-top:auto;padding-top:var(--space-8);display:flex;flex-direction:column;gap:var(--space-4);opacity:0;transform:translateY(12px);transition:opacity var(--motion-base),transform var(--motion-base) var(--ease-out);transition-delay:300ms}
 .al-mnav.is-open .al-mnav-foot{opacity:1;transform:none}

@@ -16,6 +16,7 @@ export const metadata: Metadata = {
   publisher: site.name,
   category: 'technology',
   keywords: [
+    'gestione quote scuole', 'software per scuole e associazioni',
     'consulenza digitale', 'software su misura', 'siti vetrina', 'sviluppo web', 'gestionale su misura', 'AI per PMI', 'automazioni',
     'web agency Gallarate', 'sviluppatori Gallarate', 'provincia di Varese',
   ],

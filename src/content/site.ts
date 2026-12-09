@@ -1,3 +1,5 @@
+import type { NavItem } from '@alpwisestudio/ui';
+
 // Contenuti del sito. I valori `null` sono ancora da fornire: il sito li nasconde.
 // Clienti, numeri e citazioni devono essere reali (CLAUDE.md): non riempirli con esempi.
 
@@ -56,14 +58,6 @@ export const features = {
   legal: true,        // pagine Privacy e Cookie: aggiornale quando cambiano servizi o dati raccolti
   contactForm: true,  // modulo contatti (invia a /api/contact: email via Resend, oppure CONTACT_WEBHOOK_URL)
 };
-
-export const nav = [
-  { label: 'Come lavoriamo', href: '/#metodo' },
-  { label: 'Servizi', href: '/#servizi' },
-  { label: 'Alpwise book', href: '/book' },
-  { label: 'Studio', href: '/#studio' },
-  { label: 'Domande', href: '/#domande' },
-];
 
 // Foto del sito (public/photos). Tutte scure sotto il velo Notte: testo bianco sopra.
 export const photos = {
@@ -142,6 +136,7 @@ export const services: Service[] = [
       { title: 'Gestionali e portali', text: 'Un’unica app web per il tuo team, con i dati in un posto solo. Si apre dal browser, anche dal telefono, senza installare niente.' },
       { title: 'Aree clienti', text: 'I tuoi clienti entrano con il loro accesso e vedono da soli pratiche, documenti e a che punto è il lavoro.' },
       { title: 'Prenotazioni', text: 'Agende, tavoli, turni o sale: la disponibilità la calcola il sistema, e due persone non prendono lo stesso posto.' },
+      { title: 'Quote e pagamenti', text: 'Rate, scadenze, solleciti e ricevute di scuole e associazioni, con un portale dove chi deve pagare vede e salda le sue quote.' },
     ],
     page: {
       seo: {
@@ -218,6 +213,29 @@ export const services: Service[] = [
 
 export const serviceHref = (s: Service) => `/servizi/${s.slug}`;
 export const contactHref = (s?: Service) => (s ? `/contatti?servizio=${s.slug}` : '/contatti');
+
+// I prodotti costruiti dallo studio: ognuno ha la sua pagina. Servizi (su misura) e prodotti restano separati.
+export type Product = { id: 'book' | 'sales'; name: string; href: string; short: string; lead: string };
+export const products: Product[] = [
+  { id: 'book', name: 'Alpwise book', href: '/book', short: 'Prenotazioni per ristoranti', lead: 'I clienti prenotano dal sito del ristorante, tu gestisci tavoli e orari da un portale che apri dal telefono.' },
+  { id: 'sales', name: 'Alpwise sales', href: '/sales', short: 'Quote e iscrizioni per scuole', lead: 'Iscrizioni, quote e pagamenti di scuole e associazioni, con un portale dove i genitori vedono e pagano.' },
+];
+
+// Voci della navbar. `dropdown` apre un menu a tendina (NavMenu di @alpwisestudio/ui); sul telefono le stesse voci stanno nel menu a schermo intero.
+const serviceShort: Record<string, string> = {
+  siti: 'Vetrina, testi e prenotazioni',
+  gestionali: 'Al posto di Excel e messaggi sparsi',
+  ai: 'Solo dove ti fa risparmiare tempo',
+};
+export const nav: NavItem[] = [
+  { label: 'Come lavoriamo', href: '/#metodo' },
+  { label: 'Servizi', dropdown: [{ items: services.map((s) => ({ label: s.name, href: serviceHref(s), description: serviceShort[s.slug] })) }] },
+  { label: 'Prodotti', dropdown: [{ items: products.map((p) => ({ label: p.name, href: p.href, description: p.short })) }] },
+  { label: 'Case study', href: '/case-study' },
+  { label: 'Studio', href: '/#studio' },
+  { label: 'Domande', href: '/#domande' },
+];
+
 
 export const steps = [
   { title: 'Ascoltiamo', text: 'Un caffè, anche online. Ci racconti una tua giornata di lavoro.' },

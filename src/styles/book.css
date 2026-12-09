@@ -61,7 +61,9 @@
 .bk-pt.is-shown{opacity:1}
 .bk-pt-n{transform:scale(0);transition:transform 500ms cubic-bezier(.34,1.56,.64,1)}
 .bk-pt.is-shown .bk-pt-n{transform:none}
-.bk-pt-n{position:absolute;left:-12px;top:-12px;display:grid;place-items:center;width:24px;height:24px;background:var(--primary);color:var(--on-primary);border-radius:var(--radius-xs);font:500 13px/1 var(--font-sans);font-variant-numeric:tabular-nums;box-shadow:0 0 0 4px rgba(6,8,11,.45)}
+.bk-pt.is-shown .bk-pt-n:hover{transform:scale(1.12)}
+.bk-pt:not(.is-shown) .bk-pt-n{pointer-events:none}
+.bk-pt-n{border:0;padding:0;cursor:pointer;position:absolute;left:-12px;top:-12px;display:grid;place-items:center;width:24px;height:24px;background:var(--primary);color:var(--on-primary);border-radius:var(--radius-xs);font:500 13px/1 var(--font-sans);font-variant-numeric:tabular-nums;box-shadow:0 0 0 4px rgba(6,8,11,.45)}
 .bk-pt-card{position:absolute;top:-12px;width:max-content;max-width:280px;padding:var(--space-3) var(--space-4);background:color-mix(in srgb,var(--night) 90%,transparent);border:1px solid var(--line-strong);box-shadow:var(--shadow-overlay);color:var(--grey-300);font:400 14px/20px var(--font-sans);opacity:0;pointer-events:none;transition:opacity var(--motion-base) var(--ease-out),transform var(--motion-base) var(--ease-out)}
 .bk-pt-card b{display:block;margin-bottom:var(--space-1);font:400 17px/22px var(--font-sans);letter-spacing:-.01em;color:var(--white)}
 .bk-pt.is-right .bk-pt-card{left:20px;transform:translateX(-8px)}
@@ -96,7 +98,7 @@
   .bk-tour-stage{max-width:none;padding:0;width:min(1360px,calc(100vw - 2 * var(--space-8)),calc((100svh - var(--nav-h) - var(--space-8) - 36px) * 1.6));transform:translateY(calc((1 - var(--z)) * 6svh)) scale(calc(.7 + .3 * var(--z)))}
   .bk-tour-frame{width:100%;overflow:visible}
   .bk-tour-screens{overflow:hidden}
-  .bk-tour-screen:not(.is-on){display:block}
+  .bk-tour-screen:not(.is-on){display:block;pointer-events:none}
   /* Cambio di schermata: quella nuova entra da destra, quella vecchia esce a sinistra. */
   .bk-tour-screen{opacity:0;transform:translateX(-4%) scale(.96);transform-origin:var(--px) var(--py);transition:opacity 600ms var(--ease-out),transform 900ms var(--ease-out),--px 900ms var(--ease-out),--py 900ms var(--ease-out)}
   .bk-tour-screen.is-on{opacity:1;transform:none}

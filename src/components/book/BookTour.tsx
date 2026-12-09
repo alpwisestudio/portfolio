@@ -16,7 +16,7 @@ const flatten = (tour: TourScreen[]): FlatPoint[] => tour.flatMap((t, screen) =>
 const num = (i: number) => String(i + 1).padStart(2, '0');
 
 /** Una schermata con i suoi punti. `upTo`: fino a quale punto (numero globale) sono accesi; `active`: quello con l'etichetta aperta. */
-function Screen({ tour, points, screen, upTo, active }: { tour: TourScreen[]; points: FlatPoint[]; screen: number; upTo: number; active: number }) {
+function Screen({ tour, points, screen, upTo, active, onPick, hidden }: { tour: TourScreen[]; points: FlatPoint[]; screen: number; upTo: number; active: number; onPick: (i: number) => void; hidden?: boolean }) {
   const t = tour[screen];
   return (
     <>
@@ -24,11 +24,11 @@ function Screen({ tour, points, screen, upTo, active }: { tour: TourScreen[]; po
       <Image src={t.shot.src} alt={t.shot.alt} fill unoptimized priority={screen === 0} className="bk-tour-shot" />
       {points.map((p, i) => p.screen === screen && (
         <div
-          key={i} aria-hidden="true"
+          key={i} aria-hidden={hidden ? 'true' : undefined}
           className={cx('bk-pt', `is-${p.side}`, p.y > 70 && 'is-up', i <= upTo && 'is-shown', i === active && 'is-active')}
           style={{ left: `${p.x}%`, top: `${p.y}%` } as CSSProperties}
         >
-          <span className="bk-pt-n">{i + 1}</span>
+          <button type="button" className="bk-pt-n" onClick={() => onPick(i)} tabIndex={hidden ? -1 : undefined} aria-label={`Vai al punto ${i + 1}: ${p.title}`}>{i + 1}</button>
           <span className="bk-pt-card"><b>{p.title}</b>{p.text}</span>
         </div>
       ))}
@@ -75,6 +75,19 @@ export function ProductTour({ tour, phone, id, label, title }: { tour: TourScree
     };
   }, [points.length]);
 
+  // Il numero riporta a quel punto: da computer con il movimento si scorre fino al momento in cui il punto è acceso,
+  // altrimenti si va alla sua spiegazione nell'elenco.
+  const goTo = (i: number) => {
+    const el = ref.current;
+    if (!el) return;
+    if (matchMedia(LIVE).matches) {
+      const vh = innerHeight;
+      scrollTo({ top: el.getBoundingClientRect().top + scrollY + vh * 0.5 + vh * 0.6 * (i + 0.5), behavior: 'smooth' });
+    } else {
+      document.getElementById(`${id}-n${i}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  };
+
   const screen = active < 0 ? 0 : points[active].screen;
   // La telecamera si avvicina al punto attivo e il resto della schermata si scurisce.
   const focus = active < 0 ? null : points[active];
@@ -90,7 +103,7 @@ export function ProductTour({ tour, phone, id, label, title }: { tour: TourScree
                   className={cx('bk-tour-screen', s === screen && 'is-on', s === screen && focus && 'is-focus')}
                   style={s === screen && focus ? ({ '--px': `${focus.x}%`, '--py': `${focus.y}%` } as CSSProperties) : undefined}
                 >
-                  <Screen tour={tour} points={points} screen={s} upTo={active} active={active} />
+                  <Screen tour={tour} points={points} screen={s} upTo={active} active={active} onPick={goTo} hidden />
                 </div>
               ))}
             </div>
@@ -104,10 +117,10 @@ export function ProductTour({ tour, phone, id, label, title }: { tour: TourScree
         <Head label={label} title={<span id={`${id}-t`}>{title}</span>} />
         {tour.map((t, s) => (
           <div key={t.label} className="bk-tour-block">
-            <Laptop><div className="bk-tour-screens"><Screen tour={tour} points={points} screen={s} upTo={points.length} active={-1} /></div></Laptop>
+            <Laptop><div className="bk-tour-screens"><Screen tour={tour} points={points} screen={s} upTo={points.length} active={-1} onPick={goTo} /></div></Laptop>
             <ol className="bk-tour-notes">
               {points.map((p, i) => p.screen === s && (
-                <li key={i} value={i + 1}><span className="bk-num">{num(i)}</span><h3>{p.title}</h3><p>{p.text}</p></li>
+                <li key={i} id={`${id}-n${i}`} value={i + 1}><span className="bk-num">{num(i)}</span><h3>{p.title}</h3><p>{p.text}</p></li>
               ))}
             </ol>
           </div>

@@ -222,7 +222,7 @@ html,body{overflow-anchor:none}
 .lp-contact-row:last-of-type{border-bottom:1px solid var(--line)}
 .lp-contact-row>.al-kicker{color:var(--text-subtle)}
 .lp-contact-big{display:flex;justify-content:space-between;align-items:baseline;gap:var(--space-4);font:400 clamp(28px,2.6vw,40px)/1.1 var(--font-sans);letter-spacing:-.03em;color:var(--text);text-decoration:none;overflow-wrap:anywhere}
-.lp-arr{color:var(--link);transition:transform var(--motion-fast)}
+.lp-arr{display:inline-grid;vertical-align:middle;margin-left:12px;color:var(--link);transition:transform var(--motion-fast)}
 a.lp-contact-row:hover .lp-arr{transform:translateX(6px)}
 .lp-contact-note{font:400 15px/24px var(--font-sans);color:var(--text-muted)}
 .lp-contact-photo{position:relative;margin-top:var(--space-8);height:180px;overflow:hidden;background:var(--surface)}

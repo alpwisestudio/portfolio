@@ -13,7 +13,6 @@ export function ContactHero() {
         <div data-m="fade" style={d(100)}><Kicker className="lp-hero-kicker">Contatti</Kicker></div>
         <h1 style={d(200)}>
           <Words>Parliamone davanti a un caffè</Words>{' '}
-          <span className="lp-inline-photo" data-m="fade" style={d(700)}><Image src={photos.consulenza.src} alt="" fill sizes="180px" /></span>{' '}
           <span className="lp-dim-photo" data-m="fade-up" style={d(800)}>Trenta minuti, senza impegno.</span>
         </h1>
       </div>

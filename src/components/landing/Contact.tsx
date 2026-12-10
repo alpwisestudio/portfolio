@@ -71,11 +71,10 @@ export function Contact() {
             <span className="lp-contact-big">Da te o online</span>
             <span className="lp-contact-note">Veniamo noi in azienda tra Varese, Milano e i laghi. Altrimenti una videochiamata.</span>
           </div>
-          <div className="lp-contact-photo"><Image src={photos.quaderno.src} alt={photos.quaderno.alt} fill sizes="(max-width: 860px) 100vw, 45vw" /></div>
         </div>
 
         <div className="al-photo al-photo-soft lp-contact-panel" data-m="fade-up">
-          <Image className="al-photo-img" src={photos.sentiero.src} alt="" fill sizes="(max-width: 860px) 100vw, 50vw" />
+          <Image className="al-photo-img" src={photos.lago.src} alt="" fill sizes="(max-width: 860px) 100vw, 50vw" />
           <Glass className="lp-contact-glass">
             {!features.contactForm && contact.email ? (
               <div className="lp-form-head">

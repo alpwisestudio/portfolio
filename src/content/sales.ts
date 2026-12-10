@@ -2,6 +2,7 @@
 // in locale, con dati inventati: nomi, telefoni (333000xxxx), offerte e costi sono di esempio. Le rifà scripts/sales-shots.mjs.
 // Tutto quello che la pagina afferma è verificato sul codice e sul README della repo sky_crm.
 import type { Shot } from '@/components/book/Shots';
+import type { TourScreen } from './book';
 
 const desk = (name: string, alt: string): Shot => ({ src: `/sales/${name}.webp`, alt, w: 4320, h: 2700 });
 const phone = (name: string, alt: string): Shot => ({ src: `/sales/${name}.webp`, alt, w: 1560, h: 3376 });
@@ -19,6 +20,40 @@ export const shots = {
   mTrattative: phone('m-trattative', 'Trattative dal telefono: i clienti da richiamare, con la chiamata a un tocco'),
   mProposta: phone('m-proposta', 'Proposta dal telefono: invio del PDF su WhatsApp dal menu Condividi'),
 };
+
+// Il giro nel CRM sotto l'apertura, come quello di Alpwise book: punti numerati sulle parti vere delle schermate.
+// x e y in percentuale della schermata (16:10); `side` è dove sta l'etichetta rispetto al punto.
+export const tour: TourScreen[] = [
+  {
+    label: 'Trattative', shot: shots.trattative,
+    points: [
+      { x: 25, y: 14, side: 'right', title: 'Chi richiamare, a colpo d’occhio', text: 'Da richiamare oggi, scadute o entro sette giorni.' },
+      { x: 50, y: 35, side: 'right', title: 'La data per ricontattare', text: 'Scaduta o di oggi, si legge subito dal colore.' },
+      { x: 94, y: 35, side: 'left', title: 'Crea contratto', text: 'Apre un contratto già compilato con nome, telefono e offerte della trattativa.' },
+    ],
+  },
+  {
+    label: 'Una trattativa', shot: shots.trattativa,
+    points: [
+      { x: 45, y: 62, side: 'right', title: 'Più offerte del catalogo', text: 'Tipo, dettaglio e costo si compilano da soli.' },
+      { x: 85, y: 10, side: 'left', title: 'Proponi offerte', text: 'Apre il catalogo già collegato a quel cliente.' },
+    ],
+  },
+  {
+    label: 'Proposta', shot: shots.proposta,
+    points: [
+      { x: 46, y: 45, side: 'right', title: 'Il PDF per il cliente', text: 'Le offerte scelte, con canone, attivazione e vincolo.' },
+      { x: 84, y: 65, side: 'left', title: 'Invia su WhatsApp', text: 'Dal telefono apre Condividi con il PDF allegato; dal computer lo scarica e apre la chat.' },
+    ],
+  },
+  {
+    label: 'Contratti', shot: shots.contratti,
+    points: [
+      { x: 80, y: 5, side: 'left', title: 'Esporta il mese in PDF', text: 'Tutti i contratti firmati nel mese scelto.' },
+      { x: 83, y: 63, side: 'left', title: 'Stato e motivo del KO', text: 'Attivo, in lavorazione o KO: il KO richiede il motivo.' },
+    ],
+  },
+];
 
 /** Il percorso di un cliente, da sinistra a destra: ogni passo parte già compilato da quello prima. */
 export const flow = [

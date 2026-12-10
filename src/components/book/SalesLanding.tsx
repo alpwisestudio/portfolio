@@ -3,8 +3,9 @@ import Image from 'next/image';
 import { Accordion, Button, Head, Kicker } from '@alpwisestudio/ui';
 import { Scene, ScrollRead, Words } from '@/components/motion';
 import { d } from '@/components/motion/delay';
-import { faqs, features, flow, shots, tabs, trust } from '@/content/sales';
+import { faqs, features, flow, shots, tabs, tour, trust } from '@/content/sales';
 import { photos } from '@/content/site';
+import { ProductTour } from './BookTour';
 import { LaptopShot, PhoneShot, ShotTabs } from './Shots';
 import '@/styles/book.css';
 
@@ -23,11 +24,16 @@ export function SalesHero() {
         </p>
         <div className="bk-hero-actions" data-m="fade-up" style={d(1050)}>
           <Button size="lg" href="/contatti">Chiedi una prova per la tua squadra</Button>
-          <Button size="lg" variant="glass" href="#percorso">Guarda il percorso</Button>
+          <Button size="lg" variant="glass" href="#dashboard">Guarda come funziona</Button>
         </div>
       </div>
     </Scene>
   );
+}
+
+/** Il giro nel CRM, sotto l'apertura: come quello di Alpwise book e di Alpwise quota. */
+export function SalesTour() {
+  return <ProductTour tour={tour} phone={shots.mTrattative} id="dashboard" label="Per chi vende" title="Dalla trattativa al contratto, punto per punto." />;
 }
 
 /** Il problema, in una frase che si accende mentre scorri. */

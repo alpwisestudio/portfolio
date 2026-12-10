@@ -26,7 +26,7 @@ Le regole del design system sono in `design-system/`; token, classi `al-*`, comp
 ```
 design-system/   README, tokens.json, voice, accessibility (fonte di verità)
 public/brand/    wordmark nero e bianco (SVG)
-public/photos/   foto del sito (lago, sentiero, quaderno, consulenza, nebbia)
+public/photos/   foto del sito (lago, sentiero, quaderno, consulenza, nebbia, ponte e terrazze generati con Figma AI per le hero di Siti e Gestionali)
 public/book/     schermate di Alpwise book (le rifà scripts/portfolio-shots.mjs di alpwise-book)
 public/sales/    schermate di Alpwise sales, il CRM (repo sky_crm; le rifà scripts/sales-shots.mjs, con sky_crm in locale e dati inventati)
 public/quota/    schermate di Alpwise quota (le rifanno scripts/quota-shots.mjs e quota-portal-shots.mjs, con quota in locale)

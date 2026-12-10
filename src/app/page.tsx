@@ -1,4 +1,4 @@
-import { CaseBook } from '@/components/landing/CaseBook';
+import { ProductShowcase } from '@/components/landing/ProductShowcase';
 import { Faq } from '@/components/landing/Faq';
 import { Hero } from '@/components/landing/Hero';
 import { Intro } from '@/components/landing/Intro';
@@ -17,9 +17,7 @@ export default function Home() {
         <Intro />
         <Method />
         <Services />
-        <CaseBook />
-        <CaseBook variant="quota" />
-        <CaseBook variant="sales" />
+        <ProductShowcase />
         <Studio />
         <Faq />
       </main>

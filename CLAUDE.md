@@ -16,7 +16,7 @@ Le regole del design system sono in `design-system/`; token, classi `al-*`, comp
 - **Tipografia**: un solo font, Host Grotesk. Titoli a peso 400 (mai bold), tracking stretto. Etichette (`Kicker`) peso 500, frase normale, senza barra finale. Numeri, orari e date con `tabular-nums`. Niente DM Mono.
 - **Forme**: angoli vivi (`rounded-none`); 2px solo su bottoni e campi. Niente ombre tranne modali, toast e menu.
 - **Foto e vetro**: aperture e sezioni di respiro con foto a tutta larghezza (`al-photo` + `al-photo-img`, foto in `public/photos`, `photos` in `src/content/site.ts`), velo Notte e griglia; sopra, testo bianco e pannelli `Glass` con campi chiari, secondario `Button variant="glass"`. Uguali nei due temi.
-- **Schermate dei prodotti** (case study di Alpwise book e Alpwise sales): direttamente sul fondo della pagina, nella cornice del browser (`BrowserShot`), senza riquadro colorato, gradiente o griglia. Nessun altro motivo grafico (niente barre, blob, 3D, foto stock patinate).
+- **Schermate dei prodotti** (le sezioni prodotto di home e Gestionali: Alpwise book e Alpwise quota): direttamente sul fondo della pagina, nella cornice del browser (`BrowserShot`), senza riquadro colorato, gradiente o griglia. Nessun altro motivo grafico (niente barre, blob, 3D, foto stock patinate).
 - **Logo**: il wordmark (`<Logo />` o `public/brand/wordmark-*.svg`); in navbar "Alpwise" senza "STUDIO" che, quando la barra si compatta, si riduce alla sola A (`<Logo lockup="nav" />`); nei formati piccoli solo la A (`<Logo lockup="mark" />`, come la favicon). Nero su chiaro, bianco su scuro e sull'orizzonte. Mai azzurro.
 - **Accessibilità**: WCAG 2.2 AA in entrambi i temi; focus visibile (`--focus`, 2px, offset 2px); stati sempre scritti a parole. Dettagli in `design-system/accessibility.md`.
 - **Testi**: italiano, del tu, frasi brevi, maiuscola solo a inizio frase, niente punti esclamativi né emoji. Vedi `design-system/voice.md`. Clienti, numeri e citazioni devono essere reali: non inventarli.
@@ -28,13 +28,14 @@ design-system/   README, tokens.json, voice, accessibility (fonte di verità)
 public/brand/    wordmark nero e bianco (SVG)
 public/photos/   foto del sito (lago, sentiero, quaderno, consulenza, nebbia)
 public/book/     schermate di Alpwise book (le rifà scripts/portfolio-shots.mjs di alpwise-book)
-public/sales/    schermate di Alpwise sales (le rifanno scripts/sales-shots.mjs e sales-portal-shots.mjs, con quota in locale)
+public/sales/    schermate di Alpwise sales, il CRM (repo sky_crm; le rifà scripts/sales-shots.mjs, con sky_crm in locale e dati inventati)
+public/quota/    schermate di Alpwise quota (le rifanno scripts/quota-shots.mjs e quota-portal-shots.mjs, con quota in locale)
 src/styles/      landing.css (classi delle sezioni del sito)
 src/components/motion/   motore di animazione (Scene, Words, Scramble…)
 src/components/landing/  sezioni della home e di Contatti (classi lp-* in landing.css)
 src/content/site.ts      testi e contatti (null = da fornire)
-src/app/                 layout, home, book, sales, case-study, servizi/[slug], contatti, privacy, cookie, api/contact
-src/content/             site.ts (servizi, prodotti, nav), book.ts, sales.ts, cases.ts (i case study)
+src/app/                 layout, home, book, quota, sales, servizi/[slug], contatti, privacy, cookie, api/contact
+src/content/             site.ts (servizi, prodotti, nav), book.ts, quota.ts, sales.ts, cases.ts (le sezioni prodotto della home)
 design-explorations/     varianti HTML esplorate per ogni sezione
 tailwind.config.ts       preset di @alpwisestudio/ui
 ```
@@ -43,7 +44,7 @@ Token, classi `al-*`, componenti e font si cambiano nella repo `alpwisestudio/ui
 
 ## Servizi e prodotti
 
-Restano separati: i **servizi** (siti, gestionali, AI) sono in `services` di `site.ts`, i **prodotti** (Alpwise book, Alpwise sales) in `products`. La navbar ha due menu a tendina, Servizi e Prodotti, fatti con `NavMenu` di `@alpwisestudio/ui` (`dropdown` in `nav`). Un prodotto nuovo: voce in `products`, pagina, caso in `cases.ts`, e le schermate in `public/`.
+Restano separati: i **servizi** (siti, gestionali, AI) sono in `services` di `site.ts`, i **prodotti** (Alpwise book, Alpwise quota, Alpwise sales) in `products`. La navbar ha due menu a tendina, Servizi e Prodotti, fatti con `NavMenu` di `@alpwisestudio/ui` (`dropdown` in `nav`). Un prodotto nuovo: voce in `products`, pagina, caso in `cases.ts`, e le schermate in `public/`.
 
 ## Privacy e cookie
 

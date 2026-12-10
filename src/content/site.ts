@@ -23,11 +23,18 @@ export const site = {
   geo: { lat: 45.66, lng: 8.79 },
   areaServed: ['Gallarate', 'Provincia di Varese', 'Lombardia', 'Italia'], // aggiungi le città servite davvero (es. Busto Arsizio, Varese, Milano)
   languages: ['it'],
-  // Profili ufficiali (LinkedIn, GitHub…): aggiungili quando sono pubblici.
+  // Profili ufficiali: la scheda Google e i social di `socials` (compaiono qui da soli quando hanno l'indirizzo).
   sameAs: [
     'https://www.google.com/search?kgmid=/g/11p36r_74p', // scheda Google Business Profile
   ] as string[],
 };
+
+/** I profili social dello studio. `href: null` = da fornire: finché manca, il social non compare da nessuna parte. */
+export const socials: { name: string; href: string | null }[] = [
+  { name: 'LinkedIn', href: 'https://www.linkedin.com/company/alpwise-studio' },
+  { name: 'Facebook', href: null },
+  { name: 'Instagram', href: 'https://www.instagram.com/alpwisestudio/' },
+];
 
 export const contact = {
   email: 'info@alpwise.studio' as string | null,
@@ -215,10 +222,11 @@ export const serviceHref = (s: Service) => `/servizi/${s.slug}`;
 export const contactHref = (s?: Service) => (s ? `/contatti?servizio=${s.slug}` : '/contatti');
 
 // I prodotti costruiti dallo studio: ognuno ha la sua pagina. Servizi (su misura) e prodotti restano separati.
-export type Product = { id: 'book' | 'sales'; name: string; href: string; short: string; lead: string };
+export type Product = { id: 'book' | 'quota' | 'sales'; name: string; href: string; short: string; lead: string };
 export const products: Product[] = [
   { id: 'book', name: 'Alpwise book', href: '/book', short: 'Prenotazioni per ristoranti', lead: 'I clienti prenotano dal sito del ristorante, tu gestisci tavoli e orari da un portale che apri dal telefono.' },
-  { id: 'sales', name: 'Alpwise sales', href: '/sales', short: 'Quote e iscrizioni per scuole', lead: 'Iscrizioni, quote e pagamenti di scuole e associazioni, con un portale dove i genitori vedono e pagano.' },
+  { id: 'quota', name: 'Alpwise quota', href: '/quota', short: 'Quote e iscrizioni per scuole', lead: 'Iscrizioni, quote e pagamenti di scuole e associazioni, con un portale dove i genitori vedono e pagano.' },
+  { id: 'sales', name: 'Alpwise sales', href: '/sales', short: 'CRM per chi vende al telefono', lead: 'Chiamate a freddo, trattative, proposte su WhatsApp e contratti in un posto solo, con ogni agente che vede il proprio lavoro.' },
 ];
 
 // Voci della navbar. `dropdown` apre un menu a tendina (NavMenu di @alpwisestudio/ui); sul telefono le stesse voci stanno nel menu a schermo intero.
@@ -231,7 +239,6 @@ export const nav: NavItem[] = [
   { label: 'Come lavoriamo', href: '/#metodo' },
   { label: 'Servizi', dropdown: [{ items: services.map((s) => ({ label: s.name, href: serviceHref(s), description: serviceShort[s.slug] })) }] },
   { label: 'Prodotti', dropdown: [{ items: products.map((p) => ({ label: p.name, href: p.href, description: p.short })) }] },
-  { label: 'Case study', href: '/case-study' },
   { label: 'Studio', href: '/#studio' },
   { label: 'Domande', href: '/#domande' },
 ];

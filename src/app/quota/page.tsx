@@ -1,0 +1,39 @@
+import type { Metadata } from 'next';
+import { JsonLd, pageLd } from '@/components/seo/JsonLd';
+import { pageMetadata } from '@/components/seo/meta';
+import { SiteFooter } from '@/components/landing/SiteFooter';
+import { SiteNav } from '@/components/landing/SiteNav';
+import {
+  QuotaCta, QuotaFaq, QuotaFeatures, QuotaHero, QuotaIntro, QuotaOffice, QuotaPortal, QuotaSteps, QuotaTour, QuotaTrust,
+} from '@/components/book/QuotaLanding';
+import { faqLd } from '@/components/seo/JsonLd';
+import { faqs } from '@/content/quota';
+
+const seo = {
+  path: '/quota',
+  title: 'Alpwise quota, quote e iscrizioni per scuole',
+  description: 'Alpwise quota: iscrizioni, quote e pagamenti per scuole e associazioni. La segreteria vede chi deve cosa, i genitori pagano online dal portale e i soldi arrivano direttamente alla scuola.',
+};
+export const metadata: Metadata = pageMetadata(seo);
+
+export default function QuotaPage() {
+  return (
+    <>
+      <JsonLd data={[...pageLd({ ...seo, type: 'WebPage', name: seo.title }), faqLd(seo.path, faqs)]} />
+      <SiteNav />
+      <main>
+        <QuotaHero />
+        <QuotaTour />
+        <QuotaIntro />
+        <QuotaOffice />
+        <QuotaFeatures />
+        <QuotaPortal />
+        <QuotaSteps />
+        <QuotaTrust />
+        <QuotaFaq />
+        <QuotaCta />
+      </main>
+      <SiteFooter />
+    </>
+  );
+}

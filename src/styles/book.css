@@ -198,20 +198,9 @@
 
 @media (prefers-reduced-motion:reduce){.bk-tabpanel:not([hidden]),.bk-step .bk-phone{animation:none!important;transition:none!important}}
 
-/* ── Pagina /case-study ── */
-.cs-case{padding-top:0}
-.cs-head{max-width:60ch;margin-bottom:var(--space-12)}
-.cs-vis{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,220px);gap:var(--space-8);align-items:end;padding:var(--space-12) var(--space-12) 0;overflow:hidden}
-.cs-desk{align-self:center;margin-bottom:var(--space-12)}
-.cs-phone{margin-bottom:calc(-1 * var(--space-8))}
-.cs-foot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-12);margin-top:var(--space-12);align-items:start}
-.cs-foot .bk-checks{margin-top:0}
-.cs-foot>div:last-child{grid-column:1 / -1}
-@media (max-width:860px){.cs-vis{grid-template-columns:1fr;padding:var(--space-6) var(--space-6) 0}.cs-phone{width:60%;margin:0 auto calc(-1 * var(--space-6))}.cs-desk{margin-bottom:var(--space-6)}.cs-foot{grid-template-columns:1fr;gap:var(--space-8)}}
-
-/* ── Pagina /sales ── */
-.sales-portal-shots{position:relative;padding:0 0 var(--space-8) 0}
-.sales-desk{width:88%;margin-left:auto}
-.sales-phone{position:absolute;left:0;bottom:0;width:30%;max-width:220px}
-@media (max-width:860px){.sales-portal-shots{display:grid;gap:var(--space-6);padding:0}.sales-desk{width:100%}.sales-phone{position:static;width:52%;max-width:240px;margin:0 auto;order:2}}
+/* ── Pagina /quota ── */
+.quota-portal-shots{position:relative;padding:0 0 var(--space-8) 0}
+.quota-desk{width:88%;margin-left:auto}
+.quota-phone{position:absolute;left:0;bottom:0;width:30%;max-width:220px}
+@media (max-width:860px){.quota-portal-shots{display:grid;gap:var(--space-6);padding:0}.quota-desk{width:100%}.quota-phone{position:static;width:52%;max-width:240px;margin:0 auto;order:2}}
 .bk-tour{overflow-x:clip}

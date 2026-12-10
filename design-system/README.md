@@ -44,7 +44,7 @@ Riferimento visivo: il canvas "Alpwise · consulenza, tema scuro" (brand board, 
 ## Il logo
 
 - Il lettering "Alpwise" è quello originale (tracciati dagli SVG ufficiali): non si ridisegna mai con un font.
-- Accanto va il nome, sempre con la stessa regola: **STUDIO** per lo studio, **BOOK**, **STAFF** e **SALES** (ex QUOTA) per i prodotti. Sono le proporzioni del logo di staff: Host Grotesk 500, maiuscolo, spaziatura `.12em`, alto 30/84 del lettering (minimo 10px), a 24/84 di distanza, appoggiato sulla linea di base del lettering.
+- Accanto va il nome, sempre con la stessa regola: **STUDIO** per lo studio, **BOOK**, **STAFF** e **QUOTA** per i prodotti. Sono le proporzioni del logo di staff: Host Grotesk 500, maiuscolo, spaziatura `.12em`, alto 30/84 del lettering (minimo 10px), a 24/84 di distanza, appoggiato sulla linea di base del lettering.
 - Componenti: `<Logo />` è "Alpwise STUDIO" (footer, file `wordmark-*.svg`), `<Logo lockup="nav" />` solo "Alpwise" (navbar), `<Logo lockup="mark" />` solo la A, `<ProductLogo product="Book" />` per i prodotti.
 - Bianco su scuro, nero su chiaro, mai azzurro.
 

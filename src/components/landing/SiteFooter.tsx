@@ -1,4 +1,5 @@
 import { Footer } from '@alpwisestudio/ui';
+import { ExternalLinks } from '@/components/ExternalLinks';
 import { RevealOnView, Scene } from '@/components/motion';
 import { contact, features, products, serviceHref, services, socials } from '@/content/site';
 
@@ -22,6 +23,7 @@ export function SiteFooter() {
         note={<a href="#" className="lp-top">↑ Torna su</a>}
       />
       <RevealOnView selector=".al-footer-word" />
+      <ExternalLinks selector=".al-footer" />
     </Scene>
   );
 }

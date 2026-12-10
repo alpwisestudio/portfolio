@@ -304,3 +304,16 @@ a.lp-contact-row:hover .lp-arr{transform:translateX(6px)}
 .lp-case-vis,.cs-vis{background:transparent;color:var(--text)}
 .lp-case-vis .al-kicker,.lp-case-vis .al-mono{color:var(--text-muted)}
 .lp-case-cap{color:var(--text-muted)}
+
+/* Footer: tagline a sinistra, colonne di link a destra, Legale sotto Studio (in linea con l'inizio delle colonne).
+   Largo: 6 binari. Medio: tagline sopra a tutta larghezza e 4 colonne sotto. Stretto: 2 colonne. */
+.al-footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.al-footer-grid>:first-child{grid-column:1 / -1}
+@media (min-width:640px){
+  .al-footer-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (min-width:1100px){
+  .al-footer-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .al-footer-grid>:first-child{grid-column:span 2}
+  .al-footer-grid>:nth-child(6):last-child{grid-column:3;grid-row:2}
+}

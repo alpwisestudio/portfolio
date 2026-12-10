@@ -32,7 +32,7 @@ export const site = {
 /** I profili social dello studio. `href: null` = da fornire: finché manca, il social non compare da nessuna parte. */
 export const socials: { name: string; href: string | null }[] = [
   { name: 'LinkedIn', href: 'https://www.linkedin.com/company/alpwise-studio' },
-  { name: 'Facebook', href: null },
+  { name: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61597092896819' },
   { name: 'Instagram', href: 'https://www.instagram.com/alpwisestudio/' },
 ];
 

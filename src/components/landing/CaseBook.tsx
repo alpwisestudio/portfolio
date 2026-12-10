@@ -7,12 +7,12 @@ import { cases } from '@/content/cases';
 // Cornice del browser (bk-browser), la stessa della pagina /book.
 import '@/styles/book.css';
 
-type Variant = 'portal' | 'site' | 'sales';
+type Variant = 'portal' | 'site' | 'quota';
 
 // `portal`: il gestionale visto dal ristoratore (home, Gestionali). `site`: il modulo dentro il sito del ristorante (Siti).
-// `sales`: Alpwise sales, la segreteria di una scuola.
+// `quota`: Alpwise quota, la segreteria di una scuola.
 const book = cases.find((c) => c.id === 'book')!;
-const sales = cases.find((c) => c.id === 'sales')!;
+const quota = cases.find((c) => c.id === 'quota')!;
 const variants = {
   portal: { ...book },
   site: {
@@ -22,10 +22,10 @@ const variants = {
     text: 'Il modulo di Alpwise book entra nel sito come una sua sezione: prende l’altezza della pagina e i colori chiari o scuri. Il cliente sceglie persone, giorno e orario, e riceve la conferma per email.',
     what: 'Sito con prenotazioni',
   },
-  sales: { ...sales },
+  quota: { ...quota },
 };
 
-/** Case study di un prodotto dello studio (Alpwise book o Alpwise sales): schermata vera sull'orizzonte, e a fianco il perché. */
+/** Case study di un prodotto dello studio (Alpwise book o Alpwise quota): schermata vera sull'orizzonte, e a fianco il perché. */
 export function CaseBook({ variant = 'portal' }: { variant?: Variant }) {
   const v = variants[variant];
   return (
@@ -33,7 +33,7 @@ export function CaseBook({ variant = 'portal' }: { variant?: Variant }) {
       <div className="al-container">
         <article className="al-case lp-case" data-m="fade-up">
           <div className="al-case-vis lp-case-vis">
-            <div className="lp-case-top"><Kicker>Case study</Kicker><Kicker>{v.product}</Kicker></div>
+            <div className="lp-case-top"><Kicker>Prodotto</Kicker><Kicker>{v.product}</Kicker></div>
             <LaptopShot shot={v.shot} className="lp-case-shot" />
             <span className="lp-case-cap">{v.caption}</span>
           </div>

@@ -1,4 +1,4 @@
-// Shared by the screenshot scripts of the portfolio (sales-shots.mjs, sales-portal-shots.mjs) and by
+// Shared by the screenshot scripts of the portfolio (quota-shots.mjs, quota-portal-shots.mjs) and by
 // alpwise-book/scripts/portfolio-shots.mjs: they all put their pictures inside laptop/phone mockups, so the same
 // rules apply to every one of them.
 

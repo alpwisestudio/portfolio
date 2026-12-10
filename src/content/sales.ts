@@ -1,72 +1,64 @@
-// Contenuti della pagina /sales e del case study. Le schermate (public/sales) vengono dall'app vera, con la "Scuola di Danza Demo":
-// scuola, famiglie e importi sono inventati. Le rifà alpwise-portfolio/scripts/sales-shots.mjs (da lanciare con quota in locale).
+// Contenuti della pagina /sales (il CRM vendite dello studio, repo sky_crm). Le schermate (public/sales) vengono dall'app vera,
+// in locale, con dati inventati: nomi, telefoni (333000xxxx), offerte e costi sono di esempio. Le rifà scripts/sales-shots.mjs.
+// Tutto quello che la pagina afferma è verificato sul codice e sul README della repo sky_crm.
 import type { Shot } from '@/components/book/Shots';
-import type { TourScreen } from './book';
 
 const desk = (name: string, alt: string): Shot => ({ src: `/sales/${name}.webp`, alt, w: 4320, h: 2700 });
 const phone = (name: string, alt: string): Shot => ({ src: `/sales/${name}.webp`, alt, w: 1560, h: 3376 });
 
 export const shots = {
-  chiDeveCosa: desk('chi-deve-cosa', 'Alpwise sales, schermata Chi deve cosa: incassato, da incassare, quote scadute e l’elenco delle quote con stato e azioni'),
-  quota: desk('quota', 'Scheda di una quota scaduta: registra il pagamento in contanti, POS o bonifico, solleciti e IBAN con causale'),
-  iscrizione: desk('nuova-iscrizione', 'Nuova iscrizione: allievo, corso e piano, con l’anteprima delle quote e delle scadenze che nasceranno'),
-  persone: desk('persone', 'Allievi e paganti: elenco con ricerca, e il pagante di ogni allievo'),
-  corsi: desk('corsi', 'Corsi e quote: i piani di quota di ogni corso, con rate, giorno di scadenza e totale'),
-  portale: desk('portale', 'Portale del pagante: quanto c’è da pagare, le quote scadute e quelle in arrivo, per ogni figlio'),
-  mPortale: phone('m-portale', 'Portale del pagante dal telefono: da pagare, scadute e quote di ogni figlio'),
-  mChiDeveCosa: phone('m-chi-deve-cosa', 'Chi deve cosa dal telefono: numeri del giorno, filtri e quote'),
+  chiamate: desk('chiamate', 'Alpwise sales, Chiamate: elenco delle chiamate a freddo con codice cliente, offerta proposta, esito e appuntamento'),
+  trattative: desk('trattative', 'Alpwise sales, Trattative: i clienti da richiamare, con i filtri Da richiamare oggi, Scadute ed Entro 7 giorni'),
+  trattativa: desk('trattativa', 'Scheda di una trattativa: telefono, data per ricontattare, offerte scelte dal catalogo e il pulsante Crea contratto'),
+  offerte: desk('offerte', 'Catalogo delle offerte, ordinato per categoria, sottocategoria e tipo'),
+  proposta: desk('proposta', 'Proposta per il cliente: anteprima del PDF e invio su WhatsApp'),
+  contratti: desk('contratti', 'Contratti del mese con stato, attivazione, scadenza e costo'),
+  contratto: desk('contratto', 'Scheda di un contratto: dati del cliente, offerte, attivazione, scadenza e stato'),
+  appuntamenti: desk('appuntamenti', 'Appuntamenti: quelli presi al telefono e quelli inseriti a mano, con avviso sugli orari'),
+  documentazione: desk('documentazione', 'Documentazione del team: pagine scritte e modificate da chi lavora nel CRM'),
+  mTrattative: phone('m-trattative', 'Trattative dal telefono: i clienti da richiamare, con la chiamata a un tocco'),
+  mProposta: phone('m-proposta', 'Proposta dal telefono: invio del PDF su WhatsApp dal menu Condividi'),
 };
 
-// Il giro nella segreteria sotto l'apertura di /sales, come quello di Alpwise book: x e y in percentuale della schermata.
-export const tour: TourScreen[] = [
-  {
-    label: 'Chi deve cosa', shot: shots.chiDeveCosa,
-    points: [
-      { x: 64, y: 25, side: 'right', title: 'I conti della scuola in quattro numeri', text: 'Da incassare, incassati, quote scadute e in elaborazione.' },
-      { x: 41, y: 42, side: 'right', title: 'Filtri per stato, corso e mese', text: 'Trovi subito chi è scaduto, o chi non ha ancora pagato.' },
-      { x: 36, y: 59, side: 'right', title: 'Sollecito a tutte le scadute', text: 'Un clic e parte il messaggio con il link per pagare ogni quota.' },
-      { x: 94, y: 73, side: 'left', title: 'Segni un pagamento in due clic', text: 'Contanti, POS o bonifico: lo stato cambia subito.' },
-    ],
-  },
-  {
-    label: 'Una quota', shot: shots.quota,
-    points: [
-      { x: 48, y: 48, side: 'right', title: 'Tutto sulla quota in un posto', text: 'Importo, scadenza, pagante e causale.' },
-      { x: 44, y: 66, side: 'right', title: 'Come ha pagato', text: 'Scegli contanti, POS o bonifico, poi conferma.' },
-      { x: 69, y: 44, side: 'left', title: 'Il sollecito con il link', text: 'Al massimo uno al giorno per canale, e resta scritto quando è partito.' },
-      { x: 76, y: 93, side: 'left', title: 'Bonifico: IBAN e causale pronti', text: 'Li copi con un clic e li mandi al genitore.' },
-    ],
-  },
-  {
-    label: 'Nuova iscrizione', shot: shots.iscrizione,
-    points: [
-      { x: 44, y: 48, side: 'right', title: 'Allievo, corso e piano', text: 'Il pagante è già collegato all’allievo.' },
-      { x: 44, y: 68, side: 'right', title: 'Il piano decide le rate', text: 'Quante sono, il giorno di scadenza e il totale.' },
-      { x: 80, y: 27, side: 'left', title: 'Vedi le quote prima di confermare', text: 'Rate e scadenze nascono da sole.' },
-      { x: 44, y: 79, side: 'right', title: 'Iscrizione a stagione iniziata', text: 'I mesi già finiti non diventano quote.' },
-    ],
-  },
+/** Il percorso di un cliente, da sinistra a destra: ogni passo parte già compilato da quello prima. */
+export const flow = [
+  { n: '01', title: 'Chiamata', text: 'Elenco delle chiamate a freddo, con l’esito accanto: da chiamare, ha risposto, non ha risposto.', result: 'Appuntamento' },
+  { n: '02', title: 'Trattativa', text: 'Telefono, offerte scelte dal catalogo e la data per ricontattare il cliente.', result: 'Cliente da seguire' },
+  { n: '03', title: 'Proposta', text: 'Una o più offerte in un PDF, da mandare al cliente su WhatsApp.', result: 'PDF al cliente' },
+  { n: '04', title: 'Contratto', text: 'Dati, costi, attivazione e stato, fino a quando il contratto è attivo.', result: 'Contratto attivo' },
+];
+
+export const tabs = [
+  { id: 'chiamate', label: 'Chiamate', text: 'Nome, codice cliente, offerta proposta, esito e, se ha risposto, l’appuntamento.', shot: shots.chiamate },
+  { id: 'trattative', label: 'Trattative', text: 'Chi richiamare oggi, chi è scaduto e chi entro sette giorni. La chiamata parte con un clic.', shot: shots.trattative },
+  { id: 'trattativa', label: 'Una trattativa', text: 'Le offerte scelte dal catalogo e “Crea contratto”, già compilato con quelle offerte.', shot: shots.trattativa },
+  { id: 'offerte', label: 'Offerte', text: 'Il catalogo, per categoria, sottocategoria e tipo. Lo modificano solo gli admin.', shot: shots.offerte },
+  { id: 'proposta', label: 'Proposta', text: 'Il PDF per il cliente, con le offerte scelte, pronto per WhatsApp.', shot: shots.proposta },
+  { id: 'contratti', label: 'Contratti', text: 'Mese per mese, con lo stato di ognuno e l’esportazione in PDF.', shot: shots.contratti },
+  { id: 'contratto', label: 'Un contratto', text: 'Offerte, tipo, codice fiscale, attivazione, scadenza e stato.', shot: shots.contratto },
+  { id: 'appuntamenti', label: 'Appuntamenti', text: 'Quelli presi in chiamata e quelli inseriti a mano, con l’avviso sugli orari.', shot: shots.appuntamenti },
+  { id: 'documentazione', label: 'Documentazione', text: 'Una piccola wiki del team: le pagine le scrive chi lavora nel CRM.', shot: shots.documentazione },
 ];
 
 export const features = [
-  { title: 'Le quote nascono da sole', text: 'Iscrivi un allievo a un corso con un piano e le rate, con le loro scadenze, si creano da sole. Se si iscrive a stagione iniziata, i mesi già passati non diventano quote.' },
-  { title: 'Chi deve cosa, a colpo d’occhio', text: 'Una schermata sola con incassato, da incassare e quote scadute. Filtri per corso e per mese, e il sollecito a tutte le scadute in un clic.' },
-  { title: 'I soldi vanno alla scuola', text: 'Ogni scuola ha il suo account Stripe e i pagamenti arrivano direttamente a lei. Alpwise non incassa mai per conto di nessuno.' },
-  { title: 'Ricevute in PDF', text: 'A ogni pagamento si prepara la ricevuta, con il testo che la scuola concorda con il suo commercialista. Il genitore la scarica dal portale.' },
+  { title: 'Un cliente, una storia sola', text: 'Chiamata, trattativa, proposta e contratto sono collegati: il contratto nasce dalla trattativa con nome, telefono e offerte già dentro.' },
+  { title: 'Più offerte insieme', text: 'In una chiamata, in una trattativa o in un contratto puoi mettere più offerte del catalogo. Tipo, dettaglio e costo totale si compilano da soli.' },
+  { title: 'La proposta va su WhatsApp', text: 'Un PDF con le offerte scelte. Dal telefono si apre il menu Condividi con il file già allegato; dal computer il PDF si scarica e si apre la chat del cliente.' },
+  { title: 'Tabelle che si leggono', text: 'Una riga si apre cliccandola ovunque e ogni colonna si ordina dall’intestazione. Dal telefono i dettagli sono leggibili, senza scorrere di lato.' },
 ];
 
-export const steps = [
-  { title: 'Iscrivi', text: 'Allievo, corso e piano. Vedi subito le quote che nasceranno.' },
-  { title: 'Incassa', text: 'Il genitore paga online, oppure segni tu contanti, POS o bonifico.' },
-  { title: 'Sollecita', text: 'Per le scadute parte un messaggio con il link per pagare quella quota.' },
+/** Chi vede cosa: le regole sono nel database, non solo nelle pagine. */
+export const trust = [
+  { t: 'Ognuno vede il proprio lavoro', p: 'Trattative, contratti, proposte e note sono visibili solo a chi le ha scritte, anche tra colleghi.' },
+  { t: 'Catalogo e documentazione sono del team', p: 'Tutti leggono il catalogo delle offerte attive e scrivono la documentazione. Il catalogo lo modificano solo gli admin.' },
+  { t: 'Gli account li creiamo noi', p: 'Nessuno si registra da solo: una persona entra solo se il suo indirizzo è nella lista di chi può usare il CRM.' },
 ];
 
 export const faqs = [
-  { q: 'Per quali scuole è pensato?', a: 'Per scuole e associazioni che incassano quote periodiche: danza, arti marziali, musica, piscine, centri estivi. Le parole sono configurabili: allievo, atleta, socio.' },
-  { q: 'Come pagano i genitori?', a: 'Entrano dal portale con un link ricevuto per email, senza password, e scelgono le quote da pagare. Pagano con carta, Apple Pay, Google Pay o addebito SEPA tramite Stripe. Chi preferisce il bonifico trova IBAN e causale.' },
-  { q: 'Dove vanno i soldi?', a: 'Direttamente sul conto Stripe della scuola. Ogni scuola ha il suo account, con la sua dashboard. Alpwise non incassa e non tiene i soldi.' },
-  { q: 'Posso usarlo senza pagamenti online?', a: 'Sì. La segreteria segna le quote pagate in contanti, con POS o con bonifico in due clic. I pagamenti online si attivano quando la scuola collega Stripe.' },
-  { q: 'Ho già un elenco di allievi in Excel.', a: 'Lo importiamo. C’è un modello da compilare con allievi e paganti, e la segreteria li carica da sola.' },
-  { q: 'I dati di una scuola li vede un’altra scuola?', a: 'No. Ogni scuola vede solo i suoi dati, e il controllo è nel database, non solo nelle pagine.' },
-  { q: 'Quanto costa?', a: 'Dipende dalla scuola. Dopo la prima chiacchierata, che è gratuita, ricevi una proposta scritta con un prezzo chiaro.' },
+  { q: 'Per chi è pensato?', a: 'Per chi vende al telefono e a casa del cliente, con tanti clienti da seguire alla volta e un catalogo di offerte. Il catalogo di partenza ha WiFi, mobile, luce e gas, ma si cambia.' },
+  { q: 'Lo posso usare dal telefono?', a: 'Sì. Chi vende lavora spesso da telefono: le trattative e le proposte si leggono e si usano da lì, con la chiamata e l’invio su WhatsApp a portata di tocco.' },
+  { q: 'La proposta parte da sola su WhatsApp?', a: 'No, e lo diciamo chiaro. WhatsApp non permette di allegare un file da un collegamento: dal telefono si apre il menu Condividi con il PDF già pronto, dal computer il PDF si scarica e lo si trascina nella chat. L’invio automatico richiederebbe l’API di WhatsApp Business, a pagamento.' },
+  { q: 'Ogni agente vede i clienti degli altri?', a: 'No. Ognuno vede solo le proprie trattative, i propri contratti e le proprie note. Il controllo è nel database, non solo nell’interfaccia.' },
+  { q: 'Posso avere il catalogo con le mie offerte?', a: 'Sì. Il catalogo si organizza per categoria, sottocategoria e tipo e lo modifica un admin dall’app.' },
+  { q: 'Quanto costa?', a: 'Dipende dalla squadra e da cosa deve fare. Dopo una chiacchierata di mezz’ora ricevi una proposta scritta con un prezzo chiaro.' },
 ];

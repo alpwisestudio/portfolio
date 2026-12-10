@@ -1,18 +1,17 @@
 import type { Metadata } from 'next';
-import { JsonLd, pageLd } from '@/components/seo/JsonLd';
+import { JsonLd, faqLd, pageLd } from '@/components/seo/JsonLd';
 import { pageMetadata } from '@/components/seo/meta';
 import { SiteFooter } from '@/components/landing/SiteFooter';
 import { SiteNav } from '@/components/landing/SiteNav';
 import {
-  SalesCta, SalesFaq, SalesFeatures, SalesHero, SalesIntro, SalesOffice, SalesPortal, SalesSteps, SalesTour, SalesTrust,
+  SalesCta, SalesFaq, SalesFeatures, SalesFlow, SalesHero, SalesIntro, SalesProposal, SalesScreens, SalesTrust,
 } from '@/components/book/SalesLanding';
-import { faqLd } from '@/components/seo/JsonLd';
 import { faqs } from '@/content/sales';
 
 const seo = {
   path: '/sales',
-  title: 'Alpwise sales, quote e iscrizioni per scuole',
-  description: 'Alpwise sales: iscrizioni, quote e pagamenti per scuole e associazioni. La segreteria vede chi deve cosa, i genitori pagano online dal portale e i soldi arrivano direttamente alla scuola.',
+  title: 'Alpwise sales, il CRM per chi vende al telefono',
+  description: 'Alpwise sales: chiamate a freddo, trattative, proposte in PDF su WhatsApp e contratti in un posto solo. Ogni agente vede il proprio lavoro, dal computer e dal telefono.',
 };
 export const metadata: Metadata = pageMetadata(seo);
 
@@ -23,12 +22,11 @@ export default function SalesPage() {
       <SiteNav />
       <main>
         <SalesHero />
-        <SalesTour />
         <SalesIntro />
-        <SalesOffice />
+        <SalesFlow />
+        <SalesScreens />
         <SalesFeatures />
-        <SalesPortal />
-        <SalesSteps />
+        <SalesProposal />
         <SalesTrust />
         <SalesFaq />
         <SalesCta />

@@ -3,12 +3,10 @@ import Image from 'next/image';
 import { Accordion, Button, Head, Kicker } from '@alpwisestudio/ui';
 import { Scene, ScrollRead, Words } from '@/components/motion';
 import { d } from '@/components/motion/delay';
-import { faqs, features, shots, steps, tour } from '@/content/sales';
+import { faqs, features, flow, shots, tabs, trust } from '@/content/sales';
 import { photos } from '@/content/site';
-import { ProductTour } from './BookTour';
 import { LaptopShot, PhoneShot, ShotTabs } from './Shots';
 import '@/styles/book.css';
-
 
 /** Apertura: foto del sentiero con il velo Notte e la griglia, titolo e bottoni. */
 export function SalesHero() {
@@ -18,23 +16,18 @@ export function SalesHero() {
       <div className="al-container bk-hero-body">
         <div data-m="fade-up" style={d(150)}><Kicker className="bk-on-hz">Alpwise sales</Kicker></div>
         <h1 style={{ '--delay': '250ms', '--hl-delay': '1100ms' } as CSSProperties}>
-          <Words>Le quote della tua scuola, {<span key="hl" className="al-hl-x lp-hl">senza</span>} rincorrere nessuno.</Words>
+          <Words>Clienti seguiti, {<span key="hl" className="al-hl-x lp-hl">non</span>} fogli Excel.</Words>
         </h1>
         <p className="bk-hero-lead" data-m="fade-up" style={d(900)}>
-          Iscrizioni, rate e pagamenti in un posto solo. La segreteria vede chi deve cosa, i genitori pagano dal telefono e i soldi arrivano direttamente alla scuola.
+          Chiamate a freddo, trattative, proposte su WhatsApp e contratti in un posto solo. Ogni agente vede il proprio lavoro, dal computer e dal telefono.
         </p>
         <div className="bk-hero-actions" data-m="fade-up" style={d(1050)}>
-          <Button size="lg" href="/contatti">Chiedi una prova per la tua scuola</Button>
-          <Button size="lg" variant="glass" href="#dashboard">Guarda come funziona</Button>
+          <Button size="lg" href="/contatti">Chiedi una prova per la tua squadra</Button>
+          <Button size="lg" variant="glass" href="#percorso">Guarda il percorso</Button>
         </div>
       </div>
     </Scene>
   );
-}
-
-/** Il giro nella segreteria, sotto l'apertura: come quello del portale di Alpwise book. */
-export function SalesTour() {
-  return <ProductTour tour={tour} phone={shots.mChiDeveCosa} id="dashboard" label="Per la segreteria" title="Chi deve cosa, punto per punto." />;
 }
 
 /** Il problema, in una frase che si accende mentre scorri. */
@@ -43,36 +36,45 @@ export function SalesIntro() {
     <Scene as="section" className="al-section bk-intro" aria-label="Perché Alpwise sales">
       <div className="al-container">
         <Kicker className="lp-kicker-sub">Perché l&apos;abbiamo fatto</Kicker>
-        <ScrollRead className="lp-statement" text="A fine mese la segreteria ricontrolla fogli, bonifici e messaggi per capire chi ha pagato. Con Alpwise sales ogni quota ha il suo stato." />
+        <ScrollRead className="lp-statement" text="Chi vende al telefono lavora su tanti clienti alla volta. Con Alpwise sales sai chi chiamare, cosa gli hai proposto e a che punto è il contratto." />
       </div>
     </Scene>
   );
 }
 
-/** La segreteria: le schermate vere, con le linguette. */
-export function SalesOffice() {
+/** Il percorso di un cliente: quattro passi, ognuno nasce da quello prima. */
+export function SalesFlow() {
   return (
-    <Scene as="section" id="segreteria" className="al-section al-anchor bk-settings" aria-labelledby="segreteria-t">
+    <Scene as="section" id="percorso" className="al-section al-anchor lp-method" aria-labelledby="sales-flow-t">
+      <div className="al-container">
+        <Head label="Il percorso" title={<span id="sales-flow-t">Da dove entra un cliente a dove finisce.</span>} lead="Ogni passo nasce da quello prima ed è già compilato: la trattativa porta nome, telefono e offerte nel contratto." />
+        <ol className="lp-steps lp-steps-4" data-m="stagger">
+          {flow.map((s, i) => (
+            <li key={s.title} className="lp-step" style={{ '--i': i } as CSSProperties}>
+              <span className="lp-step-num" aria-hidden="true">{s.n}</span>
+              <div className="lp-step-body"><h3>{s.title}</h3><p>{s.text}</p><p><strong>Risultato: {s.result}</strong></p></div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </Scene>
+  );
+}
+
+/** Le schermate vere, con le linguette. */
+export function SalesScreens() {
+  return (
+    <Scene as="section" id="schermate" className="al-section al-anchor bk-settings" aria-labelledby="sales-screens-t">
       <div className="al-container">
         <div className="al-head">
-          <Kicker>Per la segreteria</Kicker>
-          <h2 id="segreteria-t">Una schermata sola per sapere chi deve cosa.</h2>
-          <p>Incassato, da incassare e scadute. Cerchi un allievo, un pagante o una causale, e segni un pagamento in due clic.</p>
+          <Kicker>Le schermate</Kicker>
+          <h2 id="sales-screens-t">Tutto il lavoro di un agente, pagina per pagina.</h2>
+          <p>Dalla prima chiamata al contratto attivo, passando per proposte e appuntamenti.</p>
         </div>
         <div data-m="fade-up">
-          <ShotTabs
-            label="Schermate della segreteria"
-           
-            tabs={[
-              { id: 'chi', label: 'Chi deve cosa', text: 'I numeri della scuola, i filtri per corso e mese e il sollecito alle scadute.', shot: shots.chiDeveCosa },
-              { id: 'quota', label: 'Una quota', text: 'Contanti, POS o bonifico, con IBAN e causale da copiare, e i solleciti già inviati.', shot: shots.quota },
-              { id: 'iscrizione', label: 'Nuova iscrizione', text: 'Allievo, corso e piano: le quote che nasceranno si vedono prima di confermare.', shot: shots.iscrizione },
-              { id: 'persone', label: 'Allievi e paganti', text: 'Ogni allievo ha il suo pagante. Importi l’elenco da Excel.', shot: shots.persone },
-              { id: 'corsi', label: 'Corsi e quote', text: 'Stagioni, corsi e piani di quota, con rate e scadenze.', shot: shots.corsi },
-            ]}
-          />
+          <ShotTabs label="Schermate di Alpwise sales" tabs={tabs} />
         </div>
-        <p className="bk-note">Schermate vere di Alpwise sales, con una scuola di esempio e nomi inventati.</p>
+        <p className="bk-note">Schermate vere di Alpwise sales, con clienti, telefoni e offerte inventati.</p>
       </div>
     </Scene>
   );
@@ -84,9 +86,8 @@ export function SalesFeatures() {
     <Scene as="section" className="al-section bk-portal" aria-labelledby="sales-feat-t">
       <div className="al-container">
         <div className="al-head">
-          <Kicker>Il lavoro noioso</Kicker>
-          <h2 id="sales-feat-t">Quello che prima si faceva a mano.</h2>
-          <p>Rate, scadenze e ricevute le calcola il sistema, la segreteria segue le persone.</p>
+          <Kicker>Meno copia e incolla</Kicker>
+          <h2 id="sales-feat-t">Quello che prima si riscriveva a mano.</h2>
         </div>
         <ul className="bk-features" data-m="stagger">
           {features.map((f, i) => (
@@ -102,23 +103,23 @@ export function SalesFeatures() {
   );
 }
 
-/** Per i genitori: il portale, dal telefono e dal computer. */
-export function SalesPortal() {
+/** La proposta su WhatsApp, dal telefono e dal computer. */
+export function SalesProposal() {
   return (
-    <Scene as="section" className="al-section bk-mobile" aria-labelledby="sales-portale-t">
+    <Scene as="section" className="al-section bk-mobile" aria-labelledby="sales-proposta-t">
       <div className="al-container bk-split bk-split-rev">
-        <div className="sales-portal-shots" data-m="stagger">
-          <PhoneShot shot={shots.mPortale} className="sales-phone" />
-          <LaptopShot shot={shots.portale} className="sales-desk" />
+        <div className="quota-portal-shots" data-m="stagger">
+          <PhoneShot shot={shots.mProposta} className="quota-phone" />
+          <LaptopShot shot={shots.proposta} className="quota-desk" />
         </div>
         <div className="bk-split-text" data-m="fade-up" style={d(150)}>
-          <Kicker className="lp-kicker-sub">Per i genitori</Kicker>
-          <h2 id="sales-portale-t" className="bk-h2">Pagare una quota è questione di un minuto.</h2>
-          <p className="bk-lead">Il genitore entra con un link ricevuto per email, senza password. Vede le quote di ogni figlio, scadute e in arrivo, sceglie quali pagare e scarica le ricevute.</p>
+          <Kicker className="lp-kicker-sub">La proposta</Kicker>
+          <h2 id="sales-proposta-t" className="bk-h2">Dal catalogo al PDF, pronto per WhatsApp.</h2>
+          <p className="bk-lead">Scegli una o più offerte del catalogo e il CRM crea il PDF per il cliente. Dal telefono si apre il menu Condividi con il file già allegato.</p>
           <ul className="bk-checks">
-            <li>Carta, Apple Pay, Google Pay o addebito SEPA</li>
-            <li>Oppure bonifico, con IBAN e causale già pronti</li>
-            <li>Lo stato cambia solo quando il pagamento è confermato</li>
+            <li>Una o più offerte nella stessa proposta</li>
+            <li>Dal computer il PDF si scarica e si apre la chat del cliente</li>
+            <li>L’invio resta un tuo gesto: nessun messaggio parte da solo</li>
           </ul>
         </div>
       </div>
@@ -126,41 +127,17 @@ export function SalesPortal() {
   );
 }
 
-/** Tre passi, in celle che condividono il bordo. */
-export function SalesSteps() {
-  return (
-    <Scene as="section" className="al-section lp-method" aria-labelledby="sales-steps-t">
-      <div className="al-container">
-        <Head label="Come funziona" title={<span id="sales-steps-t">Iscrivi, incassa, sollecita.</span>} lead="Le tre cose che la segreteria fa ogni mese." />
-        <ol className="lp-steps" data-m="stagger">
-          {steps.map((s, i) => (
-            <li key={s.title} className="lp-step" style={{ '--i': i } as CSSProperties}>
-              <span className="lp-step-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-              <div className="lp-step-body"><h3>{s.title}</h3><p>{s.text}</p></div>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </Scene>
-  );
-}
-
-/** Pagamenti e dati, in tre colonne. */
+/** Chi vede cosa, in tre colonne. */
 export function SalesTrust() {
-  const items = [
-    { t: 'Direttamente alla scuola', p: 'Ogni scuola ha il suo account Stripe, con la sua dashboard. Alpwise non incassa e non tiene i soldi di nessuno.' },
-    { t: 'Ogni scuola ha i suoi dati', p: 'Una scuola non vede mai i dati di un’altra, e il controllo è nel database, non solo nelle pagine.' },
-    { t: 'Niente fogli sparsi', p: 'Quote, pagamenti, solleciti e ricevute stanno nello stesso posto, con la data e chi ha fatto cosa.' },
-  ];
   return (
     <Scene as="section" className="al-section bk-trust" aria-labelledby="sales-trust-t">
       <div className="al-container">
         <div className="al-head">
-          <Kicker>Pagamenti e dati</Kicker>
-          <h2 id="sales-trust-t">I soldi e i dati restano alla scuola.</h2>
+          <Kicker>Chi vede cosa</Kicker>
+          <h2 id="sales-trust-t">Le regole stanno nel database, non solo nelle pagine.</h2>
         </div>
         <ul className="bk-trust-grid" data-m="stagger">
-          {items.map((it, i) => (
+          {trust.map((it, i) => (
             <li key={it.t} style={{ '--i': i } as CSSProperties}><h3>{it.t}</h3><p>{it.p}</p></li>
           ))}
         </ul>
@@ -185,11 +162,11 @@ export function SalesCta() {
     <Scene as="section" className="al-photo al-photo-mid bk-cta" aria-labelledby="sales-cta-t">
       <Image className="al-photo-img" src={photos.paese.src} alt="" fill sizes="100vw" />
       <div className="al-container bk-cta-body">
-        <h2 id="sales-cta-t"><Words>Proviamolo sulla tua scuola.</Words></h2>
-        <p data-m="fade-up" style={d(400)}>Ci racconti corsi, rate e come incassi oggi, e ti mostriamo come sarebbe la tua segreteria. Trenta minuti, senza impegno.</p>
+        <h2 id="sales-cta-t"><Words>Proviamolo sulla tua squadra.</Words></h2>
+        <p data-m="fade-up" style={d(400)}>Ci racconti come vendi oggi e quali offerte proponi, e ti mostriamo come sarebbe il tuo CRM. Trenta minuti, senza impegno.</p>
         <div className="bk-hero-actions" data-m="fade-up" style={d(550)}>
           <Button size="lg" href="/contatti">Prenota una prova</Button>
-          <Button size="lg" variant="glass" href="#segreteria">Rivedi come funziona</Button>
+          <Button size="lg" variant="glass" href="#percorso">Rivedi il percorso</Button>
         </div>
       </div>
     </Scene>

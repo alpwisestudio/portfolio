@@ -137,6 +137,10 @@ html,body{overflow-anchor:none}
 /* ── Come lavoriamo: tre celle con bordo condiviso, numero grande in alto, titolo e frase in basso ── */
 .lp-method{padding-top:0}
 .lp-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.lp-steps-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.lp-steps-4 .lp-step{justify-content:flex-start;min-height:340px}
+@media (max-width:1100px){.lp-steps-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.lp-steps-4{grid-template-columns:1fr}}
 .lp-step{position:relative;background:var(--bg);min-height:400px;padding:var(--space-8);display:flex;flex-direction:column;justify-content:space-between;gap:var(--space-12)}
 /* Al passaggio una riga azzurra entra dall'alto a sinistra e il numero si accende */
 .lp-step::before{content:"";position:absolute;left:-1px;right:-1px;top:-1px;height:2px;background:var(--primary);transform:scaleX(0);transform-origin:left;transition:transform var(--motion-slow) var(--ease-out)}

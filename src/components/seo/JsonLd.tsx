@@ -1,4 +1,4 @@
-import { contact, serviceHref, services, site, siteUrl, type Service } from '@/content/site';
+import { contact, serviceHref, services, site, siteUrl, socials, type Service } from '@/content/site';
 
 type Json = Record<string, unknown>;
 
@@ -14,6 +14,7 @@ export const websiteId = `${siteUrl}/#website`;
 
 /** Lo studio come attività locale: chi è, dove, cosa offre. I contatti compaiono solo quando sono reali. */
 export function organizationLd(): Json {
+  const sameAs = [...site.sameAs, ...socials.flatMap((x) => (x.href ? [x.href] : []))];
   return {
     '@context': 'https://schema.org',
     '@type': ['ProfessionalService', 'Organization'],
@@ -38,7 +39,7 @@ export function organizationLd(): Json {
     ...(contact.email && { email: contact.email }),
     ...(contact.phone && { telephone: contact.phone }),
     ...(contact.vat && { vatID: contact.vat }),
-    ...(site.sameAs.length && { sameAs: site.sameAs }),
+    ...(sameAs.length && { sameAs }),
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'customer service',

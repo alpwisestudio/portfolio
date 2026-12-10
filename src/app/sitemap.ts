@@ -6,8 +6,8 @@ const pages: { path: string; changeFrequency: 'monthly' | 'yearly'; priority: nu
   { path: '/', changeFrequency: 'monthly', priority: 1 },
   ...services.map((s) => ({ path: serviceHref(s), changeFrequency: 'monthly' as const, priority: 0.9 })),
   { path: '/book', changeFrequency: 'monthly', priority: 0.9 },
+  { path: '/quota', changeFrequency: 'monthly', priority: 0.9 },
   { path: '/sales', changeFrequency: 'monthly', priority: 0.9 },
-  { path: '/case-study', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/contatti', changeFrequency: 'yearly', priority: 0.8 },
 ];
 

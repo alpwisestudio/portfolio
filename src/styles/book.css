@@ -55,7 +55,7 @@
 .bk-phone-bar{position:relative;aspect-ratio:12 / 1;background:#000;border-radius:7% / 60% 60% 0 0;display:grid;place-items:center}
 .bk-phone-bar i{width:26%;height:62%;background:var(--ink-900);border-radius:999px}
 .bk-phone img{display:block;width:100%;height:auto;border-radius:0 0 9% / 0 0 4%}
-.bk-tour-phone{position:absolute;right:var(--space-8);bottom:calc(var(--space-8) * -1);width:min(24%,280px)}
+.bk-tour-phone{position:absolute;z-index:3;right:var(--space-8);bottom:calc(var(--space-8) * -1);width:min(24%,280px)}
 /* Punti: quadratino azzurro numerato sopra la parte del portale; l'etichetta compare accanto solo sul punto attivo. */
 .bk-pt{position:absolute;z-index:2;width:0;height:0;opacity:0;transition:opacity var(--motion-base) var(--ease-out)}
 .bk-pt.is-shown{opacity:1}
@@ -201,6 +201,6 @@
 /* ── Pagina /quota ── */
 .quota-portal-shots{position:relative;padding:0 0 var(--space-8) 0}
 .quota-desk{width:88%;margin-left:auto}
-.quota-phone{position:absolute;left:0;bottom:0;width:30%;max-width:220px}
+.quota-phone{position:absolute;left:0;bottom:0;z-index:2;width:30%;max-width:220px}
 @media (max-width:860px){.quota-portal-shots{display:grid;gap:var(--space-6);padding:0}.quota-desk{width:100%}.quota-phone{position:static;width:52%;max-width:240px;margin:0 auto;order:2}}
 .bk-tour{overflow-x:clip}

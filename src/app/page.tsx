@@ -19,6 +19,7 @@ export default function Home() {
         <Services />
         <CaseBook />
         <CaseBook variant="quota" />
+        <CaseBook variant="sales" />
         <Studio />
         <Faq />
       </main>

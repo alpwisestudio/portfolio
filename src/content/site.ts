@@ -75,6 +75,8 @@ export const photos = {
   varese: { src: '/photos/varese-sera.jpg', width: 1536, height: 1024, alt: 'Il lago di Varese all’imbrunire visto dal Campo dei Fiori, con il Monte Rosa all’orizzonte' },
   borgo: { src: '/photos/borgo-lago-sera.jpg', width: 1536, height: 1024, alt: 'Paese sul lago la sera, con le luci delle trattorie sull’acqua' },
   paese: { src: '/photos/paese-prealpi.jpg', width: 1536, height: 1024, alt: 'Paese delle Prealpi all’imbrunire, con le finestre accese' },
+  ponte: { src: '/photos/ponte-prealpi.jpg', width: 1536, height: 1024, alt: 'Prato di montagna con un ponticello di legno sul torrente, all’alba tra le Prealpi' },
+  terrazze: { src: '/photos/terrazze-sera.jpg', width: 1536, height: 1024, alt: 'Terrazzamenti con muretti a secco sopra il lago, al crepuscolo' },
   nebbia: { src: '/photos/lago-nebbia.jpg', width: 1024, height: 1024, alt: 'Lago nella nebbia del mattino tra le montagne' },
 };
 
@@ -112,7 +114,7 @@ export const services: Service[] = [
         title: 'Siti vetrina per attività locali a Gallarate e Varese',
         description: 'Siti vetrina su misura per negozi, ristoranti e studi tra Gallarate, Varese e Milano: design, testi, SEO locale, prenotazioni online e manutenzione. La prima chiacchierata è gratuita.',
       },
-      photo: 'consulenza',
+      photo: 'ponte',
       intro: 'Lo disegniamo su di te, lo scriviamo in italiano semplice e lo facciamo trovare a chi ti cerca in zona.',
       audience: {
         title: 'Se ti riconosci in una di queste.',
@@ -150,7 +152,7 @@ export const services: Service[] = [
         title: 'Gestionali su misura per PMI a Gallarate e Varese',
         description: 'Gestionali, portali e aree clienti su misura per PMI tra Gallarate, Varese e Milano. Al posto di Excel e messaggi sparsi, uno strumento costruito su come lavori.',
       },
-      photo: 'quaderno',
+      photo: 'terrazze',
       intro: 'Costruiamo lo strumento che segue il tuo modo di lavorare, non il contrario.',
       audience: {
         title: 'Se il lavoro vive in dieci posti diversi.',

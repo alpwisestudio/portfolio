@@ -7,12 +7,13 @@ import { cases } from '@/content/cases';
 // Cornice del browser (bk-browser), la stessa della pagina /book.
 import '@/styles/book.css';
 
-type Variant = 'portal' | 'site' | 'quota';
+type Variant = 'portal' | 'site' | 'quota' | 'sales';
 
 // `portal`: il gestionale visto dal ristoratore (home, Gestionali). `site`: il modulo dentro il sito del ristorante (Siti).
 // `quota`: Alpwise quota, la segreteria di una scuola.
 const book = cases.find((c) => c.id === 'book')!;
 const quota = cases.find((c) => c.id === 'quota')!;
+const sales = cases.find((c) => c.id === 'sales')!;
 const variants = {
   portal: { ...book },
   site: {
@@ -23,6 +24,7 @@ const variants = {
     what: 'Sito con prenotazioni',
   },
   quota: { ...quota },
+  sales: { ...sales },
 };
 
 /** Case study di un prodotto dello studio (Alpwise book o Alpwise quota): schermata vera sull'orizzonte, e a fianco il perché. */

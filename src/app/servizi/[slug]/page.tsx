@@ -40,6 +40,7 @@ export default async function ServicePage({ params }: Props) {
           <>
             <CaseBook variant={ex.kind === 'book-site' ? 'site' : 'portal'} />
             {ex.kind === 'book-portal' && <CaseBook variant="quota" />}
+            {ex.kind === 'book-portal' && <CaseBook variant="sales" />}
           </>
         )}
         <Faq items={s.page.faqs} lead="Quelle che ci fanno più spesso, alla prima chiacchierata." />

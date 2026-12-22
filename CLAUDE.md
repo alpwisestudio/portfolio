@@ -49,3 +49,17 @@ Restano separati: i **servizi** (siti, gestionali, AI) sono in `services` di `si
 ## Privacy e cookie
 
 Le pagine `/privacy` e `/cookie` descrivono quello che il codice fa davvero, con i dati in `legal` di `src/content/site.ts`. Quando aggiungi un servizio esterno (analytics, font remoti, mappe, video, widget, un nuovo fornitore per il form), un cookie o un dato raccolto, aggiorna nella stessa modifica le due pagine e `legal.updated`. Con cookie non tecnici o embed di terzi serve anche un banner di consenso, che deve bloccarli prima della scelta dell'utente.
+
+## Skill consigliata per l'interfaccia: modern-web-guidance
+
+Quando modifichi l'interfaccia (CSS, Tailwind, HTML/JSX, layout, grafica, animazioni, form, JS lato client) è consigliato usare la skill `modern-web-guidance:modern-web-guidance` di Google. Non è obbligatoria: se manca o l'utente non la vuole, lavora normalmente. La skill guida le tecniche web; per aspetto, token e componenti valgono le regole di questo repo.
+
+All'inizio di ogni sessione controlla se la skill è nel tuo elenco. Se manca, nella prima risposta consiglia di installarla, una volta sola e senza bloccare il lavoro, con questi comandi da scrivere in Claude Code:
+
+```
+/plugin marketplace add GoogleChrome/modern-web-guidance
+/plugin install modern-web-guidance@googlechrome
+/reload-plugins
+```
+
+Non installarla di tua iniziativa. Se c'è già, non dire niente.

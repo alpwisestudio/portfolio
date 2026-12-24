@@ -11,7 +11,7 @@ Le regole del design system sono in `design-system/`; token, classi `al-*`, comp
 - **Componenti**: usa quelli di `@alpwisestudio/ui` (`import { Button, Hero, Navbar } from '@alpwisestudio/ui'`) prima di scriverne di nuovi. I componenti riusabili vanno aggiunti nel pacchetto; quelli solo del sito restano in `src/components/landing` con classi in `src/styles/landing.css` oppure Tailwind sui token.
 - **Import CSS** (in `src/app/layout.tsx`, in quest'ordine): `@alpwisestudio/ui/styles.css` (font, token, componenti, movimento), `landing.css`, `movimento.css`, `home.css`, poi `globals.css` con le direttive Tailwind.
 - **Movimento**: usa `Scene`, `Words` (e gli altri) da `@/components/motion` e i token `motion-*`. Tutto visibile a riposo, `prefers-reduced-motion` rispettato. I componenti con hook hanno `'use client'`.
-- **Ritmo della home**: sezioni nere e Ora blu con testi bianchi (`.lp-orablu` con `data-theme="dark"`) divise sempre da `<Fade />`. Vedi `design-system/README.md`.
+- **Ritmo della home**: tutta sul nero Notte, senza sezioni con un fondo colorato. Vedi `design-system/README.md`.
 - **Tema**: `data-theme="dark"` (Scuro, default) o `data-theme="light"` (Chiaro) su `<html>`. Ogni schermata va verificata in entrambi.
 - **Colore**: nero Notte (`--night`, #06080B, fondo dello Scuro)/bianco + grigi freddi. Azzurro `primary` (`sky-700`) solo per azioni e stati attivi, e sopra l'azzurro il testo è **sempre bianco** (`on-primary`). In Chiaro i link usano `--link` (sky-700), mai `sky-500` come testo.
 - **Tipografia**: due font da Fontshare, Clash Display per i titoli (`--font-display`, peso 400, mai bold) e Switzer per i testi (`--font-sans`), caricati in `layout.tsx`. Niente serif. Etichette (`Kicker`) peso 500, frase normale, senza barra finale. Numeri, orari e date con `tabular-nums`.
@@ -33,7 +33,7 @@ public/devices/  MacBook Pro (61 fotogrammi, più quello fermo) e iPhone, resi d
 public/book/     schermate di Alpwise book (le rifà scripts/portfolio-shots.mjs di alpwise-book)
 public/sales/    schermate di Alpwise sales, il CRM (repo sky_crm; le rifà scripts/sales-shots.mjs, con sky_crm in locale e dati inventati)
 public/quota/    schermate di Alpwise quota (le rifanno scripts/quota-shots.mjs e quota-portal-shots.mjs, con quota in locale)
-src/styles/      landing.css (classi delle sezioni del sito), movimento.css (scroll, testi, hover), home.css (font, Ora blu, scene della home), book.css e prodotti.css (pagine dei prodotti e il loro movimento), demo.css (il "video" dei prodotti)
+src/styles/      landing.css (classi delle sezioni del sito), movimento.css (scroll, testi, hover), home.css (font e scene della home), book.css e prodotti.css (pagine dei prodotti e il loro movimento), demo.css (il "video" dei prodotti)
 src/components/motion/   motore di animazione (Scene, Words, Scramble…)
 src/components/landing/  sezioni della home e di Contatti (classi lp-* in landing.css)
 src/content/site.ts      testi e contatti (null = da fornire)

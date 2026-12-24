@@ -97,10 +97,10 @@ Foto con velo e griglia, vetro, orizzonte dietro le schermate dei prodotti. Nien
 
 - Pagine dei prodotti (`src/styles/prodotti.css`): i telefoni dei quattro passi si aprono da un mazzo, i MacBook si posano e la pagina al loro interno scorre, telefoni ed email si muovono a profondità diverse, i fili accendono i numeri. In `ShotTabs` il blocco resta fermo e lo scroll cambia le schermate (clic e frecce portano allo stesso punto). Su telefono e tablet, nel giro, la schermata si avvicina al punto che stai leggendo. Al passaggio del mouse le schermate si ingrandiscono sotto il puntatore.
 
-## Ritmo: nero e Ora blu
+## Ritmo: tutto nero
 
-- La home alterna sezioni nere (Notte) e Ora blu (`--orablu`, #2C4C7C) con testi bianchi. Una sezione blu è `<div data-theme="dark" className="lp-orablu">`; tra le due va sempre `<Fade to="blue|night" />`, mai uno stacco netto.
-- Sull’Ora blu il testo secondario è `--text-muted` o `--text-subtle` (ridefiniti lì, ≥ 4.5:1); link, focus e segni attivi sono bianchi, non azzurri. Mai bianchi caldi o avorio: `--brina` (#F2F6FC) è solo il fondo del tema Chiaro.
+- La home è tutta sul nero Notte (`--night`). A separare le sezioni sono lo spazio, le foto a tutta larghezza e le scene, mai un fondo colorato o una sfumatura.
+- Mai bianchi caldi o avorio: `--brina` (#F2F6FC) è solo il fondo del tema Chiaro.
 - Apertura: il titolo sta nel cielo e le cime gli passano davanti (`HeroVideo`, profilo in `public/video/rosa-cime.png`). Se cambia il video va rifatto anche il profilo.
 - Una scena diversa per sezione e un’idea per schermo. Dati di esempio dichiarati come tali.
 - Paesaggi solo della serie blu e notturna (`vetro`, `nuvole`, `notte`, `vetta` in `photos`), più il Rosa all’alba in apertura.

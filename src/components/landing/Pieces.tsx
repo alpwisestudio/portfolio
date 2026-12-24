@@ -8,10 +8,10 @@ import { useSteps } from '@/components/motion/hooks';
 import { photos } from '@/content/site';
 
 /** Una card della pila: a sinistra titolo e link alla pagina del prodotto, a destra un pezzo vero dell'interfaccia, grande e animato. */
-function Card({ i, className, theme = 'dark', title, href, link, photo, onReplay, children }: { i: number; className: string; theme?: 'light' | 'dark'; title: string; href?: string; link?: string; photo?: string; onReplay?: () => void; children: ReactNode }) {
+function Card({ i, className, title, href, link, photo, onReplay, children }: { i: number; className: string; title: string; href?: string; link?: string; photo?: string; onReplay?: () => void; children: ReactNode }) {
   return (
     <div className="lp-slot" style={{ '--i': i } as CSSProperties}>
-      <article data-theme={theme} className={cx('lp-card', className)} onPointerEnter={onReplay}>
+      <article data-theme="dark" className={cx('lp-card', className)} onPointerEnter={onReplay}>
         {photo && <Image className="lp-card-photo" src={photo} alt="" fill sizes="(max-width: 1264px) 100vw, 1200px" />}
         <div className="lp-card-text">
           <h3>{title}</h3>
@@ -52,7 +52,7 @@ const QUOTA = [900, 1100, 700] as const;
 function Payment() {
   const { ref, step, replay } = useSteps<HTMLDivElement>(QUOTA);
   return (
-    <Card i={1} theme="light" className="is-quota" title="La quota pagata si segna da sola." href="/quota" link="Alpwise quota" onReplay={replay}>
+    <Card i={1} className="is-quota" title="La quota pagata si segna da sola." href="/quota" link="Alpwise quota" onReplay={replay}>
       <div ref={ref} className="ui-quota">
         <small>Danza classica 2, dicembre</small>
         <strong className="ui-big">65,00 €</strong>

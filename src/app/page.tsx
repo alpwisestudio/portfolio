@@ -1,4 +1,3 @@
-import { Fade } from '@/components/landing/Fade';
 import { Faq } from '@/components/landing/Faq';
 import { Hero } from '@/components/landing/Hero';
 import { Intro } from '@/components/landing/Intro';
@@ -10,7 +9,7 @@ import { SiteNav } from '@/components/landing/SiteNav';
 import { Studio } from '@/components/landing/Studio';
 import { Talk } from '@/components/landing/Talk';
 
-/** Home: sezioni nere e Ora blu alternate, con un passaggio sfumato (Fade) a ogni cambio. */
+/** Home: tutta sul nero Notte. Il ritmo lo danno lo spazio, le foto e le scene, non il colore di fondo. */
 export default function Home() {
   return (
     <>
@@ -18,18 +17,12 @@ export default function Home() {
       <main>
         <Hero />
         <Intro />
-        <Fade to="blue" />
-        <div data-theme="dark" className="lp-orablu"><Talk /></div>
-        <Fade to="night" />
+        <Talk />
         <Services />
         <MacScene />
-        <Fade to="blue" />
-        <div data-theme="dark" className="lp-orablu"><Pieces /></div>
-        <Fade to="night" />
+        <Pieces />
         <Studio />
-        <Fade to="blue" />
-        <div data-theme="dark" className="lp-orablu"><Faq /></div>
-        <Fade to="night" />
+        <Faq />
       </main>
       <SiteFooter />
     </>

@@ -1,16 +1,12 @@
-/* Alpwise Studio: font, Ora blu e scene della home. Import dopo movimento.css. */
+/* Alpwise Studio: font e scene della home. Import dopo movimento.css. */
 
 /* ── Font: Clash Display per i titoli, Switzer per i testi (Fontshare, caricati da layout.tsx) ── */
 :root{
   --font-sans:var(--font-switzer),ui-sans-serif,system-ui,sans-serif;
   --font-display:var(--font-clash),var(--font-switzer),ui-sans-serif,system-ui,sans-serif;
-  /* Ora blu: il fondo delle sezioni che si alternano alle nere */
-  --orablu:#2C4C7C;
-  --orablu-line:#4A6A9A;
   /* Brina: il fondo del tema Chiaro, un bianco freddo che tende al blu */
   --brina:#F2F6FC;
   --brina-deep:#E1EAF6;
-  --card-ice:#C6D7EC;
   --brina-line:#CBD8E8;
 }
 :root:root :is(h1,h2,h3:not(.al-acc-h),.lp-statement,.lp-step-num,.al-service h3,.al-footer-tagline,.al-acc-lg .al-acc-btn,.lp-contact-big,.al-mnav-links a,.ui-big,.ui-num){font-family:var(--font-display);font-weight:400}
@@ -21,19 +17,7 @@
   --bg:var(--brina);--surface:var(--brina);--surface-raised:var(--white);--surface-sunken:var(--brina-deep);
   --line:var(--brina-line);--line-grid:var(--brina-line);--text:var(--night);--text-muted:#465266;--text-subtle:#5C6880;
 }
-.lp-orablu{
-  --bg:var(--orablu);--surface:var(--orablu);--line:var(--orablu-line);--line-grid:var(--orablu-line);
-  --text:var(--white);--text-muted:#D3DFEF;--text-subtle:#C3D2E8;--link:var(--white);--focus:var(--white);
-  background:var(--bg);color:var(--text);
-}
-.lp-orablu .lp-kicker-sub{color:var(--text-subtle)}
-
-/* ── Passaggi sfumati: notte → blu notte → ora blu ── */
-.lp-fade{--stops:var(--night) 0%,var(--deep-900) 28%,#14294D 62%,var(--orablu) 100%;height:clamp(220px,42vh,420px);margin-block:-1px;pointer-events:none}
-.lp-fade-blue{background:linear-gradient(180deg in oklab,var(--stops))}
-.lp-fade-night{background:linear-gradient(0deg in oklab,var(--stops))}
-
-/* Barra compatta: vetro più pieno, leggibile sia sul nero sia sull'Ora blu */
+/* Barra compatta: vetro più pieno, leggibile sopra testi e foto */
 .al-sticky.is-compact .al-nav::before,[data-theme="light"] .al-sticky.is-compact .al-nav::before{background:color-mix(in srgb,var(--bg) 90%,transparent)}
 .al-sticky.is-compact .al-nav,[data-theme="light"] .al-sticky.is-compact .al-nav{box-shadow:none}
 
@@ -91,7 +75,6 @@
 .lp-phone-bar i{position:absolute;left:50%;top:3cqw;width:25cqw;height:7.2cqw;margin-left:-12.5cqw;border-radius:4cqw;background:#000;box-shadow:0 0 0 .2cqw var(--ink-800)}
 
 /* ── Come lavoriamo: la conversazione ── */
-.lp-talk{padding-block:var(--space-12) var(--space-16)}
 .lp-talk-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:var(--space-16);align-items:center}
 .lp-talk h2{margin:0;font-size:clamp(40px,5vw,76px);line-height:1;max-width:12ch;color:var(--text)}
 .lp-talk-steps{list-style:none;margin:var(--space-16) 0 0;padding:0;max-width:520px}
@@ -163,13 +146,12 @@
 }
 
 /* ── Pezzi d'interfaccia: quattro card che si impilano, con spazio attorno ── */
-.lp-pieces{padding-block:var(--space-8) var(--space-16)}
 .lp-pieces-t{margin:0 0 var(--space-16);font-size:clamp(40px,5vw,76px);line-height:1;max-width:14ch;color:var(--text)}
 .lp-stack{--n:4;--step:18px;display:flex;flex-direction:column;gap:var(--space-6)}
 .lp-slot{width:min(1200px,100%);margin-inline:auto}
 .lp-card{position:relative;isolation:isolate;overflow:hidden;height:max(520px,min(640px,74svh));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:var(--space-12);padding:var(--space-12);color:var(--text);transform-origin:50% 0}
-.lp-card.is-book{background:var(--night)}
-.lp-card.is-quota{background:var(--card-ice)}
+.lp-card.is-book{background:var(--ink-800)}
+.lp-card.is-quota{--line:var(--ink-600);background:var(--ink-700)}
 .lp-card.is-sales{background:var(--deep-900)}
 .lp-card-text{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:var(--space-3)}
 .lp-card h3{margin:0;font-size:clamp(30px,3.7vw,56px);line-height:1.02;letter-spacing:-.03em;max-width:12ch;text-wrap:balance}
@@ -221,7 +203,7 @@
 .ui-pay.is-paid span:first-child{transform:translateY(-100%)}
 .ui-pay svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2}
 .ui-pay.is-press,.ui-make.is-press{scale:.97}
-.ui-meter{position:relative;display:flex;justify-content:space-between;margin-top:var(--space-6);padding-bottom:var(--space-3);font:400 15px/22px var(--font-sans);font-variant-numeric:tabular-nums;color:var(--text-muted);border-bottom:4px solid var(--brina-line)}
+.ui-meter{position:relative;display:flex;justify-content:space-between;margin-top:var(--space-6);padding-bottom:var(--space-3);font:400 15px/22px var(--font-sans);font-variant-numeric:tabular-nums;color:var(--text-muted);border-bottom:4px solid var(--line)}
 .ui-meter i{position:absolute;left:0;right:0;bottom:-4px;height:4px;background:var(--success);transform-origin:left}
 
 .ui-sales{position:relative;width:100%;max-width:600px;height:360px;margin-inline:auto}
@@ -248,13 +230,7 @@
 /* ── Studio: la notte sulle Alpi ── */
 .lp-studio .al-photo-img{object-position:50% 60%}
 
-/* ── Domande sull'Ora blu ── */
-.lp-orablu .lp-faq{padding-block:var(--space-8) var(--space-16)}
 [data-theme="light"] .al-acc-n{color:var(--text-subtle)}
-
-@media (max-width:767px){
-  .lp-orablu .al-section{padding-inline:16px}
-}
 
 @media (prefers-reduced-motion:no-preference){
   @keyframes lp-msg-in{from{opacity:0;transform:translateY(10px) scale(.96)}}

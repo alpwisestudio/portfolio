@@ -19,7 +19,7 @@ export default function GraziePage() {
       <SiteNav />
       <main>
         <Scene as="header" className="al-photo lp-hero lp-hero-page lp-svc-hero">
-          <Image className="al-photo-img" src={photos.lago.src} alt="" fill priority sizes="100vw" />
+          <Image className="al-photo-img" src={photos.notte.src} alt="" fill priority sizes="100vw" />
           <div className="al-container lp-page-body">
             <div data-m="fade" style={d(100)}><Kicker className="lp-hero-kicker">Messaggio inviato</Kicker></div>
             <h1 style={d(200)}><Words>Grazie, ci sentiamo presto.</Words></h1>

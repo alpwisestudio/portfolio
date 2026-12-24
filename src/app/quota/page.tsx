@@ -8,6 +8,7 @@ import {
 } from '@/components/book/QuotaLanding';
 import { faqLd } from '@/components/seo/JsonLd';
 import { faqs } from '@/content/quota';
+import { QuotaDemo } from '@/components/book/demos';
 
 const seo = {
   path: '/quota',
@@ -25,6 +26,7 @@ export default function QuotaPage() {
         <QuotaHero />
         <QuotaTour />
         <QuotaIntro />
+        <QuotaDemo />
         <QuotaOffice />
         <QuotaFeatures />
         <QuotaPortal />

@@ -44,7 +44,7 @@ export function ServiceAudience({ service: s }: { service: Service }) {
   return (
     <Scene as="section" className="al-section lp-svc" aria-label="Per chi è">
       <div className="al-container">
-        <Head label="Per chi è" title={a.title} lead={a.lead} />
+        <Head label="Per chi è" title={<Words>{a.title}</Words>} lead={a.lead} />
         <Cells items={a.items} />
       </div>
     </Scene>
@@ -56,7 +56,7 @@ export function ServiceIncluded({ service: s }: { service: Service }) {
   return (
     <Scene as="section" className="al-section lp-svc" aria-label="Cosa ottieni">
       <div className="al-container">
-        <Head label="Cosa ottieni" title="Cosa c’è dentro." lead="Ogni voce la decidiamo con te: prendi solo quello che ti serve." />
+        <Head label="Cosa ottieni" title={<Words>Cosa c’è dentro.</Words>} lead="Ogni voce la decidiamo con te: prendi solo quello che ti serve." />
         <ol className="lp-gets" data-m="stagger">
           {s.points.map((p, i) => (
             <li key={p.title} className="lp-get" style={{ '--i': i } as CSSProperties}>
@@ -75,7 +75,7 @@ export function ServiceApproach({ title, lead, items }: { title: string; lead: s
   return (
     <Scene as="section" className="al-section lp-svc" aria-label="Come la pensiamo">
       <div className="al-container">
-        <Head label="Come la pensiamo" title={title} lead={lead} />
+        <Head label="Come la pensiamo" title={<Words>{title}</Words>} lead={lead} />
         <Cells items={items} />
       </div>
     </Scene>
@@ -86,7 +86,7 @@ export function ServiceApproach({ title, lead, items }: { title: string; lead: s
 export function ServiceCta({ service: s }: { service: Service }) {
   return (
     <Scene as="section" className="al-photo lp-studio lp-svc-cta" aria-labelledby="svc-cta-t">
-      <Image className="al-photo-img" src={photos.lago.src} alt="" fill sizes="100vw" />
+      <Image className="al-photo-img" src={photos.notte.src} alt="" fill sizes="100vw" />
       <div className="al-container lp-studio-body">
         <div className="lp-studio-title">
           <Kicker className="lp-studio-kicker">Parliamone</Kicker>

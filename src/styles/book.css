@@ -9,19 +9,17 @@
 .bk-browser-bar span{margin-left:10px;padding:3px 10px;border:1px solid var(--ink-700);font:400 12px/16px var(--font-sans);font-variant-numeric:tabular-nums;color:var(--grey-300);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .bk-browser img{display:block;width:100%;height:auto}
 
-/* Portatile 2D: tutte le misure sono frazioni della larghezza (cqw) */
-.lap{container-type:inline-size;margin:0;position:relative}
-.lap-lid{padding:0 3cqw}
-.lap-bezel{display:flex;flex-direction:column;padding:1.1cqw 1.4cqw 1.5cqw;background:var(--night);border:.25cqw solid var(--ink-600);border-bottom:0;border-radius:2.6cqw 2.6cqw 0 0}
-.lap-menubar{position:relative;flex:none;height:2.2cqw;background:#000}
-.lap-notch{position:absolute;left:50%;top:0;width:10.5cqw;height:2.2cqw;margin-left:-5.25cqw;background:var(--night);border-radius:0 0 1.1cqw 1.1cqw;display:grid;place-items:center}
-.lap-notch b{width:.75cqw;height:.75cqw;border-radius:50%;background:var(--ink-700);box-shadow:0 0 0 .15cqw var(--ink-800)}
-.lap-screen{position:relative;overflow:hidden;background:var(--ink-900);aspect-ratio:16/10}
-.lap-screen img{display:block;width:100%;height:100%;object-fit:cover}
+/* Portatile: MacBook reso in Blender, aperto e fermo (Laptop.tsx) */
+.lap{position:relative;isolation:isolate;margin:0;width:100%}
+.lap-body{position:absolute;max-width:none}
+.lap-screen{position:absolute;overflow:hidden;background:var(--night)}
+.lap-screen>img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+/* Lente: al passaggio la schermata si ingrandisce attorno al puntatore */
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .lap-screen.is-lens img{transform-origin:var(--mx,50%) var(--my,50%);transition:transform 700ms var(--ease-out)}
+  .lap-screen.is-lens:hover img{transform:scale(1.6)}
+}
 .lap-screen .bk-tour-screens{width:100%;height:100%;aspect-ratio:auto}
-.lap-base{position:relative;height:2cqw;background:linear-gradient(var(--grey-400),var(--grey-500));border-radius:0 0 2.4cqw 2.4cqw;box-shadow:0 2cqw 3cqw -1.5cqw rgba(0,0,0,.6)}
-.lap-base i{position:absolute;left:50%;top:0;width:13cqw;height:.7cqw;margin-left:-6.5cqw;background:var(--ink-600);border-radius:0 0 1cqw 1cqw}
-.lap-base::before{content:"";position:absolute;left:-1.5cqw;right:-1.5cqw;top:0;bottom:0;background:inherit;border-radius:inherit;z-index:-1}
 
 /* ── Apertura ── */
 .bk-hero{margin-top:calc(-1 * var(--nav-h));padding-top:var(--nav-h);color:var(--white);overflow:hidden}
@@ -49,12 +47,10 @@
 .bk-tour-screen{position:absolute;inset:0}
 .bk-tour-screen:not(.is-on){display:none}
 .bk-tour-shot{object-fit:cover;object-position:top}
-/* Smartphone 2D: stessa cornice del portatile (Notte, bordo ink-600), isola nella barra nera in alto */
+/* Telefono: l'iPhone reso in Blender (Phone in Devices.tsx, classi lp-phone in home.css) */
 .bk-phone{margin:0}
-.bk-phone-frame{padding:3.6%;background:var(--night);border:1px solid var(--ink-600);border-radius:13% / 6%;box-shadow:var(--shadow-overlay)}
-.bk-phone-bar{position:relative;aspect-ratio:12 / 1;background:#000;border-radius:7% / 60% 60% 0 0;display:grid;place-items:center}
-.bk-phone-bar i{width:26%;height:62%;background:var(--ink-900);border-radius:999px}
-.bk-phone img{display:block;width:100%;height:auto;border-radius:0 0 9% / 0 0 4%}
+.bk-phone .lp-phone{max-width:none}
+.bk-phone-shot{display:block;flex:1;min-height:0;width:100%;object-fit:cover;object-position:top}
 .bk-tour-phone{position:absolute;z-index:3;right:var(--space-8);bottom:calc(var(--space-8) * -1);width:min(24%,280px)}
 /* Punti: quadratino azzurro numerato sopra la parte del portale; l'etichetta compare accanto solo sul punto attivo. */
 .bk-pt{position:absolute;z-index:2;width:0;height:0;opacity:0;transition:opacity var(--motion-base) var(--ease-out)}
@@ -73,7 +69,8 @@
 .bk-pt.is-active .bk-pt-n{animation:bk-pt-ring 1600ms var(--ease-out) infinite}
 @keyframes bk-pt-ring{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--sky-400) 70%,transparent)}100%{box-shadow:0 0 0 12px transparent}}
 /* Versione ferma: schermata con i punti e, accanto, le spiegazioni numerate. */
-.bk-tour-static{padding-top:var(--space-32)}
+.bk-tour-static{padding:var(--space-32) var(--space-8) 0}
+@media (min-width:1424px){.bk-tour-static{padding-inline:0}}
 .bk-tour-block{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:var(--space-8);align-items:start;margin-top:var(--space-12)}
 .bk-tour-static .bk-pt{opacity:1}
 .bk-tour-notes{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
@@ -86,7 +83,7 @@
   .bk-tour-stage{padding:0 16px}
   .bk-tour-frame{width:100%}
   .bk-tour-phone{position:relative;right:auto;bottom:auto;width:62%;margin:calc(var(--space-20) * -1) auto 0}
-  .bk-tour-static{padding-top:var(--space-20)}
+  .bk-tour-static{padding:var(--space-20) 16px 0}
   .bk-pt-n{left:-9px;top:-9px;width:18px;height:18px;font-size:11px;box-shadow:0 0 0 3px rgba(6,8,11,.45)}
 }
 /* Da computer: la sezione è alta (--n punti) e il contenuto resta fermo sullo schermo. La finestra sale dalla foto
@@ -95,7 +92,7 @@
   .bk-hero-body{padding-bottom:calc(30svh + var(--space-16))}
   .bk-tour{--z:0;height:calc(100svh * (1.5 + var(--n) * .6));margin-top:-30svh;background:linear-gradient(transparent 0 30svh,var(--bg) 30svh)}
   .bk-tour-sticky{position:sticky;top:0;height:100svh;display:grid;place-items:center;padding-top:var(--nav-h)}
-  .bk-tour-stage{max-width:none;padding:0;width:min(1360px,calc(100vw - 2 * var(--space-8)),calc((100svh - var(--nav-h) - var(--space-8) - 36px) * 1.6));transform:translateY(calc((1 - var(--z)) * 6svh)) scale(calc(.7 + .3 * var(--z)))}
+  .bk-tour-stage{max-width:none;padding:0;width:min(1360px,calc(100vw - 2 * var(--space-8)),calc((100svh - var(--nav-h) - var(--space-12)) * 1.6));transform:translateY(calc((1 - var(--z)) * 6svh)) scale(calc(.7 + .3 * var(--z)))}
   .bk-tour-frame{width:100%;overflow:visible}
   .bk-tour-screens{overflow:hidden}
   .bk-tour-screen:not(.is-on){display:block;pointer-events:none}
@@ -110,7 +107,7 @@
   .bk-pt-card{transform:translateY(6px) scale(.96);filter:blur(4px);transition:opacity 400ms var(--ease-out),transform 500ms cubic-bezier(.34,1.56,.64,1),filter 400ms var(--ease-out)}
   .bk-pt.is-right .bk-pt-card,.bk-pt.is-left .bk-pt-card{transform:translateY(6px) scale(.96)}
   .bk-pt.is-active .bk-pt-card{filter:none;transform:none;transition-delay:250ms}
-  .bk-tour-phone{right:calc(var(--space-8) * -1);bottom:calc(var(--space-8) * -1);width:22%;opacity:calc(1 - var(--z) * 3);transform:translateY(calc(var(--z) * 30%))}
+  .bk-tour-phone{right:calc(var(--space-8) * -1);bottom:calc(var(--space-8) * -1);width:22%;opacity:calc(2 - var(--z) * 2.6);transform:translateY(calc(var(--z) * 30%))}
   .bk-tour-static{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 }
 
@@ -131,10 +128,9 @@
 .bk-intro .lp-kicker-sub{margin-bottom:var(--space-12)}
 
 /* ── Per i clienti: quattro passi ── */
-.bk-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-6)}
+.bk-steps{--gut:var(--space-8);list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-6)}
 .bk-step p{margin:var(--space-4) 0 0;font:400 20px/28px var(--font-sans);letter-spacing:-.01em;color:var(--text)}
-@media (hover:hover){.bk-step .bk-phone{transition:transform var(--motion-slow) var(--ease-out)}.bk-step:hover .bk-phone{transform:translateY(-8px)}}
-@media (max-width:1023px){.bk-steps{grid-template-columns:repeat(4,minmax(220px,1fr));overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:var(--space-4);margin-inline:-16px;padding-inline:16px}.bk-step{scroll-snap-align:start}}
+@media (max-width:1023px){.bk-steps{grid-template-columns:repeat(4,minmax(220px,1fr));overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:var(--space-4);margin-inline:calc(-1 * var(--gut));padding-inline:var(--gut);scroll-padding-inline:var(--gut)}.bk-step{scroll-snap-align:start}}
 
 
 /* ── Portale: funzioni ── */
@@ -151,32 +147,40 @@
 .bk-mobile-phones .is-b{margin-top:var(--space-12)}
 .bk-mobile-phones .is-c{margin-top:var(--space-6)}
 
-/* ── Linguette con le schermate ── */
-.bk-tabs{display:grid;grid-template-columns:minmax(240px,3fr) minmax(0,9fr);gap:var(--space-8);align-items:start}
+/* ── Linguette con le schermate ──
+   Con il movimento attivo il blocco resta fermo e le schermate cambiano scorrendo: vedi prodotti.css. */
+.bk-tabs-pin{display:grid;grid-template-columns:minmax(240px,3fr) minmax(0,9fr);gap:var(--space-8);align-items:center}
 .bk-tablist{display:flex;flex-direction:column;border-top:1px solid var(--line)}
-.bk-tab{all:unset;box-sizing:border-box;display:grid;grid-template-columns:32px 1fr;gap:2px 8px;padding:16px 12px 16px 14px;border-bottom:1px solid var(--line);border-left:2px solid transparent;cursor:pointer;transition:background var(--motion-fast),border-color var(--motion-base)}
-.bk-tab:hover{background:var(--surface)}
+.bk-tab{all:unset;box-sizing:border-box;position:relative;display:grid;grid-template-columns:32px 1fr;gap:0 8px;padding:14px 12px 14px 14px;border-bottom:1px solid var(--line);cursor:pointer;transition:background var(--motion-fast)}
+.bk-tab::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--primary);transform:scaleY(0);transform-origin:top}
+.bk-tab[aria-selected="true"]::before{transform:none}
+.bk-tab:hover,.bk-tab[aria-selected="true"]{background:var(--surface)}
 .bk-tab:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
-.bk-tab[aria-selected="true"]{border-left-color:var(--primary);background:var(--surface)}
 .bk-tab-n{grid-row:span 2;font:400 14px/26px var(--font-sans);font-variant-numeric:tabular-nums;color:var(--text-subtle)}
 .bk-tab[aria-selected="true"] .bk-tab-n{color:var(--link)}
 .bk-tab-l{font:400 20px/26px var(--font-sans);letter-spacing:-.01em;color:var(--text)}
 .bk-tab-t{font-size:14px;line-height:20px;color:var(--text-muted)}
-.bk-tabpanel:not([hidden]){animation:al-fade-up var(--motion-base) var(--ease-out) both}
+.bk-tabpanel{position:absolute;inset:0;visibility:hidden;background:var(--night)}
+.bk-tabpanel.is-prev{visibility:visible;z-index:1}
+.bk-tabpanel.is-on{visibility:visible;z-index:2}
+.bk-tabpanel img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.bk-tab-big{display:none}
 @media (max-width:1023px){
-  .bk-tabs{grid-template-columns:1fr;gap:var(--space-6)}
-  .bk-tablist{flex-direction:row;overflow-x:auto;border-top:0;border-bottom:1px solid var(--line)}
-  .bk-tab{flex:none;display:flex;border:0;border-bottom:2px solid transparent;padding:12px 14px}
-  .bk-tab[aria-selected="true"]{border-bottom-color:var(--primary);background:transparent}
+  .bk-tabs-pin{grid-template-columns:minmax(0,1fr);gap:var(--space-6)}
+  .bk-tablist{--gut:var(--space-8);flex-direction:row;overflow-x:auto;scrollbar-width:none;border-top:0;border-bottom:1px solid var(--line);margin-inline:calc(-1 * var(--gut));padding-inline:var(--gut)}
+  .bk-tab{flex:none;display:flex;border:0;padding:12px 14px}
+  .bk-tab:first-child{padding-left:0}
+  .bk-tab,.bk-tab:hover,.bk-tab[aria-selected="true"]{background:transparent}
+  .bk-tab::before{top:auto;right:0;bottom:0;width:auto;height:2px;transform:scaleX(0);transform-origin:left}
   .bk-tab-n,.bk-tab-t{display:none}
   .bk-tab-l{font-size:16px;line-height:22px}
+  .bk-tab-big{display:block;min-height:112px;margin:var(--space-6) 0 0;font:400 20px/28px var(--font-sans);letter-spacing:-.01em;color:var(--text);text-wrap:pretty}
+  .bk-tab-big b{display:block;margin-bottom:var(--space-1);font:400 14px/20px var(--font-sans);font-variant-numeric:tabular-nums;color:var(--link)}
 }
 
 /* ── Email ── */
 .bk-emails-pair{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-6);align-items:start}
 .bk-emails-pair>:nth-child(2){margin-top:var(--space-16)}
-.bk-email{max-height:640px;border-radius:24px}
-.bk-email img{border-radius:18px}
 
 /* ── Privacy ── */
 .bk-trust-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-6)}
@@ -196,7 +200,7 @@
 .bk-cta p{margin:var(--space-6) 0 0;font:300 20px/30px var(--font-sans);color:rgba(255,255,255,.86);max-width:44ch}
 @media (max-width:767px){.bk-cta-body{padding:var(--space-20) 16px}.bk-cta h2{font-size:40px;line-height:42px}}
 
-@media (prefers-reduced-motion:reduce){.bk-tabpanel:not([hidden]),.bk-step .bk-phone{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){.bk-step .bk-phone{animation:none!important;transition:none!important}}
 
 /* ── Pagina /quota ── */
 .quota-portal-shots{position:relative;padding:0 0 var(--space-8) 0}
@@ -204,3 +208,6 @@
 .quota-phone{position:absolute;left:0;bottom:0;z-index:2;width:30%;max-width:220px}
 @media (max-width:860px){.quota-portal-shots{display:grid;gap:var(--space-6);padding:0}.quota-desk{width:100%}.quota-phone{position:static;width:52%;max-width:240px;margin:0 auto;order:2}}
 .bk-tour{overflow-x:clip}
+
+/* Margini laterali su telefono: 16px, come il resto del sito */
+@media (max-width:767px){.bk-steps,.bk-tablist{--gut:16px}}

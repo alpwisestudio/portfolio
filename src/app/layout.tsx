@@ -1,10 +1,17 @@
+import localFont from 'next/font/local';
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import { JsonLd, organizationLd, websiteLd } from '@/components/seo/JsonLd';
 import { site, siteUrl } from '@/content/site';
 import '@alpwisestudio/ui/styles.css';
 import '../styles/landing.css';
+import '../styles/movimento.css';
+import '../styles/home.css';
 import './globals.css';
+
+// Font da Fontshare (licenza in src/assets/fonts/fontshare/FFL.txt): Clash Display per i titoli, Switzer per i testi.
+const display = localFont({ src: '../assets/fonts/fontshare/ClashDisplay-Variable.woff2', weight: '200 700', variable: '--font-clash', display: 'swap' });
+const text = localFont({ src: '../assets/fonts/fontshare/Switzer-Variable.woff2', weight: '100 900', variable: '--font-switzer', display: 'swap' });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -51,7 +58,7 @@ export const viewport: Viewport = { themeColor: '#06080B' };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="it" data-theme="dark" suppressHydrationWarning>
+    <html lang="it" data-theme="dark" className={`${display.variable} ${text.variable}`} suppressHydrationWarning>
       <head>
         {/* Prima del primo disegno: nasconde gli elementi che entreranno animati, così non si vedono fermi e poi sparire.
             Niente con meno movimento; se dopo 3 secondi le animazioni non sono partite (JS fermo) mostra tutto. */}

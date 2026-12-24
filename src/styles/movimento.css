@@ -1,0 +1,132 @@
+/* Alpwise Studio: movimento del sito (scroll, testi, sezioni, hover). Import dopo landing.css.
+   Solo CSS sopra il motore Scene/Words. Tre regole:
+   1. a riposo tutto è visibile: gli ingressi usano `backwards`, così a fine animazione gli hover restano liberi;
+   2. le animazioni legate allo scroll stanno in @supports: dove mancano la pagina è ferma e completa;
+   3. tutto ciò che si muove sta in prefers-reduced-motion:no-preference. */
+
+@keyframes lp-unmask{from{clip-path:inset(-.2em -1em 100% -1em);translate:0 60%}to{clip-path:inset(-.2em -1em -.2em -1em);translate:0 0}}
+@keyframes lp-grow-x{from{scale:0 1}to{scale:1 1}}
+@keyframes lp-light{from{color:var(--text-subtle)}to{color:var(--text)}}
+@keyframes lp-screen-open{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+@keyframes lp-arrow{0%{transform:none}45%{transform:translateX(130%)}46%{transform:translateX(-130%)}100%{transform:none}}
+@keyframes lp-photo-par{from{translate:0 -6%}to{translate:0 6%}}
+@keyframes lp-hero-par{to{translate:0 14%;scale:1.06}}
+@keyframes lp-open{from{clip-path:inset(12% 8% 0)}to{clip-path:inset(0)}}
+@keyframes lp-settle{from{translate:0 56px;scale:.92}to{translate:0 0;scale:1}}
+
+/* ── Avanzamento della lettura: filo azzurro in cima, si riempie con lo scroll ── */
+.lp-progress{display:none}
+
+/* ── Prodotti: schermate sovrapposte ── */
+.lp-screen{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;visibility:hidden;z-index:0}
+.lp-screen.is-prev{visibility:visible;z-index:1}
+.lp-screen.is-on{visibility:visible;z-index:2}
+/* ── Servizi: al passaggio la riga si apre sulla foto del servizio, dal centro ── */
+@media (hover:hover){
+  .lp-rows a.al-service{isolation:isolate}
+  .lp-rows a.al-service::before{content:"";position:absolute;inset:0 calc(-1 * var(--space-6));z-index:-1;pointer-events:none;background-position:center;background-size:cover;clip-path:inset(50% 0)}
+  .is-play .lp-rows a.al-service::before{background-image:linear-gradient(90deg,rgba(6,8,11,.62),rgba(6,8,11,.42)),var(--row-photo)}
+  .lp-rows a.al-service:nth-child(1){--row-photo:var(--row-photo-1)}
+  .lp-rows a.al-service:nth-child(2){--row-photo:var(--row-photo-2)}
+  .lp-rows a.al-service:nth-child(3){--row-photo:var(--row-photo-3)}
+  .lp-rows a.al-service:hover::before{clip-path:inset(0)}
+  .lp-rows a.al-service:hover :is(h3,.al-service-n,.al-service-d){color:var(--white)}
+}
+
+/* ── Celle dei servizi e voci "cosa ottieni": stesso filo dei passi del metodo ── */
+.lp-cell,.lp-get{position:relative}
+.lp-cell::before,.lp-get::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:var(--primary);transform:scaleX(0);transform-origin:left}
+.lp-get::before{top:auto;bottom:-1px;height:1px}
+@media (hover:hover){:is(.lp-cell,.lp-get):hover::before{transform:none}}
+
+/* ── Bottoni: il colore sale dal basso, la freccia esce e rientra ── */
+.al-btn:is(.al-btn-primary,.al-btn-glass,.al-btn-outline){background-repeat:no-repeat;background-position:bottom;background-size:100% 0%}
+.al-btn-primary,.al-btn-primary:hover{background-color:var(--primary);background-image:linear-gradient(var(--primary-hover),var(--primary-hover))}
+.al-btn-glass{background-image:linear-gradient(var(--white),var(--white))}
+.al-btn-outline{background-image:linear-gradient(var(--text),var(--text))}
+.al-btn .al-arr{overflow:hidden}
+@media (hover:hover){
+  .al-btn:is(.al-btn-primary,.al-btn-glass,.al-btn-outline):hover:not([disabled]){background-size:100% 100%}
+  .al-btn-glass:hover:not([disabled]){color:var(--black);border-color:var(--white)}
+  .al-btn-outline:hover:not([disabled]){color:var(--bg)}
+}
+
+/* ── Link di navbar e footer: il filo si traccia sotto ── */
+a.al-nav-item{position:relative}
+a.al-nav-item::after{content:"";position:absolute;left:10px;right:10px;bottom:0;height:1px;background:var(--primary);transform:scaleX(0);transform-origin:left}
+.al-nav-clear a.al-nav-item::after{background:var(--white)}
+a.al-nav-item:is(:hover,:focus-visible)::after{transform:none}
+.al-footer .al-tree a,.al-footer .lp-top{background:linear-gradient(currentColor,currentColor) no-repeat left bottom / 0% 1px}
+.al-footer :is(.al-tree a,.lp-top):is(:hover,:focus-visible){background-size:100% 1px}
+
+.lp-letters{white-space:nowrap}
+
+@media (prefers-reduced-motion:no-preference){
+  /* Prima che la Scene parta: stesso stato iniziale delle animazioni (vedi m-wait in landing.css) */
+  .m-wait .al-scene:not(.is-play):not(.is-armed) :is(.al-head>.al-kicker,.al-head>p,.lp-kicker-sub,.al-service,.al-acc-item){opacity:0}
+
+  /* ── Transizioni degli hover ── */
+  .al-btn{transition:background-size 360ms var(--ease-out),background-color var(--motion-fast),border-color 240ms,color 240ms,transform var(--motion-fast)}
+  .al-btn:active:not([disabled]){transform:scale(.98)}
+    a.al-nav-item::after{transition:transform var(--motion-base) var(--ease-out)}
+  .al-footer .al-tree a,.al-footer .lp-top{transition:background-size var(--motion-base) var(--ease-out),color var(--motion-fast)}
+  @media (hover:hover){
+    .al-btn:hover .al-arr svg{animation:lp-arrow 480ms var(--ease-in-out)}
+    .lp-rows a.al-service::before{transition:clip-path 600ms var(--ease-out)}
+    .lp-rows a.al-service :is(h3,.al-service-n){transition:transform var(--motion-slow) var(--ease-out),color var(--motion-base)}
+  }
+
+  /* ── Testi: etichetta, frase dell'intestazione ── */
+  :is(.is-play,.is-armed) :is(.al-head>.al-kicker,.lp-kicker-sub){animation:al-fade-up var(--motion-base) var(--ease-out) backwards}
+  :is(.is-play,.is-armed) .al-head>p{animation:al-fade-up var(--motion-base) var(--ease-out) 300ms backwards}
+
+  /* ── Come lavoriamo: i numeri escono dalla maschera ── */
+  :is(.is-play,.is-armed) .lp-step-num{animation:lp-unmask var(--motion-slow) var(--ease-out) calc(300ms + var(--i,0) * 120ms) backwards}
+
+  /* ── Servizi: riga dopo riga, il titolo esce dalla maschera ── */
+  .lp-rows a.al-service{--row:0ms}
+  .lp-rows a.al-service:nth-child(2){--row:130ms}
+  .lp-rows a.al-service:nth-child(3){--row:260ms}
+  :is(.is-play,.is-armed) .lp-rows .al-service h3{animation:lp-unmask 1000ms var(--ease-out) var(--row) backwards}
+  :is(.is-play,.is-armed) .lp-rows .al-service-n{animation:al-fade var(--motion-base) linear calc(var(--row) + 150ms) backwards}
+  :is(.is-play,.is-armed) .lp-rows .al-service-d{animation:al-fade-up var(--motion-base) var(--ease-out) calc(var(--row) + 300ms) backwards}
+
+  /* ── Prodotti: la schermata nuova sale sopra la vecchia, il telefono un attimo dopo ── */
+  .lp-screen.is-opening{animation:lp-screen-open 700ms var(--ease-in-out) backwards}
+  .lp-phone-shots .lp-screen.is-opening{animation-delay:120ms}
+
+  /* ── Domande: una riga dopo l'altra ── */
+  :is(.is-play,.is-armed) .al-acc-item{animation:al-fade-up var(--motion-base) var(--ease-out) backwards}
+  :is(.is-play,.is-armed) .al-acc-item:nth-child(2){animation-delay:90ms}
+  :is(.is-play,.is-armed) .al-acc-item:nth-child(3){animation-delay:180ms}
+  :is(.is-play,.is-armed) .al-acc-item:nth-child(4){animation-delay:270ms}
+  :is(.is-play,.is-armed) .al-acc-item:nth-child(n+5){animation-delay:360ms}
+
+  /* ══ Legate allo scroll ══
+     Le foto stanno in sezioni overflow:hidden, che per view() sarebbero lo scroller: la timeline la dà la sezione, con un nome.
+     Una Scene armata mette in pausa tutto: qui lo scroll deve restare vivo, da cui i !important sul play-state. */
+  @supports (animation-timeline:view()){
+    .lp-progress{display:block;position:fixed;inset:0 0 auto;height:2px;z-index:calc(var(--z-nav) + 1);background:var(--primary);transform-origin:left;pointer-events:none;animation:lp-grow-x linear both;animation-timeline:scroll(root)}
+
+    /* Apertura: la foto resta indietro mentre il testo esce */
+    :is(.is-play,.is-armed).lp-hero .al-photo-img{animation:lp-dawn 2800ms cubic-bezier(.2,.7,0,1) both,lp-hero-par linear both;animation-timeline:auto,scroll(root);animation-range:normal,0 100vh}
+
+    /* Studio e chiusure: la sezione si apre fino ai bordi e la foto scorre più piano */
+    .al-scene.lp-studio{view-timeline:--lp-photo block;animation:lp-open linear both;animation-timeline:--lp-photo;animation-range:entry 0% entry 40%}
+    .al-scene.is-armed.lp-studio{animation-play-state:running!important}
+    .al-scene.lp-studio .al-photo-img{scale:1.16;animation:lp-drift 3200ms cubic-bezier(.2,.7,0,1) both,lp-photo-par linear both;animation-timeline:auto,--lp-photo}
+    .al-scene.is-armed.lp-studio .al-photo-img{animation-play-state:paused,running!important}
+
+    /* Come lavoriamo: il filo bianco attraversa le tre celle e accende i numeri */
+    .lp-steps{view-timeline:--lp-steps block}
+    .lp-step{--from:calc(22% + var(--i,0) * 11%);--to:calc(33% + var(--i,0) * 11%)}
+    .lp-step::after{content:"";position:absolute;left:-1px;right:0;top:-1px;height:1px;background:var(--text);transform-origin:left;animation:lp-grow-x linear both;animation-timeline:--lp-steps;animation-range:cover var(--from) cover var(--to)}
+    .al-scene.is-armed .lp-step::after{animation-play-state:running!important}
+    :is(.is-play,.is-armed) .lp-step-num{animation:lp-unmask var(--motion-slow) var(--ease-out) calc(300ms + var(--i,0) * 120ms) backwards,lp-light linear both;animation-timeline:auto,--lp-steps;animation-range:normal,cover var(--from) cover var(--to)}
+
+    /* Caso di un prodotto: il portatile si posa */
+    .lp-case-vis{view-timeline:--lp-case block}
+    .lp-case-shot{animation:lp-settle linear both;animation-timeline:--lp-case;animation-range:entry 0% cover 45%}
+    .al-scene.is-armed .lp-case-shot{animation-play-state:running!important}
+  }
+}

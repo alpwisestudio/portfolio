@@ -9,15 +9,16 @@ Le regole del design system sono in `design-system/`; token, classi `al-*`, comp
 
 - **Valori**: ogni colore, font, spaziatura e gradiente viene dalle variabili CSS di `@alpwisestudio/ui/tokens.css`. Mai valori esadecimali o px inventati nei componenti: usa le variabili CSS o le classi Tailwind del preset (`bg-bg`, `text-ink-muted`, `border-line`, `bg-primary text-primary-fg`, `font-mono text-mono-label`…).
 - **Componenti**: usa quelli di `@alpwisestudio/ui` (`import { Button, Hero, Navbar } from '@alpwisestudio/ui'`) prima di scriverne di nuovi. I componenti riusabili vanno aggiunti nel pacchetto; quelli solo del sito restano in `src/components/landing` con classi in `src/styles/landing.css` oppure Tailwind sui token.
-- **Import CSS** (in `src/app/layout.tsx`, in quest'ordine): `@alpwisestudio/ui/styles.css` (font, token, componenti, movimento), `landing.css`, poi `globals.css` con le direttive Tailwind.
+- **Import CSS** (in `src/app/layout.tsx`, in quest'ordine): `@alpwisestudio/ui/styles.css` (font, token, componenti, movimento), `landing.css`, `movimento.css`, `home.css`, poi `globals.css` con le direttive Tailwind.
 - **Movimento**: usa `Scene`, `Words` (e gli altri) da `@/components/motion` e i token `motion-*`. Tutto visibile a riposo, `prefers-reduced-motion` rispettato. I componenti con hook hanno `'use client'`.
+- **Ritmo della home**: sezioni nere e Ora blu con testi bianchi (`.lp-orablu` con `data-theme="dark"`) divise sempre da `<Fade />`. Vedi `design-system/README.md`.
 - **Tema**: `data-theme="dark"` (Scuro, default) o `data-theme="light"` (Chiaro) su `<html>`. Ogni schermata va verificata in entrambi.
 - **Colore**: nero Notte (`--night`, #06080B, fondo dello Scuro)/bianco + grigi freddi. Azzurro `primary` (`sky-700`) solo per azioni e stati attivi, e sopra l'azzurro il testo è **sempre bianco** (`on-primary`). In Chiaro i link usano `--link` (sky-700), mai `sky-500` come testo.
-- **Tipografia**: un solo font, Host Grotesk. Titoli a peso 400 (mai bold), tracking stretto. Etichette (`Kicker`) peso 500, frase normale, senza barra finale. Numeri, orari e date con `tabular-nums`. Niente DM Mono.
+- **Tipografia**: due font da Fontshare, Clash Display per i titoli (`--font-display`, peso 400, mai bold) e Switzer per i testi (`--font-sans`), caricati in `layout.tsx`. Niente serif. Etichette (`Kicker`) peso 500, frase normale, senza barra finale. Numeri, orari e date con `tabular-nums`.
 - **Forme**: angoli vivi (`rounded-none`); 2px solo su bottoni e campi. Niente ombre tranne modali, toast e menu.
 - **Foto e vetro**: aperture e sezioni di respiro con foto a tutta larghezza (`al-photo` + `al-photo-img`, foto in `public/photos`, `photos` in `src/content/site.ts`), velo Notte e griglia; sopra, testo bianco e pannelli `Glass` con campi chiari, secondario `Button variant="glass"`. Uguali nei due temi.
-- **Schermate dei prodotti** (le sezioni prodotto di home e Gestionali: Alpwise book e Alpwise quota): direttamente sul fondo della pagina, nella cornice del browser (`BrowserShot`), senza riquadro colorato, gradiente o griglia. Nessun altro motivo grafico (niente barre, blob, 3D, foto stock patinate).
-- **Logo**: il wordmark (`<Logo />` o `public/brand/wordmark-*.svg`); in navbar "Alpwise" senza "STUDIO" che, quando la barra si compatta, si riduce alla sola A (`<Logo lockup="nav" />`); nei formati piccoli solo la A (`<Logo lockup="mark" />`, come la favicon). Nero su chiaro, bianco su scuro e sull'orizzonte. Mai azzurro.
+- **Schermate dei prodotti** (le sezioni prodotto di home e Gestionali: Alpwise book e Alpwise quota): direttamente sul fondo della pagina, dentro il MacBook e l'iPhone resi con Blender (`Laptop` e `PhoneShot`), senza riquadro colorato, gradiente o griglia. Nessun altro motivo grafico (niente barre, blob, foto stock patinate). I render escono da `blender/devices.py`; il MacBook si apre con lo scroll solo nella home, altrove è aperto e fermo.
+- **Logo**: il wordmark (`<Logo />` o `public/brand/wordmark-*.svg`); in navbar "Alpwise" senza "STUDIO" che, quando la barra si compatta, lascia il posto all'icona Snodo; nei formati piccoli, come la favicon, solo l'icona (`public/brand/icona-*.svg`), mai la A da sola. Nero su chiaro, bianco su scuro e sull'orizzonte. Mai azzurro.
 - **Accessibilità**: WCAG 2.2 AA in entrambi i temi; focus visibile (`--focus`, 2px, offset 2px); stati sempre scritti a parole. Dettagli in `design-system/accessibility.md`.
 - **Testi**: italiano, del tu, frasi brevi, maiuscola solo a inizio frase, niente punti esclamativi né emoji. Vedi `design-system/voice.md`. Clienti, numeri e citazioni devono essere reali: non inventarli.
 
@@ -25,12 +26,14 @@ Le regole del design system sono in `design-system/`; token, classi `al-*`, comp
 
 ```
 design-system/   README, tokens.json, voice, accessibility (fonte di verità)
-public/brand/    wordmark nero e bianco (SVG)
+public/brand/    wordmark e icona Snodo, neri e bianchi (SVG)
 public/photos/   foto del sito (lago, sentiero, quaderno, consulenza, nebbia, ponte e terrazze generati con Figma AI per le hero di Siti e Gestionali)
+public/video/    video dell'apertura, primo fotogramma e profilo delle cime
+public/devices/  MacBook Pro (61 fotogrammi, più quello fermo) e iPhone, resi da blender/devices.py
 public/book/     schermate di Alpwise book (le rifà scripts/portfolio-shots.mjs di alpwise-book)
 public/sales/    schermate di Alpwise sales, il CRM (repo sky_crm; le rifà scripts/sales-shots.mjs, con sky_crm in locale e dati inventati)
 public/quota/    schermate di Alpwise quota (le rifanno scripts/quota-shots.mjs e quota-portal-shots.mjs, con quota in locale)
-src/styles/      landing.css (classi delle sezioni del sito)
+src/styles/      landing.css (classi delle sezioni del sito), movimento.css (scroll, testi, hover), home.css (font, Ora blu, scene della home), book.css e prodotti.css (pagine dei prodotti e il loro movimento), demo.css (il "video" dei prodotti)
 src/components/motion/   motore di animazione (Scene, Words, Scramble…)
 src/components/landing/  sezioni della home e di Contatti (classi lp-* in landing.css)
 src/content/site.ts      testi e contatti (null = da fornire)

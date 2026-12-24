@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
 import { Head } from '@alpwisestudio/ui';
-import { Scene } from '@/components/motion';
+import { Scene, Words } from '@/components/motion';
 import { steps } from '@/content/site';
 
 /** Come lavoriamo: tre passi in celle che condividono il bordo, senza foto. Le pagine dei servizi cambiano etichetta e titolo. */
@@ -12,7 +12,7 @@ export function Method({
   return (
     <Scene as="section" id="metodo" className="al-section al-anchor lp-method">
       <div className="al-container">
-        <Head label={label} title={title} lead={lead} />
+        <Head label={label} title={<Words>{title}</Words>} lead={lead} />
         <ol className="lp-steps" data-m="stagger">
           {steps.map((s, i) => (
             <li key={s.title} className="lp-step" style={{ '--i': i } as CSSProperties}>

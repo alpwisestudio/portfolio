@@ -49,10 +49,10 @@ export function BookCustomer() {
       <div className="al-container">
         <div className="al-head">
           <Kicker>Per i tuoi clienti</Kicker>
-          <h2 id="cliente-t">Prenotare è questione di trenta secondi.</h2>
+          <h2 id="cliente-t"><Words>Prenotare è questione di trenta secondi.</Words></h2>
           <p>Persone, giorno, orario, nome. Vede solo gli orari con un tavolo libero davvero, e riceve subito la conferma.</p>
         </div>
-        <ol className="bk-steps" data-m="stagger">
+        <ol className="bk-steps">
           {steps.map((s, i) => (
             <li key={s.title} className="bk-step" style={{ '--i': i } as CSSProperties}>
               <PhoneShot shot={s.shot} />
@@ -71,9 +71,9 @@ export function BookEmbed() {
   return (
     <Scene as="section" className="al-section bk-embed" aria-labelledby="sito-t">
       <div className="al-container bk-split">
-        <div className="bk-split-text" data-m="fade-up">
+        <div className="bk-split-text">
           <Kicker className="lp-kicker-sub">Sul tuo sito</Kicker>
-          <h2 id="sito-t" className="bk-h2">Il modulo entra nel tuo sito.</h2>
+          <h2 id="sito-t" className="bk-h2"><Words>Il modulo entra nel tuo sito.</Words></h2>
           <p className="bk-lead">Lo aggiungiamo noi al sito che hai già: si adatta all&apos;altezza della pagina e ai colori chiari o scuri. Se un sito non ce l&apos;hai, c&apos;è la tua pagina su Alpwise book da mettere su Google, Instagram e WhatsApp.</p>
           <ul className="bk-checks">
             <li>Funziona solo sui domini che ci indichi</li>
@@ -81,9 +81,7 @@ export function BookEmbed() {
             <li>Il cliente può annullare da solo, con il link nell&apos;email</li>
           </ul>
         </div>
-        <div data-m="fade-up" style={d(200)}>
-          <LaptopShot shot={shots.widgetDesk} />
-        </div>
+        <LaptopShot shot={shots.widgetDesk} className="bk-embed-lap" />
       </div>
     </Scene>
   );
@@ -96,7 +94,7 @@ export function BookPortal() {
       <div className="al-container">
         <div className="al-head">
           <Kicker>Dietro le quinte</Kicker>
-          <h2 id="portale-t">Il lavoro noioso lo fa Alpwise book.</h2>
+          <h2 id="portale-t"><Words>Il lavoro noioso lo fa Alpwise book.</Words></h2>
           <p>Tavoli, doppie prenotazioni e conferme: ci pensa il sistema, tu segui la sala.</p>
         </div>
         <ul className="bk-features" data-m="stagger">
@@ -118,14 +116,14 @@ export function BookMobile() {
   return (
     <Scene as="section" className="al-section bk-mobile" aria-labelledby="telefono-t">
       <div className="al-container bk-split bk-split-rev">
-        <div className="bk-mobile-phones" data-m="stagger">
+        <div className="bk-mobile-phones">
           <PhoneShot shot={shots.mOggi} className="is-a" />
           <PhoneShot shot={shots.mDettaglio} className="is-b" />
           <PhoneShot shot={shots.mOggiChiaro} className="is-c" />
         </div>
-        <div className="bk-split-text" data-m="fade-up" style={d(150)}>
+        <div className="bk-split-text">
           <Kicker className="lp-kicker-sub">Dal telefono</Kicker>
-          <h2 id="telefono-t" className="bk-h2">Pensato per chi è in sala, non alla scrivania.</h2>
+          <h2 id="telefono-t" className="bk-h2"><Words>Pensato per chi è in sala, non alla scrivania.</Words></h2>
           <p className="bk-lead">Bottoni grandi, testo leggibile, tema scuro per la sera e chiaro per il giorno. Lo apri dal browser del telefono, senza installare niente.</p>
           <ul className="bk-checks">
             <li>Le nuove prenotazioni compaiono da sole, con un avviso</li>
@@ -166,11 +164,10 @@ export function BookSettings() {
       <div className="al-container">
         <div className="al-head">
           <Kicker>Il tuo locale, le tue regole</Kicker>
-          <h2 id="impostazioni-t">Orari, tavoli e chiusure li decidi tu.</h2>
+          <h2 id="impostazioni-t"><Words>Orari, tavoli e chiusure li decidi tu.</Words></h2>
           <p>Le impostazioni le vede solo il titolare. Lo staff gestisce le prenotazioni e basta.</p>
         </div>
-        <div data-m="fade-up">
-          <ShotTabs
+        <ShotTabs
             label="Schermate delle impostazioni"
             tabs={[
               { id: 'locale', label: 'Locale', text: 'Recapiti, conferma automatica, anticipo e persone massime.', shot: shots.locale },
@@ -180,7 +177,6 @@ export function BookSettings() {
               { id: 'team', label: 'Team', text: 'Inviti lo staff con la sua email.', shot: shots.team },
             ]}
           />
-        </div>
       </div>
     </Scene>
   );
@@ -191,15 +187,15 @@ export function BookEmails() {
   return (
     <Scene as="section" className="al-section bk-emails" aria-labelledby="email-t">
       <div className="al-container bk-split">
-        <div className="bk-split-text" data-m="fade-up">
+        <div className="bk-split-text">
           <Kicker className="lp-kicker-sub">Email</Kicker>
-          <h2 id="email-t" className="bk-h2">Conferma, promemoria e annullamento partono da soli.</h2>
+          <h2 id="email-t" className="bk-h2"><Words>Conferma, promemoria e annullamento partono da soli.</Words></h2>
           <p className="bk-lead">Il cliente riceve la conferma con il link per annullare e un promemoria il giorno prima. Se annulla, il tavolo torna libero. Tu ricevi un&apos;email per ogni nuova prenotazione dal sito.</p>
           <p className="bk-note">Le email partono con il nome del tuo locale e le risposte arrivano a te.</p>
         </div>
-        <div className="bk-emails-pair" data-m="stagger">
-          <PhoneShot shot={shots.emailCliente} className="bk-email" />
-          <PhoneShot shot={shots.emailLocale} className="bk-email" />
+        <div className="bk-emails-pair">
+          <PhoneShot shot={shots.emailCliente} />
+          <PhoneShot shot={shots.emailLocale} />
         </div>
       </div>
     </Scene>
@@ -218,9 +214,9 @@ export function BookTrust() {
       <div className="al-container">
         <div className="al-head">
           <Kicker>Privacy e sicurezza</Kicker>
-          <h2 id="privacy-t">I dati dei tuoi clienti restano al sicuro.</h2>
+          <h2 id="privacy-t"><Words>I dati dei tuoi clienti restano al sicuro.</Words></h2>
         </div>
-        <ul className="bk-trust-grid" data-m="stagger">
+        <ul className="bk-trust-grid">
           {items.map((it, i) => (
             <li key={it.t} style={{ '--i': i } as CSSProperties}><h3>{it.t}</h3><p>{it.p}</p></li>
           ))}
@@ -235,7 +231,7 @@ export function BookFaq() {
   return (
     <Scene as="section" className="al-section bk-faq" aria-labelledby="book-faq-t">
       <div className="al-container">
-        <Head label="Domande" title={<span id="book-faq-t">Prima di provarlo.</span>} />
+        <Head label="Domande" title={<span id="book-faq-t"><Words>Prima di provarlo.</Words></span>} />
         <Accordion size="lg" openFirst items={faqs} />
       </div>
     </Scene>

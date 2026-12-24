@@ -8,7 +8,7 @@ import { photos } from '@/content/site';
 export function ContactHero() {
   return (
     <Scene as="header" className="al-photo lp-hero lp-hero-page">
-      <Image className="al-photo-img" src={photos.lago.src} alt="" fill priority sizes="100vw" />
+      <Image className="al-photo-img" src={photos.vetro.src} alt="" fill priority sizes="100vw" />
       <div className="al-container lp-page-body">
         <div data-m="fade" style={d(100)}><Kicker className="lp-hero-kicker">Contatti</Kicker></div>
         <h1 style={d(200)}>

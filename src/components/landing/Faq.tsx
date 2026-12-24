@@ -1,5 +1,5 @@
 import { Accordion } from '@alpwisestudio/ui';
-import { Scene, Words } from '@/components/motion';
+import { Letters, Scene } from '@/components/motion';
 import { d } from '@/components/motion/delay';
 import { faqs } from '@/content/site';
 
@@ -9,7 +9,7 @@ export function Faq({ items = faqs, lead = 'Quelle che ci fanno tutti, alla prim
     <Scene as="section" id="domande" className="al-section al-anchor lp-faq" aria-labelledby="domande-t">
       <div className="al-container">
         <div className="lp-faq-head">
-          <h2 id="domande-t"><Words>Domande?</Words></h2>
+          <h2 id="domande-t"><Letters text="Domande?" /></h2>
           <p data-m="fade-up" style={d(150)}>{lead}</p>
         </div>
         <Accordion size="lg" openFirst items={[...items]} />

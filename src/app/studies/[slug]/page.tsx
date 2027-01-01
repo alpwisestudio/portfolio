@@ -9,6 +9,7 @@ import { Letters, Scene, ScrollRead, Stagger, Words } from '@/components/motion'
 import { d } from '@/components/motion/delay';
 import { SiteFooter } from '@/components/landing/SiteFooter';
 import { SiteNav } from '@/components/landing/SiteNav';
+import { StudyIdentity } from '@/components/studies/StudyIdentity';
 import { StudyScreens } from '@/components/studies/StudyScreens';
 import { studies, studyHref } from '@/content/studies';
 import '@/styles/study.css';
@@ -72,6 +73,15 @@ export default async function StudyPage({ params }: Props) {
             </Stagger>
           </div>
         </Scene>
+
+        {p.identity && (
+          <section className="sd-sec" aria-label="L’identità">
+            <div className="al-container">
+              <Scene><Row label="L’identità" note="(Marchio e confezione)">(Prodotto di fantasia)</Row></Scene>
+              <StudyIdentity name={s.name} identity={p.identity} />
+            </div>
+          </section>
+        )}
 
         <Scene as="section" className="sd-sec" aria-label="L’esperienza">
           <div className="al-container">

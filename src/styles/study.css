@@ -40,6 +40,33 @@
 .sd-nums dd{font:400 88px/.9 var(--font-display);letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--text)}
 .sd-nums dt{max-width:18ch;font:400 17px/24px var(--font-sans);color:var(--text-muted)}
 
+/* Identità: tessere accostate, due per riga. I colori del marchio stanno nei dati, qui solo i fondi del sito */
+.sd-id{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--space-4);margin-top:var(--space-16)}
+.sd-id>*{position:relative;overflow:hidden;height:560px;background:var(--surface-raised)}
+.sd-id img{display:block}
+.sd-id-pack{grid-column:span 8}
+.sd-id-sign{grid-column:span 4}
+.sd-id .sd-id-sign{background:var(--surface)}
+.sd-id-sign{display:grid;place-items:center}
+.sd-id-sign img{width:58%;height:auto}
+.sd-id .sd-id-logo,.sd-id .sd-id-colors{height:400px}
+.sd-id-logo{grid-column:span 7;display:grid;place-items:center;padding:var(--space-8)}
+.sd-id-logo img{width:100%;max-height:100%}
+.sd-id-colors{grid-column:span 5;display:grid;grid-template-columns:2fr 1.6fr 1.2fr;margin:0;padding:0;list-style:none}
+.sd-id-colors li{display:flex;flex-direction:column;justify-content:space-between;padding:var(--space-6) var(--space-4);font:400 17px/24px var(--font-sans);color:var(--night)}
+.sd-id-colors .is-dark{color:var(--white)}
+.sd-id-type{grid-column:span 5;display:flex;flex-direction:column}
+.sd-id-type>div{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:var(--space-8);padding:var(--space-6)}
+.sd-id-type>div+div{border-top:1px solid var(--ink-600)}
+.sd-id-type p{display:flex;justify-content:space-between;gap:var(--space-4);font:400 17px/24px var(--font-sans);color:var(--text-muted)}
+.sd-id-type p>:first-child{color:var(--text)}
+.sd-id-type img{width:100%;height:auto}
+.sd-id-type div+div img{width:82%}
+.sd-id-ad{grid-column:span 7}
+.sd-id-photo{object-fit:cover}
+.sd-id-ad .sd-id-photo{object-position:92% 50%}
+.sd-id-ad .sd-id-claim{position:absolute;left:var(--space-8);top:50%;width:38%;height:auto;translate:0 -50%}
+
 /* Schermi: --win è la finestra, --card uno schermo; quello attivo sta al centro e i vicini spuntano sopra e sotto */
 .sd-screens{--win:min(820px,calc(100svh - var(--nav-h) - 72px));--card:min(calc(var(--win) * .66),520px);--gap:var(--space-4);margin-top:var(--space-8)}
 .sd-pin{position:relative;display:grid;grid-template-columns:minmax(0,1fr) min(760px,54vw) minmax(0,1fr);gap:var(--space-8);height:var(--win)}
@@ -47,7 +74,6 @@
 .sd-track{display:flex;flex-direction:column;gap:var(--gap);transform:translateY(calc((var(--win) - var(--card)) / 2 - var(--on) * (var(--card) + var(--gap))))}
 .sd-screen{position:relative;flex:none;height:var(--card);overflow:hidden;background:var(--surface)}
 .sd-screen img{object-fit:cover}
-.sd-screen img[src*="portatile"]{object-position:72% 50%}
 .sd-word{align-self:center;font:400 clamp(36px,3.9vw,56px)/1 var(--font-display);letter-spacing:-.03em;color:var(--text)}
 .sd-count{position:absolute;left:0;top:0;font:400 24px/32px var(--font-sans);font-variant-numeric:tabular-nums;color:var(--text)}
 .sd-list{position:absolute;right:0;bottom:0;width:calc((100% - min(760px,54vw)) / 2 - var(--space-8));display:flex;flex-direction:column;align-items:flex-start}
@@ -68,6 +94,14 @@
   .sd-exp{gap:var(--space-12)}
   .sd-nums dd{font-size:64px}
   .sd-top p:last-child{max-width:22ch;font-size:18px;line-height:26px}
+}
+@media (max-width:1100px){
+  .sd-id>*{height:44vw}
+  .sd-id .sd-id-logo,.sd-id .sd-id-colors{height:34vw}
+  .sd-id-colors li{font-size:15px;padding:var(--space-4) var(--space-3)}
+}
+/* Schermi a colonna unica: telefoni e tablet in verticale. In orizzontale la tessera larga taglierebbe i dispositivi */
+@media (max-width:1100px) and (orientation:portrait){
   .sd-screens{--win:min(820px,calc(100svh - var(--nav-h) - 40px));--list:72px;--card:min(56vw,calc((var(--win) - var(--list)) * .72))}
   .sd-pin{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:var(--space-4)}
   .sd-word{display:none}
@@ -76,7 +110,33 @@
   .sd-count{top:6px;left:auto;right:0}
   .sd-list{position:static;grid-row:1;width:auto;flex-direction:row;gap:var(--space-6)}
 }
+@media (max-width:767px) and (orientation:portrait){
+  .sd-screens{--card:min(70vw,calc((var(--win) - var(--list)) * .6));--gap:var(--space-3);--win:min(620px,calc(100svh - var(--nav-h) - 40px))}
+  .sd-list{gap:var(--space-4)}
+  .sd-list button{font-size:17px}
+  .sd-count{display:none}
+}
+/* Telefono in orizzontale: la sezione non si ferma, quindi può essere più alta dello schermo */
+@media (max-height:559px){
+  .sd-screens{--win:460px}
+}
+@media (max-width:950px) and (orientation:landscape){
+  .sd-pin{gap:var(--space-4)}
+  .sd-word{font-size:26px}
+  .sd-list{width:calc((100% - min(760px,54vw)) / 2 - var(--space-4))}
+  .sd-list button{font-size:17px}
+}
 @media (max-width:767px){
+  .sd-id{grid-template-columns:1fr;gap:var(--space-2);margin-top:var(--space-12)}
+  .sd-id>*{grid-column:auto;height:auto}
+  .sd-id-pack{aspect-ratio:6/5}
+  .sd-id-sign{aspect-ratio:1}
+  .sd-id .sd-id-logo{height:auto;aspect-ratio:8/5;padding:var(--space-4)}
+  .sd-id .sd-id-colors{height:200px}
+  .sd-id-ad{aspect-ratio:4/5}
+  .sd-id .sd-id-ad .sd-id-photo{top:20%!important;height:80%!important;object-position:84% 50%;mask:linear-gradient(transparent,#000 22%)} /* next/image mette top e height in linea */
+  .sd-id .sd-id-ad{background:var(--night)}
+  .sd-id-ad .sd-id-claim{left:20px;top:20px;width:58%;translate:none}
   .sd [data-next="sbuffo"],.sd[data-study="sbuffo"]{--fs:29vw}
   .sd [data-next="afterframe"],.sd[data-study="afterframe"]{--fs:16.6vw}
   .sd-hero{padding-inline:20px;height:max(640px,100svh)}
@@ -97,14 +157,12 @@
   .sd-exp p{font-size:17px;line-height:26px}
   .sd-nums{grid-template-columns:1fr 1fr;gap:var(--space-2);margin-top:var(--space-12)!important}
   .sd-nums>div{min-height:156px;padding:var(--space-4)}
-  .sd-screens{--card:min(70vw,calc((var(--win) - var(--list)) * .6));--gap:var(--space-3);--win:min(620px,calc(100svh - var(--nav-h) - 40px))}
-  .sd-list{gap:var(--space-4)}
-  .sd-list button{font-size:17px}
-  .sd-count{display:none}
   .sd-next{margin-top:var(--space-20);padding:0 20px var(--space-8)}
 }
 
 @media (prefers-reduced-motion:no-preference){
+  .sd-id-photo{transition:scale var(--motion-slow) var(--ease-out)}
+  @media (hover:hover){.sd-id>:hover .sd-id-photo{scale:1.025}}
   .sd-track{transition:transform var(--motion-slow) var(--ease-out)}
   .sd-list button{transition:color var(--motion-fast)}
   .sd-next-top>:last-child{transition:translate var(--motion-base) var(--ease-out)}
@@ -115,6 +173,10 @@
     .sd-pin{position:sticky;top:calc(var(--nav-h) + (100svh - var(--nav-h) - var(--win)) / 2)}
   }
   @supports (animation-timeline:scroll()){
+    /* la S sale piano dentro la tessera; la timeline la dà la tessera, che ha overflow:hidden */
+    @keyframes sd-sign{from{translate:0 12%}to{translate:0 -12%}}
+    .sd-id-sign{view-timeline:--sd-sign}
+    .sd-id-sign img{animation:sd-sign linear both;animation-timeline:--sd-sign}
     @keyframes sd-photo{to{translate:0 12%;scale:1.05}}
     .sd-photo{animation:sd-photo linear both;animation-timeline:scroll(root);animation-range:0 100svh}
   }

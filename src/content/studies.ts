@@ -12,6 +12,14 @@ export type Study = {
     /** Solo numeri che si contano aprendo il sito. */
     numbers: { value: number; label: string }[];
     screens: Scene[];
+    /** Il marchio, quando l'abbiamo disegnato noi. Immagini in public/studies/<id>-*. */
+    identity?: {
+      title: string; text: string;
+      pack: { src: string; alt: string }; ad: { src: string; alt: string; text: string; textAlt: string };
+      logo: string; sign: string;
+      colors: { name: string; hex: string; dark?: boolean }[];
+      fonts: { name: string; use: string; sample: string; alt: string }[];
+    };
     seo: { title: string; description: string };
   };
 };
@@ -37,7 +45,7 @@ export const studies: Study[] = [
       shot('sbuffo-taglie', 'Le taglie', 'Sbuffo: le tre taglie della moka, una accanto all’altra'),
     ],
     page: {
-      kind: 'Sito di prodotto in 3D', year: '2026', tags: ['Sito di prodotto', '3D dal vivo', 'Animazioni', 'Testi'],
+      kind: 'Sito di prodotto in 3D', year: '2026', tags: ['Identità visiva', 'Sito di prodotto', '3D dal vivo', 'Testi'],
       intro: 'Una moka in 3D che gira, si apre in nove pezzi e si scalda mentre scorri. Il marchio è inventato, il sito funziona davvero.',
       photo: { src: '/studies/sbuffo-foto.webp', alt: 'La moka Sbuffo sul fornello acceso' },
       detail: { src: '/studies/sbuffo-dettaglio.webp', alt: 'La moka Sbuffo su fondo nero' },
@@ -49,7 +57,19 @@ export const studies: Study[] = [
       experience: { title: 'Il prodotto prima delle parole', text: 'Il modello è costruito in Blender e mostrato dal vivo nel browser con Three.js: non è un video, risponde allo scroll. Le scritte arrivano quando la moka ha già fatto vedere di cosa parlano. Sul telefono carica un modello più leggero.' },
       numbers: [{ value: 9, label: 'pezzi che si aprono' }, { value: 4, label: 'capitoli in una pagina' }, { value: 3, label: 'taglie tra cui scegliere' }, { value: 2, label: 'modelli 3D, computer e telefono' }],
       screens: screens('sbuffo', 'Sbuffo'),
-      seo: { title: 'Sbuffo, sito di prodotto in 3D', description: 'Come abbiamo costruito Sbuffo: una moka in 3D che si apre in nove pezzi e si scalda mentre scorri. Progetto dimostrativo di Alpwise Studio, con un marchio inventato.' },
+      identity: {
+        title: 'Un segno solo, dalla scatola al sito',
+        text: 'La S esce dai bordi della confezione, sta da sola nelle icone e apre il nome sulla moka. I colori vengono dalla carta, dall’inchiostro e dal metallo. La voce è quella di chi aspetta il primo caffè: un dato preciso, poi una battuta.',
+        pack: { src: '/studies/sbuffo-confezione.webp', alt: 'La moka Sbuffo accanto alla sua scatola, con la grande S nera sul fronte' },
+        ad: { src: '/studies/sbuffo-annuncio.webp', alt: 'La moka Sbuffo sul fornello acceso, su fondo nero', text: '/studies/sbuffo-annuncio-testo.svg', textAlt: 'Il caffè è pronto. Io quasi.' },
+        logo: '/studies/sbuffo-logo.svg', sign: '/studies/sbuffo-s.svg',
+        colors: [{ name: 'Crema', hex: '#FDF7EB' }, { name: 'Nero', hex: '#10100E', dark: true }, { name: 'Alluminio', hex: '#A9ADB0' }],
+        fonts: [
+          { name: 'Unbounded', use: 'Titoli', sample: '/studies/sbuffo-unbounded.svg', alt: 'Cinque minuti.' },
+          { name: 'Schibsted Grotesk', use: 'Testi', sample: '/studies/sbuffo-schibsted.svg', alt: 'Sbuffo Pro, tre tazze.' },
+        ],
+      },
+      seo: { title: 'Sbuffo, sito di prodotto in 3D', description: 'Come abbiamo costruito Sbuffo: l’identità visiva e il sito, con una moka in 3D che si apre in nove pezzi. Progetto dimostrativo di Alpwise Studio, con un marchio inventato.' },
     },
   },
   {

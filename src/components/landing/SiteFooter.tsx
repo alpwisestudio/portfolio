@@ -16,7 +16,7 @@ export function SiteFooter() {
         tagline="Consulenza digitale per le PMI, ai piedi delle Prealpi."
         cta={{ href: '/contatti', label: 'Prenota una chiacchierata' }}
         columns={[
-          { title: 'Studio', links: [{ label: 'Come lavoriamo', href: '/#metodo' }, { label: 'Chi siamo', href: '/#studio' }, { label: 'Domande', href: '/#domande' }, { label: 'Contatti', href: '/contatti' }] },
+          { title: 'Studio', links: [{ label: 'Come lavoriamo', href: '/#metodo' }, { label: 'Chi siamo', href: '/#studio' }, { label: 'Case study', href: '/studies' }, { label: 'Domande', href: '/#domande' }, { label: 'Contatti', href: '/contatti' }] },
           { title: 'Servizi', links: services.map((s) => ({ label: s.name, href: serviceHref(s) })) },
           { title: 'Prodotti Alpwise', links: products.map((p) => ({ label: p.name.replace(/^Alpwise /, '').replace(/^./, (c) => c.toUpperCase()), href: p.href })) },
           ...(social.length ? [{ title: 'Social', links: social }] : []),

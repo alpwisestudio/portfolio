@@ -38,7 +38,9 @@ src/components/motion/   motore di animazione (Scene, Words, Scramble…)
 src/components/landing/  sezioni della home e di Contatti (classi lp-* in landing.css)
 src/content/site.ts      testi e contatti (null = da fornire)
 src/app/                 layout, home, book, quota, sales, servizi/[slug], contatti, privacy, cookie, api/contact
-src/content/             site.ts (servizi, prodotti, nav), book.ts, quota.ts, sales.ts, cases.ts (le sezioni prodotto della home)
+public/studies/  schermate dei case study, prese dai siti online, e render di monitor, portatile, tablet e telefono
+src/components/studies/  pannelli di /studies (classi st-* in studies.css): una schermata grande e i provini, impilati allo scroll; gli schermi in colonna delle pagine /studies/[slug] (classi sd-* in study.css)
+src/content/             site.ts (servizi, prodotti, nav), studies.ts (case study: per ora progetti dimostrativi, da dichiarare sempre come tali), book.ts, quota.ts, sales.ts, cases.ts (le sezioni prodotto della home)
 design-explorations/     varianti HTML esplorate per ogni sezione
 tailwind.config.ts       preset di @alpwisestudio/ui
 ```

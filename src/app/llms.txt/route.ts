@@ -1,4 +1,5 @@
 import { contact, faqs, features, products, serviceHref, services, site, siteUrl, steps } from '@/content/site';
+import { studies, studyHref } from '@/content/studies';
 
 // /llms.txt: riassunto in Markdown per gli assistenti AI (https://llmstxt.org). Generato dagli stessi testi del sito.
 export const dynamic = 'force-static';
@@ -42,6 +43,8 @@ export function GET() {
     `- [Alpwise book](${siteUrl}/book): prenotazioni online per ristoranti, il gestionale costruito dallo studio`,
     `- [Alpwise quota](${siteUrl}/quota): quote, iscrizioni e pagamenti per scuole e associazioni, con il portale per i genitori`,
     `- [Alpwise sales](${siteUrl}/sales): CRM per chi vende al telefono, dalle chiamate a freddo al contratto`,
+    `- [Case study](${siteUrl}/studies): due progetti dimostrativi con marchi inventati, un sito di prodotto in 3D e il sito di un festival`,
+    ...studies.map((s) => `- [${s.name}](${siteUrl}${studyHref(s)}): ${s.page.seo.description}`),
     `- [Contatti](${siteUrl}/contatti): raccontaci il tuo progetto`,
     ...(features.legal ? [`- [Privacy](${siteUrl}/privacy)`, `- [Cookie](${siteUrl}/cookie)`] : []),
     '',

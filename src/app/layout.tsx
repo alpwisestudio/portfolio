@@ -27,7 +27,6 @@ export const metadata: Metadata = {
     'consulenza digitale', 'software su misura', 'siti vetrina', 'sviluppo web', 'gestionale su misura', 'AI per PMI', 'automazioni',
     'web agency Gallarate', 'sviluppatori Gallarate', 'provincia di Varese',
   ],
-  alternates: { canonical: '/', languages: { 'it-IT': '/' } },
   openGraph: {
     type: 'website',
     locale: site.locale,

@@ -1,13 +1,18 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { preload } from 'react-dom';
+
+const POSTER = '/video/rosa-alba.webp'; // primo fotogramma del video; lo usa anche .lp-rosa-front in home.css
 
 /**
  * Il Monte Rosa all'alba, in loop e senza audio, su due piani: il video intero e, sopra il titolo, le sole montagne
  * (stesso fotogramma su canvas, ritagliato sul profilo delle cime `rosa-cime.png`).
  * Con meno movimento resta fermo sul primo fotogramma; il bottone lo ferma sempre.
+ * Il fotogramma è la prima cosa grande che si vede (LCP): si carica per primo, e il video si scarica quando parte.
  */
 export function HeroVideo() {
+  preload(POSTER, { as: 'image', type: 'image/webp', fetchPriority: 'high' });
   const ref = useRef<HTMLVideoElement>(null);
   const front = useRef<HTMLCanvasElement>(null);
   const [on, setOn] = useState(true);
@@ -38,7 +43,7 @@ export function HeroVideo() {
   return (
     <>
       <div className="lp-rosa" aria-hidden="true">
-        <video ref={ref} poster="/video/rosa-alba.jpg" muted loop playsInline preload="auto" tabIndex={-1}>
+        <video ref={ref} poster={POSTER} muted loop playsInline preload="metadata" tabIndex={-1}>
           <source src="/video/rosa-alba.mp4" type="video/mp4" />
         </video>
       </div>

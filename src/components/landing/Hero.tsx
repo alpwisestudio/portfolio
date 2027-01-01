@@ -16,7 +16,7 @@ export function Hero() {
       </div>
       <div className="lp-home-hero-body">
         <div className="lp-home-hero-side" data-m="fade-up" style={d(1600)}>
-          <p className="lp-hero-lead">Prima ascoltiamo come lavori, poi ti diciamo cosa serve davvero.</p>
+          <p className="lp-hero-lead">Siti web e gestionali su misura per le PMI, da Gallarate. Prima ascoltiamo come lavori, poi ti diciamo cosa serve davvero.</p>
           <div className="lp-hero-actions">
             <Button size="lg" href="/contatti">Prenota 30 minuti</Button>
             <Button size="lg" variant="glass" href="#metodo">Come lavoriamo</Button>

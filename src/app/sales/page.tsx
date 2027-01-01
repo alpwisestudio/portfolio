@@ -11,15 +11,15 @@ import { SalesDemo } from '@/components/book/demos';
 
 const seo = {
   path: '/sales',
-  title: 'Alpwise sales, il CRM per chi vende al telefono',
-  description: 'Alpwise sales: chiamate a freddo, trattative, proposte in PDF su WhatsApp e contratti in un posto solo. Ogni agente vede il proprio lavoro, dal computer e dal telefono.',
+  title: 'CRM per agenti e vendita al telefono',
+  description: 'Alpwise sales è il CRM per chi vende al telefono: chiamate a freddo, trattative, proposte in PDF su WhatsApp e contratti in un posto solo.',
 };
-export const metadata: Metadata = pageMetadata(seo);
+export const metadata: Metadata = pageMetadata({ ...seo, brand: 'Alpwise sales' });
 
 export default function SalesPage() {
   return (
     <>
-      <JsonLd data={[...pageLd({ ...seo, type: 'WebPage', name: seo.title }), faqLd(seo.path, faqs)]} />
+      <JsonLd data={[...pageLd({ ...seo, type: 'WebPage', name: 'Alpwise sales' }), faqLd(seo.path, faqs)]} />
       <SiteNav />
       <main>
         <SalesHero />

@@ -20,7 +20,7 @@ export function SalesHero() {
           <Words>Clienti seguiti, {<span key="hl" className="al-hl-x lp-hl">non</span>} fogli Excel.</Words>
         </h1>
         <p className="bk-hero-lead" data-m="fade-up" style={d(900)}>
-          Chiamate a freddo, trattative, proposte su WhatsApp e contratti in un posto solo. Ogni agente vede il proprio lavoro, dal computer e dal telefono.
+          Il CRM per chi vende al telefono: chiamate a freddo, trattative, proposte su WhatsApp e contratti in un posto solo. Ogni agente vede il proprio lavoro, dal computer e dal telefono.
         </p>
         <div className="bk-hero-actions" data-m="fade-up" style={d(1050)}>
           <Button size="lg" href="/contatti">Chiedi una prova per la tua squadra</Button>

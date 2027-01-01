@@ -12,15 +12,15 @@ import { BookDemo } from '@/components/book/demos';
 
 const seo = {
   path: '/book',
-  title: 'Alpwise book, prenotazioni per ristoranti',
-  description: 'Alpwise book: i clienti prenotano dal tuo sito, tu gestisci tavoli, orari e prenotazioni da un portale che apri dal telefono. Email di conferma e promemoria, dati in Europa.',
+  title: 'Gestionale prenotazioni per ristoranti',
+  description: 'Alpwise book è il gestionale delle prenotazioni per ristoranti: i clienti prenotano dal tuo sito, tu gestisci tavoli, orari e prenotazioni dal telefono. Conferme e promemoria per email.',
 };
-export const metadata: Metadata = pageMetadata(seo);
+export const metadata: Metadata = pageMetadata({ ...seo, brand: 'Alpwise book' });
 
 export default function BookPage() {
   return (
     <>
-      <JsonLd data={pageLd({ ...seo, type: 'WebPage', name: seo.title })} />
+      <JsonLd data={pageLd({ ...seo, type: 'WebPage', name: 'Alpwise book' })} />
       <SiteNav />
       <main>
         <BookHero />

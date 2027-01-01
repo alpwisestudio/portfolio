@@ -19,7 +19,7 @@ export function BookHero() {
           <Words>Le prenotazioni del tuo ristorante, {<span key="hl" className="al-hl-x lp-hl">senza</span>} il telefono che squilla.</Words>
         </h1>
         <p className="bk-hero-lead" data-m="fade-up" style={d(900)}>
-          I clienti prenotano dal tuo sito a qualsiasi ora. Tu vedi tutto in un portale che apri dal telefono, anche durante il servizio. I tavoli li assegna Alpwise book.
+          Il gestionale delle prenotazioni per il tuo ristorante. I clienti prenotano dal tuo sito a qualsiasi ora, tu vedi tutto dal telefono, anche durante il servizio. I tavoli li assegna Alpwise book.
         </p>
         <div className="bk-hero-actions" data-m="fade-up" style={d(1050)}>
           <Button size="lg" href="/contatti">Chiedi una prova sul tuo locale</Button>

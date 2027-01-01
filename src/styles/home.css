@@ -30,7 +30,7 @@
 .lp-home-hero>.lp-rosa{position:absolute;inset:var(--drop) 0 auto;height:100%;z-index:0;pointer-events:none}
 .lp-rosa :is(video,canvas){display:block;width:100%;height:100%;object-fit:cover;object-position:var(--px) 0}
 .lp-rosa video{mask:linear-gradient(transparent,#000 16%)}
-.lp-home-hero>.lp-rosa-front{z-index:3;background:url(/video/rosa-alba.jpg) var(--px) 0/cover no-repeat;mask:url(/video/rosa-cime.png) var(--px) 0/cover no-repeat}
+.lp-home-hero>.lp-rosa-front{z-index:3;background:url(/video/rosa-alba.webp) var(--px) 0/cover no-repeat;mask:url(/video/rosa-cime.png) var(--px) 0/cover no-repeat}
 .lp-home-hero::before{z-index:1;inset:0 0 auto;height:60%;background:linear-gradient(rgba(6,8,11,.72),rgba(6,20,46,.3) 45%,transparent)}
 .lp-hero.lp-home-hero::after{clip-path:none!important;animation:none;mask:none;position:absolute;inset:auto 0 0;z-index:4;height:52%;background:linear-gradient(transparent,rgba(6,8,11,.55) 45%,var(--night))}
 .lp-home-hero>.lp-home-hero-title{position:absolute;z-index:2;left:0;right:0;bottom:calc(100% - var(--peak) - var(--fs) * var(--tuck));padding-inline:16px;text-align:center}

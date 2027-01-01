@@ -53,6 +53,7 @@ export function SiteNav() {
   const close = () => setOpen(false);
   return (
     <div ref={wrap} className={cx('al-sticky', !atTop && 'is-compact', open && 'is-menu-open')}>
+      <i className="lp-progress" aria-hidden="true" />
       <Navbar items={nav} clear={atTop && !open} cta={{ href: '/contatti', label: 'Parliamone' }} onMenu={() => setOpen((o) => !o)} menuOpen={open} menuId={MENU_ID} />
       <div ref={menu} id={MENU_ID} className={cx('al-mnav', open && 'is-open')} inert={!open} aria-hidden={!open}>
         <nav aria-label="Menu">

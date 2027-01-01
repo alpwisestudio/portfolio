@@ -34,7 +34,7 @@ export function Scene({ as: Tag = 'div', className, style, id, children, ...rest
     const r = el.getBoundingClientRect();
     if (r.top < innerHeight * 0.9 && r.bottom > 0) { setState('play'); return; }
     setState('armed');
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setState('play'); io.disconnect(); } }, { threshold: 0.18 });
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setState('play'); io.disconnect(); } }, { threshold: Math.min(0.18, (0.5 * innerHeight) / r.height) }); // le sezioni molto alte non arrivano mai al 18%
     io.observe(el);
     return () => io.disconnect();
   }, []);
@@ -63,6 +63,18 @@ export function Words({ children, start = 0 }: { children: ReactNode; start?: nu
     }
   });
   return <>{out}</>;
+}
+
+/** Una parola grande che sale lettera per lettera da una maschera. I lettori di schermo leggono la parola intera. */
+export function Letters({ text }: { text: string }) {
+  return (
+    <>
+      <span className="sr-only">{text}</span>
+      <span className="al-w lp-letters" aria-hidden="true">
+        {Array.from(text).map((c, i) => <span key={i} className="al-wi" style={{ '--i': i } as CSSProperties}>{c}</span>)}
+      </span>
+    </>
+  );
 }
 
 /** Testo mono che si decodifica carattere per carattere. */

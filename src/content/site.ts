@@ -68,6 +68,11 @@ export const features = {
 
 // Foto del sito (public/photos). Tutte scure sotto il velo Notte: testo bianco sopra.
 export const photos = {
+  // Serie blu e notturna, stessa luce: home, servizi, contatti
+  vetro: { src: '/photos/lago-di-vetro.webp', width: 1672, height: 941, alt: 'Lago alpino all’ora blu, con le cime innevate riflesse nell’acqua' },
+  nuvole: { src: '/photos/mare-di-nuvole.webp', width: 1672, height: 941, alt: 'Creste di montagna che escono da un mare di nuvole' },
+  notte: { src: '/photos/notte-alpi.webp', width: 1672, height: 941, alt: 'Notte stellata sulle Alpi, con un laghetto tra le rocce' },
+  vetta: { src: '/photos/vetta-bufera.webp', width: 1672, height: 941, alt: 'Una vetta innevata tra le nubi della bufera' },
   lago: { src: '/photos/lago-alba.jpg', width: 1536, height: 1024, alt: "Lago Maggiore all'alba con le Prealpi" },
   consulenza: { src: '/photos/consulenza.jpg', width: 1024, height: 1024, alt: 'Consulenza al tavolo in bottega' },
   sentiero: { src: '/photos/sentiero.jpg', width: 1024, height: 1280, alt: 'Sentiero che sale verso un rifugio' },
@@ -114,7 +119,7 @@ export const services: Service[] = [
         title: 'Siti vetrina per attività locali a Gallarate e Varese',
         description: 'Siti vetrina su misura per negozi, ristoranti e studi tra Gallarate, Varese e Milano: design, testi, SEO locale, prenotazioni online e manutenzione. La prima chiacchierata è gratuita.',
       },
-      photo: 'ponte',
+      photo: 'vetro',
       intro: 'Lo disegniamo su di te, lo scriviamo in italiano semplice e lo facciamo trovare a chi ti cerca in zona.',
       audience: {
         title: 'Se ti riconosci in una di queste.',
@@ -152,7 +157,7 @@ export const services: Service[] = [
         title: 'Gestionali su misura per PMI a Gallarate e Varese',
         description: 'Gestionali, portali e aree clienti su misura per PMI tra Gallarate, Varese e Milano. Al posto di Excel e messaggi sparsi, uno strumento costruito su come lavori.',
       },
-      photo: 'terrazze',
+      photo: 'nuvole',
       intro: 'Costruiamo lo strumento che segue il tuo modo di lavorare, non il contrario.',
       audience: {
         title: 'Se il lavoro vive in dieci posti diversi.',
@@ -188,7 +193,7 @@ export const services: Service[] = [
         title: 'AI e automazioni per PMI a Gallarate e Varese',
         description: 'Automazioni e AI per PMI tra Gallarate, Varese e Milano: estrazione dati da documenti, assistenti sui dati aziendali e integrazioni tra strumenti. Solo dove ti fa risparmiare tempo davvero.',
       },
-      photo: 'nebbia',
+      photo: 'vetta',
       intro: 'Prima guardiamo insieme dove perdi tempo. Poi ti diciamo se l’AI aiuta davvero o se basta un’automazione semplice.',
       audience: {
         title: 'Dove di solito si perde tempo.',

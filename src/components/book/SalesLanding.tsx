@@ -53,7 +53,7 @@ export function SalesFlow() {
   return (
     <Scene as="section" id="percorso" className="al-section al-anchor lp-method" aria-labelledby="sales-flow-t">
       <div className="al-container">
-        <Head label="Il percorso" title={<span id="sales-flow-t">Da dove entra un cliente a dove finisce.</span>} lead="Ogni passo nasce da quello prima ed è già compilato: la trattativa porta nome, telefono e offerte nel contratto." />
+        <Head label="Il percorso" title={<span id="sales-flow-t"><Words>Da dove entra un cliente a dove finisce.</Words></span>} lead="Ogni passo nasce da quello prima ed è già compilato: la trattativa porta nome, telefono e offerte nel contratto." />
         <ol className="lp-steps lp-steps-4" data-m="stagger">
           {flow.map((s, i) => (
             <li key={s.title} className="lp-step" style={{ '--i': i } as CSSProperties}>
@@ -74,12 +74,10 @@ export function SalesScreens() {
       <div className="al-container">
         <div className="al-head">
           <Kicker>Le schermate</Kicker>
-          <h2 id="sales-screens-t">Tutto il lavoro di un agente, pagina per pagina.</h2>
+          <h2 id="sales-screens-t"><Words>Tutto il lavoro di un agente, pagina per pagina.</Words></h2>
           <p>Dalla prima chiamata al contratto attivo, passando per proposte e appuntamenti.</p>
         </div>
-        <div data-m="fade-up">
-          <ShotTabs label="Schermate di Alpwise sales" tabs={tabs} />
-        </div>
+        <ShotTabs label="Schermate di Alpwise sales" tabs={tabs} />
         <p className="bk-note">Schermate vere di Alpwise sales, con clienti, telefoni e offerte inventati.</p>
       </div>
     </Scene>
@@ -93,7 +91,7 @@ export function SalesFeatures() {
       <div className="al-container">
         <div className="al-head">
           <Kicker>Meno copia e incolla</Kicker>
-          <h2 id="sales-feat-t">Quello che prima si riscriveva a mano.</h2>
+          <h2 id="sales-feat-t"><Words>Quello che prima si riscriveva a mano.</Words></h2>
         </div>
         <ul className="bk-features" data-m="stagger">
           {features.map((f, i) => (
@@ -114,13 +112,13 @@ export function SalesProposal() {
   return (
     <Scene as="section" className="al-section bk-mobile" aria-labelledby="sales-proposta-t">
       <div className="al-container bk-split bk-split-rev">
-        <div className="quota-portal-shots" data-m="stagger">
+        <div className="quota-portal-shots">
           <PhoneShot shot={shots.mProposta} className="quota-phone" />
           <LaptopShot shot={shots.proposta} className="quota-desk" />
         </div>
-        <div className="bk-split-text" data-m="fade-up" style={d(150)}>
+        <div className="bk-split-text">
           <Kicker className="lp-kicker-sub">La proposta</Kicker>
-          <h2 id="sales-proposta-t" className="bk-h2">Dal catalogo al PDF, pronto per WhatsApp.</h2>
+          <h2 id="sales-proposta-t" className="bk-h2"><Words>Dal catalogo al PDF, pronto per WhatsApp.</Words></h2>
           <p className="bk-lead">Scegli una o più offerte del catalogo e il CRM crea il PDF per il cliente. Dal telefono si apre il menu Condividi con il file già allegato.</p>
           <ul className="bk-checks">
             <li>Una o più offerte nella stessa proposta</li>
@@ -140,9 +138,9 @@ export function SalesTrust() {
       <div className="al-container">
         <div className="al-head">
           <Kicker>Chi vede cosa</Kicker>
-          <h2 id="sales-trust-t">Le regole stanno nel database, non solo nelle pagine.</h2>
+          <h2 id="sales-trust-t"><Words>Le regole stanno nel database, non solo nelle pagine.</Words></h2>
         </div>
-        <ul className="bk-trust-grid" data-m="stagger">
+        <ul className="bk-trust-grid">
           {trust.map((it, i) => (
             <li key={it.t} style={{ '--i': i } as CSSProperties}><h3>{it.t}</h3><p>{it.p}</p></li>
           ))}
@@ -156,7 +154,7 @@ export function SalesFaq() {
   return (
     <Scene as="section" className="al-section bk-faq" aria-labelledby="sales-faq-t">
       <div className="al-container">
-        <Head label="Domande" title={<span id="sales-faq-t">Prima di provarlo.</span>} />
+        <Head label="Domande" title={<span id="sales-faq-t"><Words>Prima di provarlo.</Words></span>} />
         <Accordion size="lg" openFirst items={faqs} />
       </div>
     </Scene>

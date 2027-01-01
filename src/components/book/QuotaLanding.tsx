@@ -56,11 +56,10 @@ export function QuotaOffice() {
       <div className="al-container">
         <div className="al-head">
           <Kicker>Per la segreteria</Kicker>
-          <h2 id="segreteria-t">Una schermata sola per sapere chi deve cosa.</h2>
+          <h2 id="segreteria-t"><Words>Una schermata sola per sapere chi deve cosa.</Words></h2>
           <p>Incassato, da incassare e scadute. Cerchi un allievo, un pagante o una causale, e segni un pagamento in due clic.</p>
         </div>
-        <div data-m="fade-up">
-          <ShotTabs
+        <ShotTabs
             label="Schermate della segreteria"
            
             tabs={[
@@ -71,7 +70,6 @@ export function QuotaOffice() {
               { id: 'corsi', label: 'Corsi e quote', text: 'Stagioni, corsi e piani di quota, con rate e scadenze.', shot: shots.corsi },
             ]}
           />
-        </div>
         <p className="bk-note">Schermate vere di Alpwise quota, con una scuola di esempio e nomi inventati.</p>
       </div>
     </Scene>
@@ -85,7 +83,7 @@ export function QuotaFeatures() {
       <div className="al-container">
         <div className="al-head">
           <Kicker>Il lavoro noioso</Kicker>
-          <h2 id="quota-feat-t">Quello che prima si faceva a mano.</h2>
+          <h2 id="quota-feat-t"><Words>Quello che prima si faceva a mano.</Words></h2>
           <p>Rate, scadenze e ricevute le calcola il sistema, la segreteria segue le persone.</p>
         </div>
         <ul className="bk-features" data-m="stagger">
@@ -107,13 +105,13 @@ export function QuotaPortal() {
   return (
     <Scene as="section" className="al-section bk-mobile" aria-labelledby="quota-portale-t">
       <div className="al-container bk-split bk-split-rev">
-        <div className="quota-portal-shots" data-m="stagger">
+        <div className="quota-portal-shots">
           <PhoneShot shot={shots.mPortale} className="quota-phone" />
           <LaptopShot shot={shots.portale} className="quota-desk" />
         </div>
-        <div className="bk-split-text" data-m="fade-up" style={d(150)}>
+        <div className="bk-split-text">
           <Kicker className="lp-kicker-sub">Per i genitori</Kicker>
-          <h2 id="quota-portale-t" className="bk-h2">Pagare una quota è questione di un minuto.</h2>
+          <h2 id="quota-portale-t" className="bk-h2"><Words>Pagare una quota è questione di un minuto.</Words></h2>
           <p className="bk-lead">Il genitore entra con un link ricevuto per email, senza password. Vede le quote di ogni figlio, scadute e in arrivo, sceglie quali pagare e scarica le ricevute.</p>
           <ul className="bk-checks">
             <li>Carta, Apple Pay, Google Pay o addebito SEPA</li>
@@ -131,7 +129,7 @@ export function QuotaSteps() {
   return (
     <Scene as="section" className="al-section lp-method" aria-labelledby="quota-steps-t">
       <div className="al-container">
-        <Head label="Come funziona" title={<span id="quota-steps-t">Iscrivi, incassa, sollecita.</span>} lead="Le tre cose che la segreteria fa ogni mese." />
+        <Head label="Come funziona" title={<span id="quota-steps-t"><Words>Iscrivi, incassa, sollecita.</Words></span>} lead="Le tre cose che la segreteria fa ogni mese." />
         <ol className="lp-steps" data-m="stagger">
           {steps.map((s, i) => (
             <li key={s.title} className="lp-step" style={{ '--i': i } as CSSProperties}>
@@ -157,9 +155,9 @@ export function QuotaTrust() {
       <div className="al-container">
         <div className="al-head">
           <Kicker>Pagamenti e dati</Kicker>
-          <h2 id="quota-trust-t">I soldi e i dati restano alla scuola.</h2>
+          <h2 id="quota-trust-t"><Words>I soldi e i dati restano alla scuola.</Words></h2>
         </div>
-        <ul className="bk-trust-grid" data-m="stagger">
+        <ul className="bk-trust-grid">
           {items.map((it, i) => (
             <li key={it.t} style={{ '--i': i } as CSSProperties}><h3>{it.t}</h3><p>{it.p}</p></li>
           ))}
@@ -173,7 +171,7 @@ export function QuotaFaq() {
   return (
     <Scene as="section" className="al-section bk-faq" aria-labelledby="quota-faq-t">
       <div className="al-container">
-        <Head label="Domande" title={<span id="quota-faq-t">Prima di provarlo.</span>} />
+        <Head label="Domande" title={<span id="quota-faq-t"><Words>Prima di provarlo.</Words></span>} />
         <Accordion size="lg" openFirst items={faqs} />
       </div>
     </Scene>

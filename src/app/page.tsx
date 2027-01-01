@@ -1,13 +1,15 @@
-import { ProductShowcase } from '@/components/landing/ProductShowcase';
 import { Faq } from '@/components/landing/Faq';
 import { Hero } from '@/components/landing/Hero';
 import { Intro } from '@/components/landing/Intro';
-import { Method } from '@/components/landing/Method';
+import { MacScene } from '@/components/landing/MacScene';
+import { Pieces } from '@/components/landing/Pieces';
 import { Services } from '@/components/landing/Services';
 import { SiteFooter } from '@/components/landing/SiteFooter';
 import { SiteNav } from '@/components/landing/SiteNav';
 import { Studio } from '@/components/landing/Studio';
+import { Talk } from '@/components/landing/Talk';
 
+/** Home: tutta sul nero Notte. Il ritmo lo danno lo spazio, le foto e le scene, non il colore di fondo. */
 export default function Home() {
   return (
     <>
@@ -15,9 +17,10 @@ export default function Home() {
       <main>
         <Hero />
         <Intro />
-        <Method />
+        <Talk />
         <Services />
-        <ProductShowcase />
+        <MacScene />
+        <Pieces />
         <Studio />
         <Faq />
       </main>

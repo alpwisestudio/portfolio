@@ -8,6 +8,7 @@ import {
   BookCta, BookCustomer, BookEmails, BookEmbed, BookFaq, BookHero, BookIntro, BookMobile, BookPortal, BookSettings, BookStudio, BookTrust,
 } from '@/components/book/BookLanding';
 import { BookTour } from '@/components/book/BookTour';
+import { BookDemo } from '@/components/book/demos';
 
 const seo = {
   path: '/book',
@@ -25,6 +26,7 @@ export default function BookPage() {
         <BookHero />
         <BookTour />
         <BookIntro />
+        <BookDemo />
         <BookCustomer />
         <BookEmbed />
         <BookPortal />

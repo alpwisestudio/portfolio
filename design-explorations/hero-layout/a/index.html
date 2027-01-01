@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><title>Hero A, dietro le cime</title><meta name="claude:search" content="Prototipo della hero Alpwise: il titolo grande sta nel cielo e le cime del Monte Rosa all’alba gli passano davanti."><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Clash;src:url(ClashDisplay-Variable.woff2);font-weight:200 700}
+@font-face{font-family:Switzer;src:url(Switzer-Variable.woff2);font-weight:100 900}
+:root{color-scheme:dark;--night:#06080B;--blue:#0B5ED7;--sans:Switzer,system-ui,sans-serif;--display:Clash,Switzer,system-ui,sans-serif;--out:cubic-bezier(.2,.7,0,1)}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--night);color:#fff;font:400 17px/26px var(--sans);overflow-x:clip}
+h1{margin:0;font:400 80px/.98 var(--display);letter-spacing:-.03em}
+s{text-decoration:none;color:rgba(255,255,255,.66);background:linear-gradient(currentColor,currentColor) no-repeat 0 56%/100% .055em}
+mark{background:linear-gradient(var(--blue),var(--blue)) no-repeat 0 100%/100% 88%;color:#fff;padding:0 .12em .06em;margin-left:-.02em}
+.ln{display:block}
+.nav{position:absolute;z-index:20;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:18px 32px}
+.nav img{height:26px;display:block}.nav div{display:flex;gap:28px;font-size:15px}.nav a{color:#fff;text-decoration:none}.nav div a{opacity:.86}
+.btn{display:inline-flex;align-items:center;height:52px;padding:0 24px;border-radius:2px;background:var(--blue);color:#fff;font-weight:500;font-size:16px;text-decoration:none;white-space:nowrap}
+.btn:hover{background:#0A4CB0}.btn.gl{background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3);backdrop-filter:blur(10px)}.btn.gl:hover{background:#fff;color:#000}
+.btn.sm{height:40px;padding:0 16px;font-size:14px}a:focus-visible,button:focus-visible{outline:2px solid #4DA2FF;outline-offset:3px}
+.act{display:flex;flex-wrap:wrap;gap:8px}.lead{margin:0;font-size:19px;line-height:28px;max-width:32ch;text-wrap:pretty}
+video,canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stop{position:absolute;z-index:20;right:32px;bottom:20px;padding:6px 10px;border:0;background:rgba(6,8,11,.62);color:#fff;font:400 13px/18px var(--sans);cursor:pointer}.stop:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.next{min-height:90svh;display:flex;align-items:center;padding:0 32px}.next p{max-width:1296px;width:100%;margin:auto;font:400 clamp(40px,6.6vw,104px)/1 var(--display);letter-spacing:-.03em}.next span{display:block;max-width:17ch}
+@media (max-width:767px){.nav{padding:14px 16px}.nav div a:not(.btn){display:none}.act .btn{flex:1;justify-content:center;padding:0 16px}.lead{font-size:17px;line-height:26px}.stop{right:16px;bottom:8px}.next{padding:0 16px}}
+@media (prefers-reduced-motion:no-preference){@keyframes up{from{opacity:0;transform:translateY(24px)}}@keyframes rise{from{transform:translateY(105%)}}@keyframes wipe{from{clip-path:inset(0 100% 0 0)}}
+.lead,.act{animation:up .9s var(--out) 1s backwards}.act{animation-delay:1.15s}mark{animation:wipe .7s cubic-bezier(.65,0,.35,1) 1.1s backwards}s{animation:line .7s cubic-bezier(.65,0,.35,1) .8s backwards}@keyframes line{from{background-size:0 .055em}}}
+
+/* questo layout */
+.hero{position:relative;height:max(620px,100svh);overflow:hidden;background:#174D83}
+.lay{position:absolute;left:0;right:0;top:var(--dy);height:100%}
+.lay video{-webkit-mask:linear-gradient(transparent 0,#000 16%);mask:linear-gradient(transparent 0,#000 16%);object-position:var(--px) 0}
+.lay.front{z-index:3;pointer-events:none;-webkit-mask:url(ridge.png) no-repeat var(--mx) 0/var(--mw) var(--mh);mask:url(ridge.png) no-repeat var(--mx) 0/var(--mw) var(--mh)}
+.sky{position:absolute;inset:0 0 auto;height:60%;z-index:1;background:linear-gradient(rgba(6,8,11,.72),rgba(6,20,46,.3) 45%,transparent)}
+.low{position:absolute;inset:auto 0 0;height:52%;z-index:4;background:linear-gradient(transparent,rgba(6,8,11,.55) 45%,var(--night))}
+h1{position:absolute;z-index:2;left:0;right:0;bottom:calc(100% - var(--base));text-align:center;font-size:var(--fs);padding:0 16px}
+.bot{position:absolute;z-index:5;left:0;right:0;bottom:64px;display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center;padding:0 16px}
+@media (max-width:767px){.bot{align-items:stretch;bottom:48px}.lead{margin:auto}h1 .ln:first-child{line-height:1.02}}
+</style></head><body>
+<section class="hero"><header class="nav"><img src="logo.svg" alt="Alpwise"><div><a href="#">Come lavoriamo</a><a href="#">Servizi</a><a href="#">Prodotti</a><a href="#">Studio</a><a href="#">Domande</a></div><a class="btn gl sm" href="#">Parliamone</a></header><div class="lay"><video poster="rosa-alba.jpg" muted loop playsinline autoplay preload="auto" aria-hidden="true"><source src="rosa-alba.mp4" type="video/mp4"></video></div><div class="sky"></div><h1><span class="ln">Ti serve <s>più tecnologia</s></span><span class="ln">la tecnologia <mark>giusta</mark>.</span></h1><div class="lay front"><canvas></canvas></div><div class="low"></div><div class="bot"><p class="lead">Prima ascoltiamo come lavori, poi ti diciamo cosa serve davvero.</p><div class="act"><a class="btn" href="#">Prenota 30 minuti</a><a class="btn gl" href="#">Come lavoriamo</a></div></div><button class="stop" type="button">Ferma il video</button></section>
+<section class="next"><p><span>Non partiamo dalla tecnologia. Partiamo da te, dal tuo lavoro e da dove vuoi arrivare.</span></p></section>
+<script>{
+const v=document.querySelector('video'),b=document.querySelector('.stop'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const sync=()=>b.textContent=v.paused?'Avvia il video':'Ferma il video';v.onplay=v.onpause=sync;if(calm){v.autoplay=false;v.pause()}else v.play().catch(()=>{});sync();
+b.onclick=()=>v.paused?v.play().catch(()=>{}):v.pause();document.querySelectorAll('a[href="#"]').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
+// il profilo del Rosa e il video condividono la stessa geometria; il titolo appoggia sulla vetta
+const hero=document.querySelector('.hero'),cv=document.querySelector('canvas'),cx=cv.getContext('2d');let g;
+const fit=()=>{const W=hero.clientWidth,Hh=hero.clientHeight,m=W<768,k=Math.max(W/1280,Hh/720),w=1280*k,h=720*k,px=m?.62:.5,x=(W-w)*px,dy=Hh*(m?.2:.2),fs=m?W*.112:Math.min(W*.083,Hh*.16);
+const S=hero.style;S.setProperty('--dy',dy+'px');S.setProperty('--px',px*100+'%');S.setProperty('--mx',x+'px');S.setProperty('--mw',w+'px');S.setProperty('--mh',h+'px');S.setProperty('--fs',fs+'px');S.setProperty('--base',dy+h*.205+fs*(m?.02:.13)+'px');
+const r=Math.min(devicePixelRatio,2);cv.width=W*r;cv.height=Hh*r;g=[x*r,0,w*r,h*r];paint()};
+const src=new Image();src.src='rosa-alba.jpg';src.onload=()=>paint();
+function paint(){if(!g)return;const s=v.readyState>1?v:src.complete?src:null;if(s)cx.drawImage(s,...g)}
+const loop=()=>{paint();requestAnimationFrame(loop)};addEventListener('resize',fit);fit();loop();
+}</script></body></html>

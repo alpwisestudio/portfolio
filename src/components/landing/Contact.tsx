@@ -74,7 +74,7 @@ export function Contact() {
         </div>
 
         <div className="al-photo al-photo-soft lp-contact-panel" data-m="fade-up">
-          <Image className="al-photo-img" src={photos.lago.src} alt="" fill sizes="(max-width: 860px) 100vw, 50vw" />
+          <Image className="al-photo-img" src={photos.vetro.src} alt="" fill sizes="(max-width: 860px) 100vw, 50vw" />
           <Glass className="lp-contact-glass">
             {!features.contactForm && contact.email ? (
               <div className="lp-form-head">

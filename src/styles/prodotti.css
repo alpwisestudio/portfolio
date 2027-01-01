@@ -1,0 +1,171 @@
+/* Pagine /book, /quota e /sales: movimento delle sezioni sotto l'apertura. Import dopo book.css (da BookTour).
+   Stesse regole di movimento.css: a riposo tutto è visibile, le scene legate allo scroll stanno in @supports e tutto
+   sta in prefers-reduced-motion:no-preference. Le scene usano translate/rotate/scale, gli hover transform: non si pestano i piedi.
+   L'apertura e il giro da computer (BookTour) non si toccano da qui. */
+
+@keyframes bk-deal{from{translate:calc((1.5 - var(--i)) * (100% + var(--space-6))) 72px;rotate:calc((var(--i) - 1.5) * 5deg);scale:.84}to{translate:0 0;rotate:0deg;scale:1}}
+@keyframes bk-in{from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}
+@keyframes bk-middle{0%{scale:.88;opacity:.45}32%,68%{scale:1;opacity:1}100%{scale:.88;opacity:.45}}
+@keyframes bk-float{from{translate:0 var(--y)}to{translate:0 calc(var(--y) * -.45)}}
+@keyframes bk-land{from{translate:0 var(--y,96px);scale:var(--s,.8)}to{translate:0 0;scale:1}}
+@keyframes bk-pan{from{object-position:50% 0}to{object-position:50% 100%}}
+@keyframes bk-pop{from{scale:0}60%{scale:1.5}to{scale:1}}
+@keyframes bk-up{from{clip-path:inset(100% 0 0)}to{clip-path:inset(0)}}
+@keyframes bk-down{from{clip-path:inset(0 0 100%)}to{clip-path:inset(0)}}
+
+/* ── Hover: riquadri e punti si accendono, i vicini si spengono ── */
+.bk-features li,.bk-trust-grid li{position:relative}
+.bk-features li::before,.bk-trust-grid li::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;z-index:1;background:var(--primary);transform:scaleX(0);transform-origin:left}
+.bk-trust-grid li{background:linear-gradient(var(--surface-raised),var(--surface-raised)) no-repeat bottom / 100% 0% var(--surface)}
+@media (hover:hover){
+  :is(.bk-features,.bk-trust-grid) li:hover::before{transform:none}
+  .bk-features li:hover .bk-num{color:var(--link)}
+  .bk-trust-grid li:hover{background-size:100% 100%}
+  .bk-checks li:hover::before{background:var(--text)}
+}
+
+@media (prefers-reduced-motion:no-preference){
+  .m-wait .al-scene:not(.is-play):not(.is-armed) .bk-split-text>:is(.bk-lead,.bk-checks){opacity:0}
+
+  :is(.bk-features,.bk-trust-grid) li::before{transition:transform var(--motion-slow) var(--ease-out)}
+  .bk-trust-grid li{transition:background-size 480ms var(--ease-out)}
+  .bk-trust-grid h3,.bk-features h3,.bk-features .bk-num,.bk-checks li::before,.bk-step p{transition:transform var(--motion-slow) var(--ease-out),color var(--motion-base)}
+  @media (hover:hover){
+    .bk-trust-grid li:hover h3,.bk-features li:hover h3{transform:translateX(8px)}
+    .bk-checks li:hover::before{transform:rotate(45deg)}
+    /* Telefoni: quello sotto il puntatore viene avanti, gli altri si scuriscono */
+    :is(.bk-steps,.bk-mobile-phones,.bk-emails-pair) .bk-phone{transition:transform 600ms var(--ease-out),filter var(--motion-slow)}
+    :is(.bk-steps,.bk-mobile-phones,.bk-emails-pair):hover .bk-phone:not(:hover){filter:brightness(.5)}
+    :is(.bk-steps,.bk-mobile-phones,.bk-emails-pair) .bk-phone:hover{transform:translateY(-10px) scale(1.03);z-index:5}
+    .quota-portal-shots .bk-phone,.quota-portal-shots .lap{transition:transform 600ms var(--ease-out)}
+    .quota-portal-shots .bk-phone:hover{transform:translateY(-10px) scale(1.04)}
+  }
+
+  /* ── Testi delle colonne: titolo parola per parola, poi frase ed elenco riga dopo riga ── */
+  :is(.is-play,.is-armed) .bk-split-text>:is(.bk-lead,.bk-note){animation:al-fade-up var(--motion-base) var(--ease-out) 350ms backwards}
+  :is(.is-play,.is-armed) .bk-checks li{animation:al-fade-up var(--motion-base) var(--ease-out) backwards}
+  :is(.is-play,.is-armed) .bk-checks li::before{animation:bk-pop 600ms var(--ease-out) backwards}
+  :is(.is-play,.is-armed) .bk-checks li:nth-child(1),:is(.is-play,.is-armed) .bk-checks li:nth-child(1)::before{animation-delay:500ms}
+  :is(.is-play,.is-armed) .bk-checks li:nth-child(2),:is(.is-play,.is-armed) .bk-checks li:nth-child(2)::before{animation-delay:640ms}
+  :is(.is-play,.is-armed) .bk-checks li:nth-child(3),:is(.is-play,.is-armed) .bk-checks li:nth-child(3)::before{animation-delay:780ms}
+
+  /* ── Schermate nel MacBook: il blocco resta fermo, ogni tratto di scroll apre la schermata dopo sopra quella prima ── */
+  .bk-tabpanel.is-on{animation:bk-up 700ms var(--ease-in-out)}
+  .bk-tabpanel.is-on.is-back{animation-name:bk-down}
+  .bk-tab-big{animation:al-fade-up var(--motion-base) var(--ease-out)}
+  @media (min-height:560px){
+    .bk-tabs{--step:46svh;height:calc(100svh + var(--n) * var(--step))}
+    .bk-tabs-pin{position:sticky;top:0;box-sizing:border-box;min-height:100svh;padding-top:var(--nav-h);align-content:center}
+    .bk-tab::before,.bk-tab[aria-selected="true"]::before{transform:scaleY(0)}
+    .bk-tab.is-past::before{transform:none;background:var(--line-strong)}
+    .bk-tab[aria-selected="true"]::before{transform:scaleY(var(--tp,0))}
+    @media (min-width:1024px){
+      /* Solo la voce aperta mostra la spiegazione: così l'elenco sta nello schermo anche con nove voci */
+      .bk-tab-t{max-height:0;opacity:0;overflow:hidden;transition:max-height 500ms var(--ease-out),opacity 300ms linear}
+      .bk-tab[aria-selected="true"] .bk-tab-t{max-height:100px;opacity:1}
+      .bk-tab-l{transition:transform 500ms var(--ease-out),color var(--motion-base)}
+      .bk-tab:not([aria-selected="true"]):not(:hover) .bk-tab-l{color:var(--text-muted)}
+      .bk-tabpanels{width:100%;max-width:calc((100svh - var(--nav-h) - var(--space-16)) * 1.6);margin-left:auto}
+    }
+    @media (max-width:1023px){
+      /* --h è l'altezza del blocco (linguette, portatile, spiegazione): si ferma a metà schermo senza vuoti prima e dopo */
+      .bk-tabs{--step:38svh;--gut:var(--space-8);--h:calc((100vw - 2 * var(--gut)) * .625 + 208px);height:calc(var(--h) + var(--n) * var(--step))}
+      .bk-tabs-pin{min-height:var(--h);padding-top:0;align-content:start;top:max(var(--nav-h),calc((100svh + var(--nav-h) - var(--h)) / 2))}
+      .bk-tab::before,.bk-tab[aria-selected="true"]::before{transform:scaleX(0)}
+      .bk-tab.is-past::before{transform:scaleX(0)}
+      .bk-tab[aria-selected="true"]::before{transform:scaleX(var(--tp,0))}
+    }
+  }
+
+  /* ── Il giro, su telefono e tablet: il portatile resta in alto e la telecamera va sul punto che stai leggendo ── */
+  @media (max-width:1023px) and (min-height:560px){
+    .bk-tour-static{--gut:var(--space-8)}
+    .bk-tour-pin{position:sticky;top:0;z-index:4;margin-inline:calc(-1 * var(--gut));padding:calc(var(--nav-h) + var(--space-3)) var(--gut) var(--space-6);background:linear-gradient(var(--bg) 92%,transparent)}
+    .bk-tour-static .bk-tour-screens{transition:transform 900ms var(--ease-out),--px 900ms var(--ease-out),--py 900ms var(--ease-out);transform-origin:var(--px) var(--py)}
+    .bk-tour-static .bk-tour-screens.is-focus{transform:scale(1.5)}
+    .bk-tour-static .bk-tour-screens::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;background:radial-gradient(circle at var(--px) var(--py),transparent 0 14%,rgba(6,8,11,.55) 42%);transition:opacity 600ms var(--ease-out)}
+    .bk-tour-static .bk-tour-screens.is-focus::after{opacity:1}
+    .bk-tour-static .is-focus .bk-pt:not(.is-active){opacity:0}
+    .bk-tour-static .bk-pt-card{display:none}
+    .bk-tour-static .is-focus .is-active .bk-pt-n{transform:scale(.6)}
+    .bk-tour-notes{border-top:0}
+    .bk-tour-notes li{padding:var(--space-10,40px) 0;transition:opacity var(--motion-base)}
+    .bk-tour-notes h3{font-size:26px;line-height:32px;color:var(--text-muted);transition:color var(--motion-slow)}
+    .bk-tour-notes p{font-size:17px;line-height:26px}
+    .bk-tour-notes li.is-on h3{color:var(--text)}
+    .bk-tour-notes .bk-num{transition:color var(--motion-slow)}
+    .bk-tour-notes li.is-on .bk-num{color:var(--link)}
+    .bk-tour-notes li{position:relative}
+    .bk-tour-notes li::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--primary);transform:scaleX(0);transform-origin:left;transition:transform 700ms var(--ease-out)}
+    .bk-tour-notes li.is-on::after{transform:none}
+  }
+  @media (max-width:767px){.bk-tabs{--gut:16px}.bk-tour-static{--gut:16px}.bk-tour-static .bk-tour-screens.is-focus{transform:scale(1.9)}}
+
+  /* ══ Legate allo scroll ══ La timeline la dà il contenitore, con un nome. Una Scene armata mette in pausa tutto: qui no. */
+  @supports (animation-timeline:view()){
+    .al-scene.is-armed :is(.bk-step,.bk-step>p,.bk-step .bk-phone,.bk-mobile-phones>*,.bk-emails-pair>*,.quota-desk,.quota-phone,.bk-embed-lap,.bk-tabpanels,.bk-trust-grid>li,.bk-features .bk-num),
+    .al-scene.is-armed :is(.bk-embed-lap .lap-screen>img,.bk-emails-pair .bk-phone-shot,.quota-phone .bk-phone-shot),
+    .al-scene.is-armed .bk-features li::after{animation-play-state:running!important}
+
+    /* Quattro passi: i telefoni partono in un mazzo al centro e si aprono al loro posto */
+    @media (min-width:1024px){
+      .bk-steps{view-timeline:--bk-steps block}
+      .bk-step{position:relative;z-index:calc(4 - var(--i));animation:bk-deal linear both;animation-timeline:--bk-steps;animation-range:entry 15% cover 46%}
+      .bk-step>p{animation:bk-in linear both;animation-timeline:--bk-steps;animation-range:cover 38% cover 48%}
+    }
+    /* Su telefono scorrono di lato: quello al centro è in primo piano */
+    @media (max-width:1023px){.bk-step .bk-phone{animation:bk-middle linear both;animation-timeline:view(inline)}}
+
+    /* Tre telefoni a profondità diverse */
+    .bk-mobile-phones{view-timeline:--bk-trio block}
+    .bk-mobile-phones>*{--y:70px;animation:bk-float linear both;animation-timeline:--bk-trio;animation-range:cover}
+    .bk-mobile-phones>.is-b{--y:170px}
+    .bk-mobile-phones>.is-c{--y:110px}
+
+    /* Il modulo nel sito: il MacBook arriva da lontano, poi la pagina al suo interno scorre */
+    .bk-embed{view-timeline:--bk-embed block}
+    .bk-embed-lap{transform-origin:50% 100%;animation:bk-land linear both;animation-timeline:--bk-embed;animation-range:entry 10% cover 42%}
+    .bk-embed-lap .lap-screen>img{animation:bk-pan linear both;animation-timeline:--bk-embed;animation-range:cover 40% cover 68%}
+
+    /* Portale e proposta: il computer si posa, il telefono sale davanti e la sua schermata scorre */
+    .quota-portal-shots{view-timeline:--bk-duo block}
+    .quota-desk{--y:48px;--s:.84;animation:bk-land linear both;animation-timeline:--bk-duo;animation-range:entry 0% cover 42%}
+    .quota-phone{--y:180px;--s:.9;animation:bk-land linear both;animation-timeline:--bk-duo;animation-range:entry 20% cover 50%}
+    .quota-phone .bk-phone-shot{animation:bk-pan linear both;animation-timeline:--bk-duo;animation-range:cover 50% cover 78%}
+
+    /* Le schermate: il MacBook si posa prima di fermarsi */
+    .bk-tabs{view-timeline:--bk-tabs block}
+    .bk-tabpanels{--s:.86;animation:bk-land linear both;animation-timeline:--bk-tabs;animation-range:entry 0% contain 0%}
+
+    /* Email: le due colonne scorrono a velocità diverse e il testo dell'email si legge fino in fondo */
+    .bk-emails-pair{view-timeline:--bk-mail block}
+    .bk-emails-pair>*{--y:60px;animation:bk-float linear both;animation-timeline:--bk-mail;animation-range:cover}
+    .bk-emails-pair>:nth-child(2){--y:150px}
+    .bk-emails-pair .bk-phone-shot{animation:bk-pan linear both;animation-timeline:--bk-mail;animation-range:cover 42% cover 76%}
+
+    /* Quattro punti: il filo passa sopra e accende i numeri, come in "Come lavoriamo" */
+    .bk-features{view-timeline:--bk-feat block}
+    .bk-features li{--from:calc(24% + var(--i) * 8%);--to:calc(34% + var(--i) * 8%)}
+    .bk-features li::after{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--text);transform-origin:left;animation:lp-grow-x linear both;animation-timeline:--bk-feat;animation-range:cover var(--from) cover var(--to)}
+    :is(.is-play,.is-armed) .bk-features .bk-num{animation:lp-light linear both;animation-timeline:--bk-feat;animation-range:cover var(--from) cover var(--to)}
+
+    /* Tre riquadri: salgono uno più in basso dell'altro e si allineano */
+    .bk-trust-grid{view-timeline:--bk-trust block}
+    .bk-trust-grid>li{--y:calc(48px + var(--i) * 64px);--s:1;animation:bk-land linear both;animation-timeline:--bk-trust;animation-range:entry 0% cover 40%}
+    @media (max-width:860px){.bk-trust-grid{view-timeline:none}.bk-trust-grid>li{--y:56px;--s:.94;animation-timeline:view();animation-range:entry 0% entry 100%}}
+
+    /* Chiusura: la foto si apre fino ai bordi e scorre più piano */
+    .al-scene.bk-cta{view-timeline:--bk-cta block;animation:lp-open linear both;animation-timeline:--bk-cta;animation-range:entry 0% entry 60%}
+    .al-scene.bk-cta .al-photo-img{scale:1.16;animation:lp-photo-par linear both;animation-timeline:--bk-cta}
+    .al-scene.is-armed.bk-cta,.al-scene.is-armed.bk-cta .al-photo-img{animation-play-state:running!important}
+
+    /* Prima sezione su telefono e tablet: il telefono sale davanti al portatile */
+    @media (max-width:1023px){
+      .bk-tour-stage{view-timeline:--bk-stage block}
+      .bk-tour-stage .bk-tour-phone{--y:72px;animation:bk-float linear both;animation-timeline:--bk-stage;animation-range:cover}
+      .bk-mobile-phones>*{--y:24px}.bk-mobile-phones>.is-b{--y:64px}.bk-mobile-phones>.is-c{--y:40px}
+      .bk-emails-pair>*{--y:24px}.bk-emails-pair>:nth-child(2){--y:64px}
+      .quota-phone{--y:72px}
+    }
+  }
+}

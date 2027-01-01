@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><title>Card impilate A, la pila</title><meta name="claude:search" content="Prototipo della sezione prodotti Alpwise: quattro card larghe su fondo chiaro che scorrendo si impilano, con i bordi di quelle sotto che restano visibili in alto."><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Clash;src:url(ClashDisplay-Variable.woff2);font-weight:200 700}
+@font-face{font-family:Switzer;src:url(Switzer-Variable.woff2);font-weight:100 900}
+:root{color-scheme:light;--font-sans:Switzer,system-ui,sans-serif;--font-display:Clash,Switzer,system-ui,sans-serif;--night:#06080B;--deep-900:#04142E;--white:#fff;
+--brina:#F2F6FC;--brina-deep:#E1EAF6;--brina-line:#CBD8E8;--grey-100:#E4E8EE;--grey-200:#D5DBE4;--sky-700:#0B5ED7;--primary:#0B5ED7;
+--space-2:8px;--space-3:12px;--space-4:16px;--space-6:24px;--radius-xs:2px;--ease-out:cubic-bezier(.2,.7,0,1);--ease-in-out:cubic-bezier(.65,0,.35,1);--n:4}
+.light{--text:var(--night);--text-muted:#465266;--line:var(--brina-line);--success:#0A7A4D;--warning:#8A5300;--primary-soft:#E1EAF6;color:var(--text)}
+.dark{--text:#fff;--text-muted:#A9B2BF;--line:#262B33;--success:#3DD68C;--warning:#F0B23E;--primary-soft:#0A2350;color:var(--text)}
+*{box-sizing:border-box;min-width:0}html{background:var(--night)}body{margin:0;background:var(--brina);font:400 16px/24px var(--font-sans);overflow-x:clip}
+h2,h3{margin:0;font-family:var(--font-display);font-weight:400;letter-spacing:-.03em;text-wrap:balance}
+.fade{height:clamp(220px,42vh,420px);background:linear-gradient(180deg in oklab,var(--night) 0%,var(--deep-900) 28%,#3D5C86 56%,#B4C8E2 78%,var(--brina) 100%)}
+.fade.to-dark{rotate:180deg}
+.head{max-width:1296px;margin:auto;padding:0 32px 64px}.head h2{font-size:clamp(40px,5vw,76px);line-height:1;max-width:14ch}
+.note{margin:0;padding:24px 32px 64px;text-align:center;font-size:14px;color:#5C6880}
+.stack{display:flex;flex-direction:column}
+.slot{position:sticky}
+.card{position:relative;isolation:isolate;overflow:hidden;height:var(--h);transform-origin:50% 0;will-change:transform}
+.shade{position:absolute;inset:0;z-index:9;background:var(--night);opacity:0;pointer-events:none}
+.card h3{font-size:clamp(30px,3.7vw,56px);line-height:1.02;max-width:12ch}
+.txt a{color:inherit;font-weight:500;text-decoration:none;border-bottom:1px solid;padding-block:10px 2px}
+.txt a:hover{border-color:transparent}.txt a:focus-visible{outline:2px solid var(--primary);outline-offset:4px}
+.ui{display:grid;align-items:center;height:100%}
+.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.duo{display:block;position:absolute;max-width:none}
+.ui-tag{flex:none;font:500 14px/20px var(--font-sans);font-style:normal}
+.ui-tag::before{content:"";display:inline-block;width:8px;height:8px;margin-right:8px;background:currentColor}
+.ui-tag.is-ok{color:var(--success)}
+.ui-tag.is-wait{color:var(--warning)}
+.ui-book{width:100%;max-width:640px;margin-inline:auto}
+.ui-book small,.ui-quota small,.ui-card small{display:block;font:400 15px/22px var(--font-sans);color:var(--text-muted)}
+.ui-num{display:block;overflow:hidden;font-size:clamp(56px,6vw,92px);line-height:1.05;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.ui-num em{font:400 20px/1 var(--font-sans);letter-spacing:0;color:var(--text-muted)}
+.ui-book-head{margin-bottom:var(--space-4)}
+.ui-row{display:grid;grid-template-rows:0fr;opacity:0}
+.ui-row.is-in{grid-template-rows:1fr;opacity:1}
+.ui-row>div{overflow:hidden;min-height:0;display:flex;align-items:center;gap:var(--space-6);border-top:1px solid var(--line)}
+.ui-row>div>*{padding-block:var(--space-4)}
+.ui-row b{font:400 20px/24px var(--font-sans);font-variant-numeric:tabular-nums}
+.ui-row span{flex:1;min-width:0}
+.ui-row strong{display:block;font:500 18px/24px var(--font-sans)}
+.ui-row.is-new>div{background:linear-gradient(90deg,var(--primary-soft),transparent);box-shadow:inset 2px 0 var(--primary);padding-left:var(--space-4)}
+
+.ui-quota{width:100%;max-width:400px;margin-inline:auto}
+.ui-big{display:block;margin:var(--space-2) 0 var(--space-6);font-size:clamp(64px,7vw,104px);line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ui-pay{position:relative;height:64px;overflow:hidden;background:var(--primary);color:var(--white);border-radius:var(--radius-xs);font:500 18px/64px var(--font-sans);text-align:center}
+.ui-pay::before{content:"";position:absolute;inset:0;background:var(--success);transform:scaleX(0);transform-origin:left}
+.ui-pay span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:10px}
+.ui-pay span:last-child{transform:translateY(100%)}
+.ui-pay.is-paid::before,.ui-pay.is-paid span:last-child{transform:none}
+.ui-pay.is-paid span:first-child{transform:translateY(-100%)}
+.ui-pay svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2}
+.ui-pay.is-press,.ui-make.is-press{scale:.97}
+.ui-meter{position:relative;display:flex;justify-content:space-between;margin-top:var(--space-6);padding-bottom:var(--space-3);font:400 15px/22px var(--font-sans);font-variant-numeric:tabular-nums;color:var(--text-muted);border-bottom:4px solid var(--brina-line)}
+.ui-meter i{position:absolute;left:0;right:0;bottom:-4px;height:4px;background:var(--success);transform-origin:left}
+
+.ui-sales{position:relative;width:100%;max-width:600px;height:360px;margin-inline:auto}
+.ui-card{position:absolute;padding:var(--space-6);background:var(--white);border:1px solid var(--grey-200);color:var(--night)}
+.ui-deal{left:0;top:0;width:56%}
+.ui-deal strong{display:block;margin:var(--space-2) 0;font:500 24px/30px var(--font-sans);letter-spacing:-.01em}
+.ui-deal p{margin:0;font:400 16px/24px var(--font-sans);color:var(--text-muted)}
+.ui-make{display:block;margin-top:var(--space-6);padding:14px;background:var(--primary);color:var(--white);border-radius:var(--radius-xs);font:500 16px/20px var(--font-sans);text-align:center}
+.ui-doc{right:0;top:56px;width:62%;min-height:300px;opacity:0;transform:translate(-18%,24px) scale(.94)}
+.ui-sales.is-made .ui-doc{opacity:1;transform:none}
+.ui-sales.is-made .ui-deal{transform:scale(.95);opacity:.7}
+.ui-doc dl{margin:var(--space-3) 0 var(--space-4)}
+.ui-doc dl>div{padding:var(--space-3) 0;border-bottom:1px solid var(--grey-100)}
+.ui-doc dt{font:400 13px/18px var(--font-sans);color:var(--text-muted)}
+.ui-doc dd{margin:0;font:500 19px/26px var(--font-sans);clip-path:inset(0 100% 0 0)}
+.ui-doc dd.is-in{clip-path:inset(0)}
+.ui-tag.is-hid{opacity:0}
+
+.ui-num,.ui-big{font-family:var(--font-display);font-weight:400}.ui-pay::before{background:#0A7A4D}
+@media (min-width:1200px) and (min-height:760px){.ui-book,.ui-quota,.ui-sales{zoom:1.14}}
+
+@media (max-width:767px){.head{padding:0 16px 40px}.ui-row>div{gap:12px}.ui-row strong,.ui-row b{font-size:16px}.ui-row small{font-size:13px;line-height:18px}.ui-tag{font-size:13px}.ui-num{font-size:52px}.ui-big{font-size:60px;margin-bottom:16px}.ui-row>div>*{padding-block:11px}
+.ui-sales{height:300px}.ui-card{padding:14px}.ui-deal{width:78%}.ui-deal strong{font-size:18px;margin:2px 0}.ui-make{margin-top:12px}.ui-doc{top:36px;width:78%;min-height:0}.ui-doc dl{margin:4px 0 8px}.ui-doc dl>div{padding:6px 0}.ui-doc dd{font-size:16px;line-height:22px}}
+@media (prefers-reduced-motion:no-preference){
+.ui-row.is-new{transition:grid-template-rows .7s var(--ease-out),opacity .5s}.ui-tag{transition:opacity .3s,color .3s}.ui-pay,.ui-make{transition:scale .18s}
+.ui-pay::before,.ui-pay span{transition:transform .6s var(--ease-in-out)}.ui-meter i{transition:scale .7s var(--ease-out)}.ui-card{transition:transform .8s var(--ease-out),opacity .5s}.ui-doc dd{transition:clip-path .42s var(--ease-in-out)}}
+
+/* questa variante */
+.slot{--h:min(640px,74svh);top:calc((100svh - var(--h))/2 - 20px + var(--i)*18px);margin:0 auto calc((var(--n) - 1 - var(--i))*18px);width:min(1200px,100% - 64px)}
+.stack{gap:38vh;padding-bottom:12vh}
+.in{height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:48px;padding:48px}
+.txt{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start}
+.c-book{background:var(--night)}.c-quota{background:#C6D7EC}.c-sales{background:var(--deep-900)}.c-phones::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(4,20,46,.75),rgba(4,20,46,.15))}
+.duo{height:118%;right:0;top:-6%}
+@media (max-width:767px){.slot{--h:min(600px,80svh);width:calc(100% - 32px);top:calc(72px + var(--i)*12px);margin-bottom:calc((var(--n) - 1 - var(--i))*12px)}.in{grid-template-columns:1fr;grid-template-rows:1fr auto;padding:24px 20px;gap:20px}.txt{order:2;gap:4px}.duo{height:76%;right:auto;left:50%;translate:-50%;top:-2%}.c-phones::before{background:linear-gradient(180deg,transparent 40%,rgba(4,20,46,.9))}}
+</style></head><body>
+<div class="fade"></div>
+<section class="light"><div class="head"><h2>Il lavoro che non fai più a mano.</h2></div>
+<div class="stack"></div>
+<p class="note">Nomi e importi sono di esempio.</p></section>
+<div class="fade to-dark"></div>
+<script>{
+const THEMES={book:'dark',quota:'light',phones:'dark',sales:'dark'};
+const tpl=(k,i,t,ui)=>`${k==='phones'?'<img class="photo" src="mare-di-nuvole.webp" alt="">':''}<div class="in"><div class="txt"><h3>${t[0]}</h3>${t[1]?`<a href="#">${t[1]}</a>`:''}</div><div class="ui">${ui}</div></div>`;
+const move=(c,cov,d)=>{c.style.transform=`scale(${1-d*.035})`;q(c,'.shade').style.opacity=d*.1};
+const UI={
+book:`<div class="ui-book"><div class="ui-book-head"><small>Cena, sabato 12 dicembre</small><strong class="ui-num"><span data-n>52</span> <em>persone</em></strong></div>
+<div class="ui-row is-new is-in"><div><b>20:30</b><span><strong>Marta Riva</strong><small>4 persone, tavolo T4</small></span><i class="ui-tag is-ok" data-t>Confermata</i></div></div>
+<div class="ui-row is-in"><div><b>20:45</b><span><strong>Andrea Gatti</strong><small>2 persone, tavolo T7</small></span><i class="ui-tag is-ok">Confermata</i></div></div>
+<div class="ui-row is-in"><div><b>21:00</b><span><strong>Elena Fumagalli</strong><small>6 persone, tavolo T2</small></span><i class="ui-tag is-ok">Confermata</i></div></div></div>`,
+quota:`<div class="ui-quota"><small>Danza classica 2, dicembre</small><strong class="ui-big">65,00 €</strong><div class="ui-pay is-paid"><span>Paga ora</span><span><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Pagata</span></div>
+<div class="ui-meter"><span>Quote di dicembre</span><span data-n>18 su 20</span><i style="scale:.9 1"></i></div></div>`,
+phones:`<img class="duo" src="iphone-duo.webp" alt="Alpwise quota e Alpwise sales aperti su due iPhone">`,
+sales:`<div class="ui-sales is-made"><div class="ui-card ui-deal light"><small>Trattativa</small><strong>Officina Lombardi</strong><p>333 000 3104</p><p>Fibra ufficio</p><span class="ui-make">Crea contratto</span></div>
+<div class="ui-card ui-doc light"><small>Contratto</small><dl><div><dt>Cliente</dt><dd class="is-in">Officina Lombardi</dd></div><div><dt>Telefono</dt><dd class="is-in">333 000 3104</dd></div><div><dt>Offerta</dt><dd class="is-in">Fibra ufficio</dd></div></dl><i class="ui-tag is-ok">Pronto da firmare</i></div></div>`};
+const T={book:['La prenotazione arriva da sola.','Alpwise book','/book'],quota:['La quota pagata si segna da sola.','Alpwise quota','/quota'],phones:['Tutto anche dal telefono.','',''],sales:['La trattativa diventa contratto, già compilato.','Alpwise sales','/sales']};
+const PLAY={
+book:[[0,r=>{q(r,'.is-new').classList.remove('is-in');tag(r,0);q(r,'[data-n]').textContent=48}],[700,r=>q(r,'.is-new').classList.add('is-in')],[900,r=>q(r,'[data-n]').textContent=52],[1400,r=>tag(r,1)]],
+quota:[[0,r=>{q(r,'.ui-pay').classList.remove('is-paid');q(r,'[data-n]').textContent='17 su 20';q(r,'.ui-meter i').style.scale='.85 1'}],[1000,r=>q(r,'.ui-pay').classList.add('is-press')],[300,r=>{q(r,'.ui-pay').classList.remove('is-press');q(r,'.ui-pay').classList.add('is-paid')}],[900,r=>{q(r,'[data-n]').textContent='18 su 20';q(r,'.ui-meter i').style.scale='.9 1'}]],
+phones:[],
+sales:[[0,r=>{q(r,'.ui-sales').classList.remove('is-made');r.querySelectorAll('dd').forEach(d=>d.classList.remove('is-in'));q(r,'.ui-tag').style.opacity=0}],[900,r=>q(r,'.ui-make').classList.add('is-press')],[300,r=>{q(r,'.ui-make').classList.remove('is-press');q(r,'.ui-sales').classList.add('is-made')}],[700,r=>dd(r,0)],[260,r=>dd(r,1)],[260,r=>dd(r,2)],[500,r=>q(r,'.ui-tag').style.opacity=1]]};
+const q=(r,s)=>r.querySelector(s),dd=(r,i)=>r.querySelectorAll('dd')[i].classList.add('is-in');
+const tag=(r,ok)=>{const t=q(r,'[data-t]');t.className='ui-tag '+(ok?'is-ok':'is-wait');t.textContent=ok?'Confermata':'Da confermare'};
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// THEMES e tpl vengono dalla pagina
+const stack=document.querySelector('.stack'),keys=['book','quota','phones','sales'];
+stack.innerHTML=keys.map((k,i)=>`<div class="slot" style="--i:${i}"><article class="card ${THEMES[k]} c-${k}">${tpl(k,i,T[k],UI[k])}<i class="shade"></i></article></div>`).join('');
+stack.querySelectorAll('.txt a').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
+const slots=[...stack.children],cards=slots.map(s=>s.firstElementChild);
+if(!calm){
+  slots.forEach((s,i)=>{const steps=PLAY[keys[i]];if(!steps.length)return;steps[0][1](s);let on=0;
+    new IntersectionObserver(([e])=>{if(!e.isIntersecting||on)return;on=1;let t=0;steps.slice(1).forEach(([ms,f])=>setTimeout(()=>f(s),t+=ms))},{threshold:.6}).observe(s)});
+  let raf=0;const draw=()=>{raf=0;const H=innerHeight;
+    // quanto le card successive hanno già coperto questa
+    const cov=slots.map((s,i)=>{const n=slots[i+1];if(!n)return 0;const top=parseFloat(getComputedStyle(n).top);return Math.max(0,Math.min(1,(H-n.getBoundingClientRect().top)/(H-top)))});
+    cards.forEach((c,i)=>{let d=0;for(let k=i;k<cov.length;k++)d+=cov[k];move(c,cov[i],d,i)})};
+  const ask=()=>raf||(raf=requestAnimationFrame(draw));addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);draw();
+}
+
+}</script></body></html>

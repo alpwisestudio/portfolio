@@ -6,9 +6,14 @@ import { cx, Head } from '@alpwisestudio/ui';
 import { shots, tour, type TourScreen } from '@/content/book';
 import { Laptop } from './Laptop';
 import { PhoneShot, type Shot } from './Shots';
+import '@/styles/book.css';
+import '@/styles/prodotti.css';
 
 /** Da computer e con il movimento attivo la finestra si allarga e i punti si accendono; altrimenti la sezione è ferma (book.css). */
 const LIVE = '(min-width: 1024px) and (prefers-reduced-motion: no-preference)';
+
+/** Su telefono e tablet il portatile resta in alto e la sua schermata si avvicina al punto che stai leggendo sotto. */
+const CAM = '(max-width: 1023px) and (min-height: 560px) and (prefers-reduced-motion: no-preference)';
 
 type FlatPoint = TourScreen['points'][number] & { screen: number };
 // Punti numerati di fila su tutte le schermate: ogni punto sa a quale schermata appartiene.
@@ -40,21 +45,26 @@ function Screen({ tour, points, screen, upTo, active, onPick, hidden }: { tour: 
  * Sotto l'apertura: il portale in una finestra del browser, con il telefono davanti.
  * Da computer la sezione è alta e il contenuto resta fermo: scorrendo la finestra sale dalla foto e si allarga dritta
  * (--z da 0 a 1) fin quasi a riempire lo schermo; poi sulle schermate si accendono uno alla volta dei punti numerati
- * sopra le parti vere del portale, con un'etichetta breve: la schermata si avvicina al punto e il resto si scurisce. Su telefono, tablet o con meno movimento: ogni schermata
- * ferma con i suoi punti e, sotto, le spiegazioni numerate.
+ * sopra le parti vere del portale, con un'etichetta breve: la schermata si avvicina al punto e il resto si scurisce. Con meno movimento: ogni schermata
+ * ferma con i suoi punti e, sotto, le spiegazioni numerate. Su telefono e tablet il portatile resta in alto e la schermata
+ * si avvicina al punto che stai leggendo.
  */
 export function ProductTour({ tour, phone, id, label, title }: { tour: TourScreen[]; phone: Shot; id: string; label: string; title: string }) {
   const points = useMemo(() => flatten(tour), [tour]);
   const ref = useRef<HTMLElement>(null);
   const [active, setActive] = useState(-1);
+  const [note, setNote] = useState(-1);
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const mq = matchMedia(LIVE);
+    const mq = matchMedia(LIVE), cam = matchMedia(CAM);
+    const notes = [...el.querySelectorAll('.bk-tour-notes li')];
     let raf = 0;
     const update = () => {
       raf = 0;
+      // Il punto letto è l'ultimo la cui spiegazione ha passato il 60% dello schermo.
+      setNote(cam.matches ? notes.findLastIndex((n) => n.getBoundingClientRect().top < innerHeight * 0.6) : -1);
       if (!mq.matches) return;
       const top = el.getBoundingClientRect().top, vh = innerHeight;
       // Si allarga da quando la cima della sezione è al 70% dello schermo fino a mezzo schermo dopo che si è fermata.
@@ -117,10 +127,19 @@ export function ProductTour({ tour, phone, id, label, title }: { tour: TourScree
         <Head label={label} title={<span id={`${id}-t`}>{title}</span>} />
         {tour.map((t, s) => (
           <div key={t.label} className="bk-tour-block">
-            <Laptop><div className="bk-tour-screens"><Screen tour={tour} points={points} screen={s} upTo={points.length} active={-1} onPick={goTo} /></div></Laptop>
+            <div className="bk-tour-pin">
+              <Laptop>
+                <div
+                  className={cx('bk-tour-screens', points[note]?.screen === s && 'is-focus')}
+                  style={points[note]?.screen === s ? ({ '--px': `${points[note].x}%`, '--py': `${points[note].y}%` } as CSSProperties) : undefined}
+                >
+                  <Screen tour={tour} points={points} screen={s} upTo={points.length} active={note} onPick={goTo} />
+                </div>
+              </Laptop>
+            </div>
             <ol className="bk-tour-notes">
               {points.map((p, i) => p.screen === s && (
-                <li key={i} id={`${id}-n${i}`} value={i + 1}><span className="bk-num">{num(i)}</span><h3>{p.title}</h3><p>{p.text}</p></li>
+                <li key={i} id={`${id}-n${i}`} value={i + 1} className={cx(i === note && 'is-on')}><span className="bk-num">{num(i)}</span><h3>{p.title}</h3><p>{p.text}</p></li>
               ))}
             </ol>
           </div>

@@ -12,8 +12,8 @@ export const siteUrl = (
 // Dati usati da metadata, sitemap, dati strutturati (JSON-LD) e llms.txt.
 export const site = {
   name: 'Alpwise Studio',
-  title: 'Alpwise Studio · Consulenza digitale per PMI a Gallarate',
-  description: 'Consulenza digitale per le PMI: siti, gestionali su misura, AI e automazioni. Tre consulenti e sviluppatori a Gallarate (VA): prima ascoltiamo come lavori, poi ti diciamo cosa serve davvero.',
+  title: 'Alpwise Studio · Siti web e gestionali su misura a Gallarate',
+  description: 'Siti web, gestionali su misura, AI e automazioni per le PMI. Tre consulenti e sviluppatori a Gallarate (VA): prima ascoltiamo come lavori, poi ti diciamo cosa serve davvero.',
   locale: 'it_IT',
   locality: 'Gallarate',
   province: 'VA',
@@ -105,7 +105,7 @@ export type Service = {
 
 export const services: Service[] = [
   {
-    id: 'web', slug: 'siti', need: 'Sito', name: 'Siti vetrina', title: 'Siti che portano clienti',
+    id: 'web', slug: 'siti', need: 'Sito', name: 'Siti vetrina', title: 'Siti web che portano clienti',
     text: 'Vetrina, prenotazioni e contatti che arrivano da soli.',
     lead: 'Un sito chiaro che dice chi sei, cosa fai e come contattarti.',
     points: [
@@ -116,8 +116,8 @@ export const services: Service[] = [
     ],
     page: {
       seo: {
-        title: 'Siti vetrina per attività locali a Gallarate e Varese',
-        description: 'Siti vetrina su misura per negozi, ristoranti e studi tra Gallarate, Varese e Milano: design, testi, SEO locale, prenotazioni online e manutenzione. La prima chiacchierata è gratuita.',
+        title: 'Realizzazione siti web a Gallarate e Varese',
+        description: 'Siti web su misura per negozi, ristoranti e studi tra Gallarate, Varese e Milano: design, testi, SEO locale, prenotazioni online e manutenzione. La prima chiacchierata è gratuita.',
       },
       photo: 'vetro',
       intro: 'Lo disegniamo su di te, lo scriviamo in italiano semplice e lo facciamo trovare a chi ti cerca in zona.',
@@ -133,7 +133,7 @@ export const services: Service[] = [
       },
       example: { kind: 'book-site' },
       faqs: [
-        { q: 'Quanto costa un sito?', a: 'Dipende da pagine, testi e funzioni. Dopo la prima chiacchierata, che è gratuita, ricevi una proposta scritta con un prezzo chiaro.' },
+        { q: 'Quanto costa un sito web?', a: 'Dipende da pagine, testi e funzioni. Dopo la prima chiacchierata, che è gratuita, ricevi una proposta scritta con un prezzo chiaro.' },
         { q: 'Ho già un sito. Si può rifare?', a: 'Sì. Partiamo da quello che funziona, teniamo gli indirizzi che Google conosce già e cambiamo il resto.' },
         { q: 'I testi li devo scrivere io?', a: 'No. Li scriviamo noi partendo da una chiacchierata con te. Tu li leggi e li correggi prima che vadano online.' },
         { q: 'Lavorate solo a Gallarate?', a: 'No. Veniamo volentieri da te tra Varese, Milano e i laghi. Più lontano lavoriamo online, con videochiamate e documenti condivisi.' },
@@ -161,7 +161,7 @@ export const services: Service[] = [
       intro: 'Costruiamo lo strumento che segue il tuo modo di lavorare, non il contrario.',
       audience: {
         title: 'Se il lavoro vive in dieci posti diversi.',
-        lead: 'Aziende, studi e attività che sono cresciuti più in fretta dei loro strumenti.',
+        lead: 'Aziende, studi e attività tra Gallarate, Varese e Milano, cresciuti più in fretta dei loro strumenti.',
         items: [
           { title: 'L’Excel che nessuno osa toccare', text: 'Un foglio cresciuto negli anni, con formule che conosce solo una persona.' },
           { title: 'Ordini e richieste su WhatsApp', text: 'I messaggi si perdono e a fine giornata ricopi tutto a mano.' },
@@ -180,7 +180,7 @@ export const services: Service[] = [
     },
   },
   {
-    id: 'ai', slug: 'ai', need: 'AI e automazioni', name: 'AI e automazioni', title: 'AI, solo se serve',
+    id: 'ai', slug: 'ai', need: 'AI e automazioni', name: 'AI e automazioni', title: 'AI e automazioni, solo se servono',
     text: 'Ti diciamo con onestà quando ti fa risparmiare tempo e quando no.',
     lead: 'Meno lavoro ripetitivo, più tempo per il resto.',
     points: [
@@ -197,7 +197,7 @@ export const services: Service[] = [
       intro: 'Prima guardiamo insieme dove perdi tempo. Poi ti diciamo se l’AI aiuta davvero o se basta un’automazione semplice.',
       audience: {
         title: 'Dove di solito si perde tempo.',
-        lead: 'Lavori ripetitivi che fa una persona, ogni giorno, sempre allo stesso modo.',
+        lead: 'Per le PMI tra Gallarate, Varese e Milano con lavori ripetitivi, che una persona fa ogni giorno sempre allo stesso modo.',
         items: [
           { title: 'Dati ricopiati dai documenti', text: 'Fatture, ordini e preventivi in PDF: qualcuno li legge e li riscrive nel gestionale.' },
           { title: 'Le stesse domande, ogni giorno', text: 'Il team cerca listini, procedure e risposte tra cartelle e vecchie email.' },

@@ -23,7 +23,7 @@ export function useReducedMotion() {
 
 /** Una sezione che anima i figli quando entra in vista. A riposo (server, senza JS) è già tutto visibile. */
 export function Scene({ as: Tag = 'div', className, style, id, children, ...rest }: {
-  as?: ElementType; className?: string; style?: CSSProperties; id?: string; children?: ReactNode; 'aria-label'?: string;
+  as?: ElementType; className?: string; style?: CSSProperties; id?: string; children?: ReactNode; 'aria-label'?: string; 'data-nosnippet'?: string;
 }) {
   const ref = useRef<HTMLElement>(null);
   const [state, setState] = useState<'idle' | 'armed' | 'play'>('idle');

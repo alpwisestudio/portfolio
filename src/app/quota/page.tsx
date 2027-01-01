@@ -12,15 +12,15 @@ import { QuotaDemo } from '@/components/book/demos';
 
 const seo = {
   path: '/quota',
-  title: 'Alpwise quota, quote e iscrizioni per scuole',
-  description: 'Alpwise quota: iscrizioni, quote e pagamenti per scuole e associazioni. La segreteria vede chi deve cosa, i genitori pagano online dal portale e i soldi arrivano direttamente alla scuola.',
+  title: 'Gestionale quote e iscrizioni per scuole',
+  description: 'Alpwise quota è il gestionale di iscrizioni, quote e pagamenti per scuole e associazioni. La segreteria vede chi deve cosa, i genitori pagano online e i soldi vanno alla scuola.',
 };
-export const metadata: Metadata = pageMetadata(seo);
+export const metadata: Metadata = pageMetadata({ ...seo, brand: 'Alpwise quota' });
 
 export default function QuotaPage() {
   return (
     <>
-      <JsonLd data={[...pageLd({ ...seo, type: 'WebPage', name: seo.title }), faqLd(seo.path, faqs)]} />
+      <JsonLd data={[...pageLd({ ...seo, type: 'WebPage', name: 'Alpwise quota' }), faqLd(seo.path, faqs)]} />
       <SiteNav />
       <main>
         <QuotaHero />

@@ -21,7 +21,7 @@ export function QuotaHero() {
           <Words>Le quote della tua scuola, {<span key="hl" className="al-hl-x lp-hl">senza</span>} rincorrere nessuno.</Words>
         </h1>
         <p className="bk-hero-lead" data-m="fade-up" style={d(900)}>
-          Iscrizioni, rate e pagamenti in un posto solo. La segreteria vede chi deve cosa, i genitori pagano dal telefono e i soldi arrivano direttamente alla scuola.
+          Il gestionale di iscrizioni, rate e pagamenti per scuole e associazioni. La segreteria vede chi deve cosa, i genitori pagano dal telefono e i soldi arrivano direttamente alla scuola.
         </p>
         <div className="bk-hero-actions" data-m="fade-up" style={d(1050)}>
           <Button size="lg" href="/contatti">Chiedi una prova per la tua scuola</Button>

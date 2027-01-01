@@ -3,12 +3,15 @@ import { ExternalLinks } from '@/components/ExternalLinks';
 import { RevealOnView, Scene } from '@/components/motion';
 import { contact, features, products, serviceHref, services, socials } from '@/content/site';
 
-/** Footer del design system: frase e bottone, colonne di link, riga legale e wordmark bianco che sale lettera per lettera quando entra in vista. */
+/**
+ * Footer del design system: frase e bottone, colonne di link, riga legale e wordmark bianco che sale lettera per lettera quando entra in vista.
+ * `data-nosnippet`: è uguale in ogni pagina, e Google lo usava come testo dei risultati al posto della descrizione della pagina.
+ */
 export function SiteFooter() {
   const social = socials.flatMap((x) => (x.href ? [{ label: x.name, href: x.href }] : []));
   const legal = [`© ${new Date().getFullYear()} Alpwise Studio`, 'Gallarate (VA)', contact.vat && `P.IVA ${contact.vat}`].filter(Boolean).join(' · ');
   return (
-    <Scene>
+    <Scene data-nosnippet="">
       <Footer
         tagline="Consulenza digitale per le PMI, ai piedi delle Prealpi."
         cta={{ href: '/contatti', label: 'Prenota una chiacchierata' }}

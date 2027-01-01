@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { Faq } from '@/components/landing/Faq';
 import { Hero } from '@/components/landing/Hero';
 import { Intro } from '@/components/landing/Intro';
@@ -8,6 +9,8 @@ import { SiteFooter } from '@/components/landing/SiteFooter';
 import { SiteNav } from '@/components/landing/SiteNav';
 import { Studio } from '@/components/landing/Studio';
 import { Talk } from '@/components/landing/Talk';
+
+export const metadata: Metadata = { alternates: { canonical: '/' } };
 
 /** Home: tutta sul nero Notte. Il ritmo lo danno lo spazio, le foto e le scene, non il colore di fondo. */
 export default function Home() {

@@ -7,6 +7,8 @@ export type Study = {
   page: {
     kind: string; tags: string[]; intro: string;
     photo: { src: string; alt: string }; detail: { src: string; alt: string };
+    /** Modello 3D da mostrare al posto di `detail`, che resta come immagine finché non è pronto. */
+    model?: string;
     points: { title: string; text: string }[];
     experience: { title: string; text: string };
     /** Solo numeri che si contano aprendo il sito. */
@@ -49,6 +51,7 @@ export const studies: Study[] = [
       intro: 'Una moka in 3D che gira, si apre in nove pezzi e si scalda mentre scorri. Il marchio è inventato, il sito funziona davvero.',
       photo: { src: '/studies/sbuffo-foto.webp', alt: 'La moka Sbuffo sul fornello acceso' },
       detail: { src: '/studies/sbuffo-dettaglio.webp', alt: 'La moka Sbuffo su fondo nero' },
+      model: '/models/sbuffo.glb',
       points: [
         { title: 'L’idea', text: 'Presentare una moka con la serietà di un telefono nuovo. Il tono scherza, il prodotto no.' },
         { title: 'Gli obiettivi', text: 'Far capire com’è fatta senza un manuale. Tenere chi legge fino alla scelta della taglia. Restare leggero anche dal telefono.' },

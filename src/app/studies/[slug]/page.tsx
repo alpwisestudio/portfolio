@@ -10,6 +10,7 @@ import { d } from '@/components/motion/delay';
 import { SiteFooter } from '@/components/landing/SiteFooter';
 import { SiteNav } from '@/components/landing/SiteNav';
 import { StudyIdentity } from '@/components/studies/StudyIdentity';
+import { StudyMoka } from '@/components/studies/StudyMoka';
 import { StudyScreens } from '@/components/studies/StudyScreens';
 import { studies, studyHref } from '@/content/studies';
 import '@/styles/study.css';
@@ -64,13 +65,16 @@ export default async function StudyPage({ params }: Props) {
         <Scene as="section" className="sd-sec" aria-label="Il progetto">
           <div className="al-container">
             <Row label="Il progetto" note="(Idea e obiettivi)">(Progetto dimostrativo)</Row>
+            <div className={p.model ? 'sd-story is-3d' : 'sd-story'}>
             <div className="sd-say">
-              <div className="sd-detail" data-m="fade-up"><Image src={p.detail.src} alt={p.detail.alt} fill sizes="200px" /></div>
+              {p.model ? <StudyMoka src={p.model} poster={p.detail.src} alt={p.detail.alt} />
+                : <div className="sd-detail" data-m="fade-up"><Image src={p.detail.src} alt={p.detail.alt} fill sizes="200px" /></div>}
               <ScrollRead className="sd-big" text={s.text} />
             </div>
             <Stagger className="sd-points" delay={100}>
               {p.points.map((x) => <div key={x.title}><h2>{x.title}</h2><p>{x.text}</p></div>)}
             </Stagger>
+            </div>
           </div>
         </Scene>
 

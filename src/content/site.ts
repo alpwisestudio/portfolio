@@ -143,7 +143,7 @@ export const services: Service[] = [
     },
   },
   {
-    id: 'software', slug: 'gestionali', need: 'Gestionale', name: 'Gestionali su misura', title: 'Gestionali su misura',
+    id: 'software', slug: 'gestionali', need: 'Gestionale', name: 'Gestionali su misura', title: 'Software e gestionali su misura',
     text: 'Al posto di Excel e messaggi sparsi, uno strumento fatto su di te.',
     lead: 'Quando fogli Excel ed email non bastano più.',
     points: [
@@ -154,11 +154,11 @@ export const services: Service[] = [
     ],
     page: {
       seo: {
-        title: 'Gestionali su misura per PMI a Gallarate e Varese',
-        description: 'Gestionali, portali e aree clienti su misura per PMI tra Gallarate, Varese e Milano. Al posto di Excel e messaggi sparsi, uno strumento costruito su come lavori.',
+        title: 'Software e gestionali su misura a Gallarate e Varese',
+        description: 'Software su misura per PMI tra Gallarate, Varese e Milano: gestionali, portali e aree clienti. Al posto di Excel e messaggi sparsi, uno strumento costruito su come lavori.',
       },
       photo: 'nuvole',
-      intro: 'Costruiamo lo strumento che segue il tuo modo di lavorare, non il contrario.',
+      intro: 'Costruiamo un software su misura, che segue il tuo modo di lavorare e non il contrario.',
       audience: {
         title: 'Se il lavoro vive in dieci posti diversi.',
         lead: 'Aziende, studi e attività tra Gallarate, Varese e Milano, cresciuti più in fretta dei loro strumenti.',

@@ -40,9 +40,10 @@
 @media (hover:hover){:is(.lp-cell,.lp-get):hover::before{transform:none}}
 
 /* ── Bottoni: il colore sale dal basso, la freccia esce e rientra ── */
-.al-btn:is(.al-btn-primary,.al-btn-glass,.al-btn-outline){background-repeat:no-repeat;background-position:bottom;background-size:100% 0%}
+.al-btn:is(.al-btn-primary,.al-btn-glass,.al-btn-outline){background-repeat:no-repeat;background-position:bottom;background-origin:border-box;background-size:100% 0%}
 .al-btn-primary,.al-btn-primary:hover{background-color:var(--primary);background-image:linear-gradient(var(--primary-hover),var(--primary-hover))}
-.al-btn-glass{background-image:linear-gradient(var(--white),var(--white))}
+/* :hover ripetuto: nel pacchetto il passaggio del mouse riscrive `background` e cancellerebbe il riempimento */
+.al-btn-glass,.al-btn-glass:hover{background-color:var(--glass-soft);background-image:linear-gradient(var(--white),var(--white))}
 .al-btn-outline{background-image:linear-gradient(var(--text),var(--text))}
 .al-btn .al-arr{overflow:hidden}
 @media (hover:hover){
@@ -66,7 +67,7 @@ a.al-nav-item:is(:hover,:focus-visible)::after{transform:none}
   .m-wait .al-scene:not(.is-play):not(.is-armed) :is(.al-head>.al-kicker,.al-head>p,.lp-kicker-sub,.al-service,.al-acc-item){opacity:0}
 
   /* ── Transizioni degli hover ── */
-  .al-btn{transition:background-size 360ms var(--ease-out),background-color var(--motion-fast),border-color 240ms,color 240ms,transform var(--motion-fast)}
+  .al-btn{transition:background-size 360ms var(--ease-out),background-color var(--motion-fast),border-color 240ms,color var(--motion-fast),transform var(--motion-fast)}
   .al-btn:active:not([disabled]){transform:scale(.98)}
     a.al-nav-item::after{transition:transform var(--motion-base) var(--ease-out)}
   .al-footer .al-tree a,.al-footer .lp-top{transition:background-size var(--motion-base) var(--ease-out),color var(--motion-fast)}

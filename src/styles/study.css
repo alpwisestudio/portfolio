@@ -1,9 +1,7 @@
 /* Pagina di un case study (/studies/[slug]): foto e nome enorme in apertura, poi frase, numeri e schermi in colonna. */
-/* --study è il colore del marchio del progetto, preso dal suo sito: solo per la stella e la freccia. --fs è la misura a cui il nome riempie la riga. */
+/* --fs è la misura a cui il nome riempie la riga. */
 .sd [data-next="sbuffo"],.sd[data-study="sbuffo"]{--fs:min(21vw,34svh,300px)}
 .sd [data-next="afterframe"],.sd[data-study="afterframe"]{--fs:min(16.2vw,30svh,236px)}
-.sd[data-study="sbuffo"]{--study:#E0A84A}
-.sd[data-study="afterframe"]{--study:#D7FF3A}
 .sd :is(p,dl,dd){margin:0}
 
 .sd-hero{position:relative;isolation:isolate;margin-top:calc(-1 * var(--nav-h)); /* la foto passa sotto la navbar */overflow:hidden;height:max(600px,100svh);background:var(--night);color:var(--white)}
@@ -21,8 +19,7 @@
 
 .sd-sec{padding:var(--space-32) var(--space-8) 0}
 .sd-row{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;min-height:70px;padding-bottom:var(--space-4);border-bottom:1px solid var(--ink-600);font:400 16px/24px var(--font-sans);color:var(--text-muted)}
-.sd-row>:first-child{display:flex;align-items:center;gap:var(--space-3);color:var(--text)}
-.sd-row svg{color:var(--study)}
+.sd-row>:first-child{color:var(--text)}
 .sd-row>:nth-child(2){text-align:center}
 .sd-row>:last-child{justify-self:end}
 .sd-say{display:grid;grid-template-columns:200px minmax(0,1fr);gap:var(--space-32);margin-top:var(--space-16)}
@@ -84,7 +81,7 @@
 .sd-next{display:block;margin-top:var(--space-32);padding:0 var(--space-8) var(--space-12);overflow:hidden;color:var(--text);text-decoration:none}
 .sd-next>div{border-top:1px solid var(--ink-600);padding-top:var(--space-8)}
 .sd-next-top{display:flex;justify-content:space-between;align-items:center;font:400 19px/28px var(--font-sans)}
-.sd-next-top>:last-child{font-size:32px;color:var(--study)}
+.sd-next-top>:last-child{font-size:32px;color:var(--link)}
 .sd-next strong{display:block;text-align:center;white-space:nowrap;font:500 var(--fs)/1.08 var(--font-display);letter-spacing:-.05em;color:transparent;background:linear-gradient(var(--white) 30%,var(--ink-600)) text}
 .sd-next:focus-visible{outline-offset:-4px}
 

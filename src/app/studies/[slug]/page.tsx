@@ -26,11 +26,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return s ? pageMetadata({ path: studyHref(s), ...s.page.seo }) : {};
 }
 
-/** Riga che apre ogni sezione: stella nel colore del progetto, nome, nota al centro, e a destra una nota o un bottone. */
+/** Riga che apre ogni sezione: nome, nota al centro, e a destra una nota o un bottone. */
 function Row({ label, note, children }: { label: string; note: string; children: ReactNode }) {
   return (
     <div className="sd-row" data-m="fade-up">
-      <span><svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M7 0l1.6 5.4L14 7l-5.4 1.6L7 14 5.4 8.6 0 7l5.4-1.6z" /></svg>{label}</span>
+      <span>{label}</span>
       <span>{note}</span>
       <span>{children}</span>
     </div>

@@ -1,0 +1,65 @@
+/* Case study (/studies): ogni progetto è alto quanto lo schermo e quello dopo gli scorre sopra. */
+/* Apertura come quella di Contatti; il margine sta sulla sezione, così il titolo parte sulla stessa riga dei progetti sotto */
+.st-hero{padding-inline:var(--space-8)}
+.st-hero .lp-page-body{padding-inline:0}
+
+.st-panel{position:relative;background:var(--bg);border-top:1px solid var(--line);padding:calc(var(--nav-h) + var(--space-6)) var(--space-8) var(--space-8);scroll-margin-top:0}
+.st-panel-in{width:100%;height:100%;display:flex;flex-direction:column;gap:var(--space-8)}
+.st-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:var(--space-16);align-items:end}
+.st-head h2{margin:0;font-size:clamp(56px,8.3vw,128px);line-height:.9;color:var(--text)}
+.st-head p{margin:0 0 var(--space-4);font:400 17px/26px var(--font-sans);color:var(--text-muted);text-wrap:pretty}
+.st-actions{display:flex;flex-wrap:wrap;gap:var(--space-3)}
+.st-strip{flex:0 1 auto;min-height:0;display:flex;gap:var(--space-4)}
+.st-stage{position:relative;flex:1;min-width:0;aspect-ratio:16/10;overflow:hidden;background:var(--surface)}
+.st-stage img{object-fit:cover;object-position:50% 0;opacity:0}
+.st-stage img.is-on{opacity:1;z-index:1}
+.st-rail{flex:none;width:clamp(190px,27vw,384px);display:flex;flex-direction:column;gap:var(--space-3)}
+.st-rail button{position:relative;flex:1;min-height:44px;padding:0;border:0;overflow:hidden;background:var(--surface);color:var(--text);cursor:pointer}
+.st-rail img{object-fit:cover;opacity:.42}
+.st-rail button:hover img{opacity:.8}
+.st-rail button[aria-pressed="true"] img{opacity:1}
+.st-rail button[aria-pressed="true"]::after{content:"";position:absolute;inset:0;border:2px solid var(--white)}
+.st-rail span{position:absolute;left:0;bottom:0;z-index:1;padding:5px 10px;background:var(--bg);font:500 15px/20px var(--font-sans)}
+.st-rail button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.st-shade{position:absolute;inset:0;z-index:3;background:var(--night);opacity:0;pointer-events:none}
+
+.st-end{padding:var(--space-32) var(--space-8)}
+.st-end .al-container{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--space-12)}
+.st-end h2{margin:0;max-width:11ch;font-size:clamp(48px,7vw,104px);line-height:1;color:var(--text)}
+
+@media (max-width:860px),(max-width:1100px) and (orientation:portrait){
+  .st-hero{padding-inline:20px}
+  .st-panel{padding:calc(var(--nav-h) + var(--space-4)) 20px var(--space-8)}
+  .st-panel-in{gap:var(--space-6)}
+  .st-head{grid-template-columns:1fr;gap:var(--space-4)}
+  .st-strip{flex:none;flex-direction:column;gap:var(--space-2);margin-inline:-20px}
+  .st-stage{flex:none;width:100%}
+  .st-rail{width:auto;flex-direction:row;gap:var(--space-2);overflow-x:auto;padding:var(--space-1) 20px;scrollbar-width:none}
+  .st-rail button{flex:none;width:136px;height:88px}
+  .st-end{padding:var(--space-20) 20px}
+  .st-end .al-container{flex-direction:column;align-items:stretch;gap:var(--space-8)}
+}
+
+@media (min-width:600px) and (max-width:860px),(min-width:861px) and (max-width:1100px) and (orientation:portrait){.st-rail button{flex:1;width:auto;height:112px}}
+
+/* Pila: il progetto resta fermo un momento, poi il successivo gli sale sopra. Solo se ci sta intero nello schermo. */
+@media (min-height:700px){
+  .st-stack{timeline-scope:--st-next}
+  .st-panel{height:100svh}
+  .st-panel:not(:last-child){position:sticky;top:0;margin-bottom:36vh}
+  .st-panel:last-child{view-timeline:--st-next block}
+}
+@media (max-height:699px){.st-stage{max-height:calc(100svh - var(--nav-h))}}
+@media (prefers-reduced-motion:no-preference){
+  .st-stage img{transition:opacity 500ms var(--ease-out)}
+  .st-rail img{transition:opacity var(--motion-base),scale 800ms var(--ease-out)}
+  .st-rail button:hover img{scale:1.05}
+  @media (min-height:700px){
+    @supports (animation-timeline:view()){
+      @keyframes st-under{to{scale:.95}}
+      @keyframes st-dim{to{opacity:.7}}
+      .st-panel:not(:last-child)>.st-panel-in{transform-origin:50% 0;animation:st-under linear both;animation-timeline:--st-next;animation-range:entry 0% entry 100%}
+      .st-panel:not(:last-child)>.st-shade{animation:st-dim linear both;animation-timeline:--st-next;animation-range:entry 0% entry 100%}
+    }
+  }
+}

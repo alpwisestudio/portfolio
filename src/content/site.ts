@@ -246,6 +246,7 @@ export const nav: NavItem[] = [
   { label: 'Come lavoriamo', href: '/#metodo' },
   { label: 'Servizi', dropdown: [{ items: services.map((s) => ({ label: s.name, href: serviceHref(s), description: serviceShort[s.slug] })) }] },
   { label: 'Prodotti', dropdown: [{ items: products.map((p) => ({ label: p.name, href: p.href, description: p.short })) }] },
+  { label: 'Case study', href: '/studies' },
   { label: 'Studio', href: '/#studio' },
   { label: 'Domande', href: '/#domande' },
 ];

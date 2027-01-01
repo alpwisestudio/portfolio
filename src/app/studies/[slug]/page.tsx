@@ -63,7 +63,7 @@ export default async function StudyPage({ params }: Props) {
 
         <Scene as="section" className="sd-sec" aria-label="Il progetto">
           <div className="al-container">
-            <Row label="Il progetto" note={`(${p.year})`}>(Progetto dimostrativo)</Row>
+            <Row label="Il progetto" note="(Idea e obiettivi)">(Progetto dimostrativo)</Row>
             <div className="sd-say">
               <div className="sd-detail" data-m="fade-up"><Image src={p.detail.src} alt={p.detail.alt} fill sizes="200px" /></div>
               <ScrollRead className="sd-big" text={s.text} />

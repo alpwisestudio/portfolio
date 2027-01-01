@@ -5,7 +5,7 @@ export type Study = {
   id: string; name: string; text: string; href: string; scenes: Scene[];
   /** La pagina del progetto, /studies/<id>. */
   page: {
-    kind: string; year: string; tags: string[]; intro: string;
+    kind: string; tags: string[]; intro: string;
     photo: { src: string; alt: string }; detail: { src: string; alt: string };
     points: { title: string; text: string }[];
     experience: { title: string; text: string };
@@ -45,7 +45,7 @@ export const studies: Study[] = [
       shot('sbuffo-taglie', 'Le taglie', 'Sbuffo: le tre taglie della moka, una accanto all’altra'),
     ],
     page: {
-      kind: 'Sito di prodotto in 3D', year: '2026', tags: ['Identità visiva', 'Sito di prodotto', '3D dal vivo', 'Testi'],
+      kind: 'Sito di prodotto in 3D', tags: ['Identità visiva', 'Sito di prodotto', '3D dal vivo', 'Testi'],
       intro: 'Una moka in 3D che gira, si apre in nove pezzi e si scalda mentre scorri. Il marchio è inventato, il sito funziona davvero.',
       photo: { src: '/studies/sbuffo-foto.webp', alt: 'La moka Sbuffo sul fornello acceso' },
       detail: { src: '/studies/sbuffo-dettaglio.webp', alt: 'La moka Sbuffo su fondo nero' },
@@ -82,7 +82,7 @@ export const studies: Study[] = [
       shot('afterframe-pass', 'I pass', 'Afterframe: i prezzi dei pass sotto uno schermo all’aperto'),
     ],
     page: {
-      kind: 'Sito per un festival', year: '2026', tags: ['Sito evento', 'Video', 'Animazioni', 'In inglese'],
+      kind: 'Sito per un festival', tags: ['Sito evento', 'Video', 'Animazioni', 'In inglese'],
       intro: 'Un festival di motion design raccontato come un film: il video in apertura, le parole che si accendono, il programma e l’iscrizione. Il marchio è inventato, il sito funziona davvero.',
       photo: { src: '/studies/afterframe-foto.webp', alt: 'Uno schermo all’aperto al tramonto' },
       detail: { src: '/studies/afterframe-dettaglio.webp', alt: 'Un obiettivo visto da vicino' },
